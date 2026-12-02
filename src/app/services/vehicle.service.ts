@@ -4,6 +4,18 @@ import { Observable } from 'rxjs';
 import { ENV } from 'src/assets/env';
 import { Assignments } from '../models/assignments';
 
+export interface VehicleBrand {
+  id: number;
+  name: string;
+  slug: string;
+}
+
+export interface VehicleModel {
+  id: number;
+  name: string;
+  slug: string;
+}
+
 export interface VehiclePayload {
   id?: number;
   chassisNumber: string;
@@ -35,6 +47,7 @@ export class VehicleService {
 
   private readonly BASE_URL = `${ENV.CARGO_SETU}/vehicle`;
     private readonly BASE_URL_ASSIGN = `${ENV.CARGO_SETU}/api/v2/cargosetu/assignments`;
+    private readonly BASE_URL_CATALOGUE = `${ENV.CARGO_SETU}/api/v2/cargosetu/vehicles`;
 
 
   constructor(private http: HttpClient) {}
@@ -59,12 +72,14 @@ export class VehicleService {
     return this.http.delete<any>(`${this.BASE_URL}/${id}`);
   }
 
-  getManufacturers(): Observable<string[]> {
-    return this.http.get<string[]>(`${this.BASE_URL}/manufacturer-models/manufacturers`);
+  getManufacturers(): Observable<VehicleBrand[]> {
+    return this.http.get<VehicleBrand[]>(`${this.BASE_URL_CATALOGUE}/brands`);
   }
 
-  getModelsForManufacturer(manufacturer: string): Observable<any[]> {
-    return this.http.get<any[]>(`${this.BASE_URL}/manufacturer-models/manufacturers/${encodeURIComponent(manufacturer)}/models`);
+  getModelsForManufacturer(brandSlug: string): Observable<VehicleModel[]> {
+    return this.http.get<VehicleModel[]>(`${this.BASE_URL_CATALOGUE}/models`, {
+      params: { brand: brandSlug }
+    });
   }
 
     getAssignments(page: number, size: number): Observable<any> {

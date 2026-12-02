@@ -11,6 +11,8 @@ import { AuthResponse } from '../models/authresponse';
 import { GenericDataDTO } from '../models/generic-data-dto';
 import { Router } from '@angular/router';
 import { ThemeService } from './theme.service';
+import { PushNotificationService } from './push-notification.service';
+import { getDeviceId } from './device-id';
 
 // import { url } from 'inspector';
 
@@ -32,6 +34,7 @@ export class LoginService {
     private staffuserservice: StaffuserServiceService,
     private router: Router,
     private themeService: ThemeService,
+    private pushNotificationService: PushNotificationService,
   ) { }
 
   private hasToken(): boolean {
@@ -170,8 +173,25 @@ export class LoginService {
     return this.http.post('/api/auth/refresh', { token: refreshToken });
   }
 
+  /**
+   * Single source of truth for ending a session - unregisters this device's
+   * push token and tells the backend the session ended, THEN clears local
+   * state. auth.interceptor.ts's 403 handler also routes through this method
+   * instead of clearing localStorage on its own, so a token-expiry logout
+   * unregisters push the same way an explicit logout click does.
+   *
+   * Best-effort: the backend calls are fire-and-forget (errors swallowed) so
+   * a flaky network never blocks the user from actually logging out locally.
+   */
   logout() {
+    if (this.hasToken()) {
+      this.pushNotificationService.unregisterCurrentDevice();
+      this.http.post(`${this.BASE_URL}/auth/logout`, { deviceId: getDeviceId() }).subscribe({
+        error: () => { /* best-effort - local logout proceeds regardless */ },
+      });
+    }
     localStorage.removeItem('token');
+    localStorage.removeItem('refreshToken');
     localStorage.removeItem('user_session');
     localStorage.removeItem('staffInfo');
     localStorage.removeItem('user');

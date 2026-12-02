@@ -7,18 +7,27 @@ import {
   HttpErrorResponse,
   HttpClient
 } from '@angular/common/http';
+import { Injector } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, switchMap } from 'rxjs/operators';
 import { Router } from '@angular/router';
 import { ShowpopupService } from 'src/app/services/showpopup.service';
-import { ThemeService } from 'src/app/services/theme.service';
+import { LoginService } from 'src/app/services/login.service';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
 
   private isRefreshing = false;
 
-  constructor(private http: HttpClient, private router: Router, private showPopup: ShowpopupService, private themeService: ThemeService) {}
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+    private showPopup: ShowpopupService,
+    // Resolved lazily (not constructor-injected) because LoginService itself
+    // calls HttpClient, which would otherwise create a circular dependency
+    // through this interceptor's own provider chain.
+    private injector: Injector,
+  ) {}
 
   intercept(req: HttpRequest<any>, next: HttpHandler): Observable<HttpEvent<any>> {
     const token = localStorage.getItem('token');
@@ -87,16 +96,16 @@ export class AuthInterceptor implements HttpInterceptor {
     );
   }
 
+  /**
+   * Delegates to LoginService.logout() - the single source of truth for
+   * ending a session - instead of clearing localStorage directly, so a
+   * 403-triggered (token-expiry) logout unregisters this device's push
+   * token the same way an explicit logout click does.
+   */
   private logout(reason?: string): void {
-    localStorage.removeItem('token');
-    localStorage.removeItem('refreshToken');
-    localStorage.removeItem('user_session');
-    localStorage.removeItem('staffInfo');
-    localStorage.removeItem('user');
-    this.themeService.clearLocalTheme();
     if (reason) {
       this.showPopup.showPermissionDenied(reason);
     }
-    this.router.navigateByUrl('/login');
+    this.injector.get(LoginService).logout();
   }
 }

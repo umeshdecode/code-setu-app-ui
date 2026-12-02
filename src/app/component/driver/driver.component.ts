@@ -74,7 +74,7 @@ export class DriverComponent implements OnInit {
       licenseExpiryDate: ['', Validators.required],
       experienceYears: [0, [Validators.required, Validators.min(0)]],
       address: ['', Validators.required],
-      status: ['AVAILABLE', Validators.required],
+      status: ['ACTIVE', Validators.required],
       joiningDate: [new Date().toISOString().slice(0, 10), Validators.required]
     });
 
@@ -178,7 +178,7 @@ export class DriverComponent implements OnInit {
       licenseExpiryDate: driver.licenseExpiryDate || '',
       experienceYears: driver.experienceYears || 0,
       address: driver.address || '',
-      status: driver.status || 'AVAILABLE',
+      status: driver.status || 'ACTIVE',
       joiningDate: driver.joiningDate || ''
     });
   }
@@ -223,7 +223,7 @@ export class DriverComponent implements OnInit {
     this.driverForm.reset({
       phoneCode: DEFAULT_MOBILE_CODE,
       experienceYears: 0,
-      status: 'AVAILABLE',
+      status: 'ACTIVE',
       joiningDate: new Date().toISOString().slice(0, 10)
     });
     this.isEditMode = false;

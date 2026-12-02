@@ -9,6 +9,7 @@ import { AccessMenuItem, AccessMenuSection, AccessMenuService } from './services
 import { PwaUpdateService } from './services/pwa-update.service';
 import { CompanyService } from './services/company.service';
 import { DialogboxComponent } from './component/dialogbox/dialogbox.component';
+import { PushNotificationService } from './services/push-notification.service';
 
 @Component({
   selector: 'app-root',
@@ -52,6 +53,7 @@ export class AppComponent implements OnInit, OnDestroy {
     private pwaUpdateService: PwaUpdateService,
     private companyService: CompanyService,
     private dialog: MatDialog,
+    private pushNotificationService: PushNotificationService,
   ) {}
 
   ngOnInit(): void {
@@ -77,6 +79,9 @@ export class AppComponent implements OnInit, OnDestroy {
       if (isLoggedIn) {
         this.fetchCurrentCompany();
         this.armPlanPrompt();
+        // Silent: only re-registers if the browser already granted permission
+        // earlier. First-time permission is asked for from the bell icon, not here.
+        this.pushNotificationService.registerCurrentDevice();
       } else {
         this.disarmPlanPrompt();
       }
@@ -85,6 +90,7 @@ export class AppComponent implements OnInit, OnDestroy {
     if (this.loginService.isLoggedIn()) {
       this.fetchCurrentCompany();
       this.armPlanPrompt();
+      this.pushNotificationService.registerCurrentDevice();
     }
 
     // Listen to route changes
@@ -214,6 +220,15 @@ export class AppComponent implements OnInit, OnDestroy {
     this.companyService.clearCompanyStatus();
     this.loginService.logout();
     this.closeProfileMenu();
+  }
+
+  /**
+   * The bell is the one discoverable, intentional moment this app asks for
+   * push permission (plan §11: contextually, not on first paint). No inbox
+   * is backed by it yet; this only arms push notifications.
+   */
+  onNotificationBellClick(): void {
+    this.pushNotificationService.requestPermissionAndRegister();
   }
 
   goToStaffDetails(): void {

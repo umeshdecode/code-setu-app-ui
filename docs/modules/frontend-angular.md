@@ -122,9 +122,38 @@ oversight rather than an intentional design choice, but is not stated anywhere i
 | `cargo_setu_theme_settings` | `ThemeService.updateTheme()` | `ThemeService.getStoredSettings()` |
 | `currentStaff` | not found being written in files read | `nav-bar.component.ts: loadStaffData()` (dead/unreachable — no call site for `loadStaffData()` was found) |
 
-`AuthInterceptor.logout()` and `LoginService.logout()` both clear `token`, `user_session`, `staffInfo`,
-`user` on logout; the interceptor's version additionally clears `refreshToken` (which, per the above, was
-never set in the first place).
+**(Updated 2026-10-20)** `LoginService.logout()` is now the single place a session actually ends.
+`AuthInterceptor`'s private `logout()` no longer clears `localStorage` on its own — it resolves
+`LoginService` lazily via `Injector` (to avoid a constructor-time circular dependency, since `LoginService`
+itself injects `HttpClient`) and delegates to `LoginService.logout()`. This was necessary so a
+403/token-expiry logout unregisters the device's push token the same way an explicit logout click does (see
+§3.1a below) — previously the interceptor's logout path never touched push registration at all.
+
+### 3.1a Push notification registration (added 2026-10-20)
+
+Implements the Angular side of `FCM_Push_Notification_Design_and_Implementation_Plan.docx` — see
+`../../code-setu-app/docs/modules/notification-engine.md` §9.4 for the backend. New files:
+`services/push-notification.service.ts`, `services/device-id.ts`, `src/firebase-messaging-sw.js`. Calls the
+backend's `/api/v2/cargosetu/push-tokens` endpoints (not previously used by any frontend code — this closes
+the "no frontend caller" gap this doc's §9 table previously noted for `notification-engine.md`).
+
+- **Registration hook:** `app.component.ts`'s existing `loggedIn$` subscription (already the hook point for
+  other post-login setup) silently calls `registerCurrentDevice()` — silent meaning it only re-registers if
+  the browser has *already* granted Notification permission; it never prompts.
+- **Permission prompt hook:** the notification bell icon's `(click)` now calls
+  `requestPermissionAndRegister()` — the one deliberate, discoverable moment permission is asked for,
+  per the plan's "contextually, not on first paint" guidance. The bell still has no dropdown/inbox behind it.
+- **Logout hook:** `LoginService.logout()` calls `unregisterCurrentDevice()` (best-effort, errors
+  swallowed) before clearing `localStorage`, so a device stops receiving push the moment it's no longer
+  signed in — this is the frontend half of the logout fix described in §3's intro above.
+- **Separate Angular service worker.** `@angular/service-worker` (`ngsw-worker.js`) already owns the `/`
+  scope and only runs in production builds (`angular.json`'s `production` config). `firebase-messaging-sw.js`
+  is a second, independent service worker added to the base `assets` array (ships in every build
+  configuration, including dev) so background push can be tested without a production build.
+- **Config:** `src/assets/env.js` gained `FIREBASE_API_KEY`/`FIREBASE_PROJECT_ID`/
+  `FIREBASE_MESSAGING_SENDER_ID`/`FIREBASE_APP_ID`/`FIREBASE_VAPID_KEY` — all public Firebase web
+  identifiers (not secrets), currently blank placeholders. `PushNotificationService` checks for them and
+  degrades to a no-op rather than throwing if they're unset.
 
 ### 3.2 `AuthGuard` — `src/app/services/guard/auth.guard.ts`
 
@@ -651,7 +680,8 @@ which was read in full) to confirm the following filenames actually exist:
 | System Configuration and Subscription Plans | `component/syetemconfiguration/**`, `component/planscreen/**`, `component/createplan/**`, `services/system-configuration.service.ts`, `services/planservice.service.ts` | `../../code-setu-app/docs/modules/system-config-plans.md` (filename confirmed to exist; contents not read in this pass — mapping based on the name grouping "system-config" + "plans") |
 | Quotation / Templates (PDF generation), Shifting-Workspace documents/charges tabs | `component/quotaion/**`, `component/shifting-workspace/documents/**`, `component/shifting-workspace/charges/**`, `services/template.service.ts` | `../../code-setu-app/docs/modules/template-quotation.md` (filename confirmed to exist; contents not read in this pass) |
 | Public Inquiry form | `component/contect-us/**`, `services/inquiry.service.ts` | `../../code-setu-app/docs/modules/inquiry-lead-capture.md` (filename confirmed to exist; contents not read in this pass) |
-| (Not directly used by any frontend feature read in this pass) | — | `../../code-setu-app/docs/modules/common-cross-cutting.md`, `document-management.md`, `notification-engine.md` — these backend modules exist but no frontend service/component in this codebase was found calling their endpoints directly (document upload in `staffuser-service.ts`/`trip.service.ts` may relate to `document-management.md`, but this was not cross-checked against that file's contents) |
+| Push notifications (device registration, added 2026-10-20) | `services/push-notification.service.ts`, `services/device-id.ts`, `src/firebase-messaging-sw.js`, bell icon in `app.component.html` | `../../code-setu-app/docs/modules/notification-engine.md` §9.4 |
+| (Not directly used by any frontend feature read in this pass) | — | `../../code-setu-app/docs/modules/common-cross-cutting.md`, `document-management.md` — these backend modules exist but no frontend service/component in this codebase was found calling their endpoints directly (document upload in `staffuser-service.ts`/`trip.service.ts` may relate to `document-management.md`, but this was not cross-checked against that file's contents) |
 
 **Caveat:** only `auth-security.md` and `api-urls.md` were opened and read in full for this document. The
 other backend module doc files listed above were confirmed to **exist** (via a directory listing of

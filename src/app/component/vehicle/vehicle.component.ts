@@ -3,7 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { LoaderComponent } from '../loader/loader.component';
-import { VehiclePayload, VehicleService } from 'src/app/services/vehicle.service';
+import { VehicleBrand, VehicleModel, VehiclePayload, VehicleService } from 'src/app/services/vehicle.service';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DialogboxComponent } from '../dialogbox/dialogbox.component';
 import { VehicleTypePickerComponent } from '../shared/vehicle-type-picker/vehicle-type-picker.component';
@@ -28,8 +28,9 @@ export class VehicleComponent implements OnInit {
   message = '';
   error = '';
   showForm = true;
+  manufacturerBrands: VehicleBrand[] = [];
   manufacturers: string[] = [];
-  models: any[] = [];
+  models: VehicleModel[] = [];
   isLoadingModels = false;
 
   constructor(
@@ -55,15 +56,22 @@ export class VehicleComponent implements OnInit {
   loadManufacturers(): void {
     this.vehicleService.getManufacturers().subscribe({
       next: response => {
-        this.manufacturers = this.extractList(response);
+        this.manufacturerBrands = this.extractList(response);
+        this.manufacturers = this.manufacturerBrands.map(b => b.name);
       },
       error: error => console.error('Failed to load manufacturers:', error)
     });
   }
 
   loadModelsForManufacturer(manufacturer: string): void {
+    const slug = this.manufacturerBrands.find(b => b.name === manufacturer)?.slug;
+    if (!slug) {
+      this.models = [];
+      return;
+    }
+
     this.isLoadingModels = true;
-    this.vehicleService.getModelsForManufacturer(manufacturer).subscribe({
+    this.vehicleService.getModelsForManufacturer(slug).subscribe({
       next: response => {
         this.models = this.extractList(response);
         this.isLoadingModels = false;

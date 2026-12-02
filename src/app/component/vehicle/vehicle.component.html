@@ -85,7 +85,7 @@
           <label>Model *</label>
           <select formControlName="model">
             <option value="" disabled>{{ modelPlaceholder }}</option>
-            <option *ngFor="let m of models" [value]="m.model">{{ m.model }}</option>
+            <option *ngFor="let m of models" [value]="m.name">{{ m.name }}</option>
           </select>
         </div>
         <div class="form-group">

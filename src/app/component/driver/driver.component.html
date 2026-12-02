@@ -93,9 +93,9 @@
         <div class="form-group">
           <label>Status *</label>
           <select formControlName="status">
-            <option value="AVAILABLE">Available</option>
-            <option value="ASSIGNED">Assigned</option>
+            <option value="ACTIVE">Active</option>
             <option value="INACTIVE">Inactive</option>
+            <option value="SUSPENDED">Suspended</option>
           </select>
         </div>
         <div class="form-group">
@@ -130,9 +130,9 @@
         </div>
         <select [(ngModel)]="statusFilter" [ngModelOptions]="{standalone: true}">
           <option value="ALL">All Status</option>
-          <option value="AVAILABLE">Available</option>
-          <option value="ASSIGNED">Assigned</option>
+          <option value="ACTIVE">Active</option>
           <option value="INACTIVE">Inactive</option>
+          <option value="SUSPENDED">Suspended</option>
         </select>
       </div>
     </div>
