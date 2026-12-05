@@ -76,6 +76,7 @@ import { SyetemconfigurationComponent } from './component/syetemconfiguration/sy
 import { QuotaionComponent } from './component/quotaion/quotaion.component';
 import { ThemeCustomizerComponent } from './component/theme-customizer/theme-customizer.component';
 import { ThemeService } from './services/theme.service';
+import { CountryCodeService } from './services/country-code.service';
 import { ViewcomponentComponent } from './component/viewcomponent/viewcomponent.component';
 import { TripComponent } from './component/trip/trip.component';
 import { TripRouteSectionComponent } from './component/trip-route/trip-route-section.component';
@@ -188,6 +189,13 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
       provide: APP_INITIALIZER,
       useFactory: (themeService: ThemeService) => () => themeService.initialize(),
       deps: [ThemeService],
+      multi: true
+    },
+    {
+      // Country dial codes for all phone fields come from the COUNTRY_DIAL_CODE table.
+      provide: APP_INITIALIZER,
+      useFactory: (countryCodes: CountryCodeService) => () => countryCodes.load(),
+      deps: [CountryCodeService],
       multi: true
     },
     {

@@ -83,7 +83,7 @@ export class CustomerComponent implements OnInit {
   totalPages = 0;
 
   /** Country dial codes from the server list COUNTRY_DIAL_CODE (built-in list only if it can't load). */
-  countryCodes: MobileCountry[] = [];
+  countryCodes: MobileCountry[] = MOBILE_COUNTRIES;
   // Server-driven city lookup for shifting From/To City (no hardcoded city list).
   citySuggestions: PlaceSuggestion[] = [];
   private activeCityTarget: { model: any; field: 'shiftFromCity' | 'shiftToCity' } | null = null;
@@ -105,24 +105,7 @@ export class CustomerComponent implements OnInit {
     this.loadStaffList();
     this.loadCompanyList();
     this.loadShiftingTypes();
-    this.optionLists.load([OPTION_LISTS.CUSTOMER_TYPE, OPTION_LISTS.COUNTRY_DIAL_CODE]).subscribe(lists => {
-      const codes = lists[OPTION_LISTS.COUNTRY_DIAL_CODE] || [];
-      this.countryCodes = codes.length
-        ? codes.map(o => ({
-          code: o.code,
-          name: o.label,
-          digits: Number(o.meta?.['digits']) || 0,
-          cca2: o.meta?.['iso'] || '',
-          flag: this.flagOf(o.meta?.['iso'])
-        }))
-        : MOBILE_COUNTRIES;
-    });
-  }
-
-  /** Flag emoji from an ISO 3166 code, e.g. IN → 🇮🇳. */
-  private flagOf(iso?: string): string {
-    if (!iso || iso.length !== 2) return '🌐';
-    return String.fromCodePoint(...iso.toUpperCase().split('').map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+    this.optionLists.load([OPTION_LISTS.CUSTOMER_TYPE]).subscribe();
   }
 
   // ── Customer type helpers ───────────────────────────────────────────
@@ -1112,7 +1095,7 @@ export class CustomerComponent implements OnInit {
   }
 
   parsePhoneNumber(fullNo: string): { code: string, number: string } {
-    if (!fullNo) return { code: '+91', number: '' };
+    if (!fullNo) return { code: DEFAULT_MOBILE_CODE, number: '' };
     if (fullNo.startsWith('+')) {
       const match = [...this.countryCodes].sort((a, b) => b.code.length - a.code.length)
         .find(c => fullNo.startsWith(c.code));
@@ -1130,7 +1113,7 @@ export class CustomerComponent implements OnInit {
         };
       }
     }
-    return { code: '+91', number: fullNo };
+    return { code: DEFAULT_MOBILE_CODE, number: fullNo };
   }
 }
 

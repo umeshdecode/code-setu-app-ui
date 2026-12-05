@@ -251,7 +251,7 @@ export class DriverComponent implements OnInit {
   }
 
   parsePhoneNumber(fullNo: string): { code: string, number: string } {
-    if (!fullNo) return { code: '+91', number: '' };
+    if (!fullNo) return { code: DEFAULT_MOBILE_CODE, number: '' };
     if (fullNo.startsWith('+')) {
       const match = this.countryCodes.find(c => fullNo.startsWith(c.code));
       if (match) {
@@ -268,6 +268,6 @@ export class DriverComponent implements OnInit {
         };
       }
     }
-    return { code: '+91', number: fullNo };
+    return { code: DEFAULT_MOBILE_CODE, number: fullNo };
   }
 }

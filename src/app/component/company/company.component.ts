@@ -531,11 +531,11 @@ export class CompanyComponent implements OnInit {
   }
 
   parsePhoneNumber(fullNo: any): { code: string, number: string } {
-    if (fullNo === null || fullNo === undefined) return { code: '+91', number: '' };
+    if (fullNo === null || fullNo === undefined) return { code: DEFAULT_MOBILE_CODE, number: '' };
     let str = fullNo.toString().replace(/[^\d+]/g, '').trim();
-    if (!str) return { code: '+91', number: '' };
+    if (!str) return { code: DEFAULT_MOBILE_CODE, number: '' };
 
-    let code = '+91';
+    let code = DEFAULT_MOBILE_CODE;
     if (!str.startsWith('+')) {
       const match = this.countryCodes.find(c => {
         if (!c.code) return false;

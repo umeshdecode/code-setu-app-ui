@@ -9,6 +9,7 @@ import { GenericDataDTO } from 'src/app/models/generic-data-dto';
 import { JwttokenService } from 'src/app/services/jwttoken.service';
 import { LoginService } from 'src/app/services/login.service';
 import { StaffuserServiceService } from 'src/app/services/staffuser-service';
+import { DEFAULT_MOBILE_CODE } from 'src/app/models/mobile-codes';
 
 @Component({
   selector: 'app-nav-bar',
@@ -128,7 +129,7 @@ ngOnInit(): void {
       lastName: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.minLength(6)]],
-      mobileCode: ['+91'],
+      mobileCode: [DEFAULT_MOBILE_CODE],
       mobileNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
       country: ['India'],
       state: [''],
