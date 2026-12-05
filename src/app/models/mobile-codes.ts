@@ -6,38 +6,40 @@ export interface MobileCountry {
   cca2: string;
   /** Flag emoji shown in the mobile-code dropdown. */
   flag: string;
+  /** True for the option marked default in the table. */
+  isDefault?: boolean;
 }
 
-// Generic config of allowed mobile digits per country code.
-// Used across create/update forms so that when the code changes the
-// validation + maxlength adapt automatically.
+/**
+ * Country dial codes for every phone field (signup, login, contact, staff, driver,
+ * company, customer). The list comes from the COUNTRY_DIAL_CODE option table on the
+ * server and is loaded once at app start by CountryCodeService, so a new country
+ * needs only a new row there, no code change. Until it loads (or if the server is
+ * unreachable) only India is offered.
+ *
+ * Components keep a reference to this array, so it is filled in place.
+ */
 export const MOBILE_COUNTRIES: MobileCountry[] = [
-  { code: '+91', name: 'India', digits: 10, cca2: 'IN', flag: '🇮🇳' },
-  { code: '+1', name: 'USA', digits: 10, cca2: 'US', flag: '🇺🇸' },
-  { code: '+44', name: 'UK', digits: 10, cca2: 'GB', flag: '🇬🇧' },
-  { code: '+971', name: 'UAE', digits: 9, cca2: 'AE', flag: '🇦🇪' },
-  { code: '+61', name: 'Australia', digits: 9, cca2: 'AU', flag: '🇦🇺' },
-  { code: '+65', name: 'Singapore', digits: 8, cca2: 'SG', flag: '🇸🇬' },
-  { code: '+60', name: 'Malaysia', digits: 9, cca2: 'MY', flag: '🇲🇾' },
-  { code: '+82', name: 'Korea', digits: 10, cca2: 'KR', flag: '🇰🇷' },
-  { code: '+81', name: 'Japan', digits: 10, cca2: 'JP', flag: '🇯🇵' },
-  { code: '+49', name: 'Germany', digits: 11, cca2: 'DE', flag: '🇩🇪' },
-  { code: '+33', name: 'France', digits: 9, cca2: 'FR', flag: '🇫🇷' },
-  { code: '+39', name: 'Italy', digits: 9, cca2: 'IT', flag: '🇮🇹' },
-  { code: '+34', name: 'Spain', digits: 9, cca2: 'ES', flag: '🇪🇸' },
-  { code: '+55', name: 'Brazil', digits: 11, cca2: 'BR', flag: '🇧🇷' },
-  { code: '+7', name: 'Russia', digits: 10, cca2: 'RU', flag: '🇷🇺' },
-  { code: '+86', name: 'China', digits: 11, cca2: 'CN', flag: '🇨🇳' },
-  { code: '+27', name: 'South Africa', digits: 9, cca2: 'ZA', flag: '🇿🇦' },
-  { code: '+52', name: 'Mexico', digits: 10, cca2: 'MX', flag: '🇲🇽' },
-  { code: '+880', name: 'Bangladesh', digits: 10, cca2: 'BD', flag: '🇧🇩' },
-  { code: '+92', name: 'Pakistan', digits: 10, cca2: 'PK', flag: '🇵🇰' },
-  { code: '+977', name: 'Nepal', digits: 10, cca2: 'NP', flag: '🇳🇵' },
-  { code: '+94', name: 'Sri Lanka', digits: 9, cca2: 'LK', flag: '🇱🇰' }
+  { code: '+91', name: 'India', digits: 10, cca2: 'IN', flag: '🇮🇳' }
 ];
 
-export const DEFAULT_MOBILE_CODE = '+91';
-export const DEFAULT_MOBILE_DIGITS = 10;
+/** Flag emoji from an ISO 3166 alpha-2 code, e.g. IN gives 🇮🇳. */
+export function flagFromIso(iso?: string | null): string {
+  if (!iso || !/^[A-Za-z]{2}$/.test(iso)) return '🌐';
+  return String.fromCodePoint(...iso.toUpperCase().split('').map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+}
+
+/** Replaces the dial code list in place with the rows from the option table. */
+export function setMobileCountries(rows: MobileCountry[]): void {
+  if (!rows.length) return;
+  MOBILE_COUNTRIES.splice(0, MOBILE_COUNTRIES.length, ...rows);
+  const def = rows.find(r => r.isDefault) || rows[0];
+  DEFAULT_MOBILE_CODE = def.code;
+  DEFAULT_MOBILE_DIGITS = def.digits || 10;
+}
+
+export let DEFAULT_MOBILE_CODE = '+91';
+export let DEFAULT_MOBILE_DIGITS = 10;
 
 /** Normalises any stored code ('91', ' +91 ', '+91') to the canonical '+91' form. */
 export function normalizeMobileCode(code: string | null | undefined): string {

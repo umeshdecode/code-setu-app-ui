@@ -52,14 +52,16 @@
 
     <!-- Step 0: Customer details -->
     <div *ngIf="updateStep === 0" class="stepper-body">
-      <h3 class="step-section-title">Customer Details</h3>
+      <app-customer-profile-form [model]="customerToUpdate" [businessType]="companyBusinessType" [modules]="companyModules"
+        idPrefix="up"></app-customer-profile-form>
+      <h3 class="step-section-title">{{ isBusinessCustomer(customerToUpdate) ? 'Contact Person' : 'Customer Details' }}</h3>
       <div class="form-grid">
         <div class="form-field">
-          <label>First Name <span class="req">*</span></label>
+          <label>First Name <span class="req" *ngIf="!isBusinessCustomer(customerToUpdate)">*</span></label>
           <input name="upFirstName" placeholder="First Name" [(ngModel)]="customerToUpdate.firstName">
         </div>
         <div class="form-field">
-          <label>Last Name <span class="req">*</span></label>
+          <label>Last Name</label>
           <input name="upLastName" placeholder="Last Name" [(ngModel)]="customerToUpdate.lastName">
         </div>
         <div class="form-field">
@@ -252,12 +254,18 @@
       <h3 class="step-section-title">Review & Update</h3>
       <p class="charges-subtitle" style="margin-top:0">Customer Information</p>
       <div class="review-grid">
-        <div class="review-row"><span class="review-label">Full Name</span><span class="review-val">{{
+        <div class="review-row"><span class="review-label">Customer Type</span><span class="review-val">{{
+            customerTypeLabel(customerToUpdate.customerType) || '—' }}<span *ngIf="customerToUpdate.customerCode"> · {{ customerToUpdate.customerCode }}</span></span></div>
+        <div class="review-row" *ngIf="isBusinessCustomer(customerToUpdate)"><span class="review-label">Business Name</span><span class="review-val">{{
+            customerToUpdate.legalName || '—' }}</span></div>
+        <div class="review-row" *ngIf="customerToUpdate.gstin"><span class="review-label">GSTIN</span><span class="review-val">{{
+            customerToUpdate.gstin }}</span></div>
+        <div class="review-row" *ngIf="customerToUpdate.addresses?.length"><span class="review-label">Branch Addresses</span><span class="review-val">{{
+            customerToUpdate.addresses.length }}</span></div>
+        <div class="review-row"><span class="review-label">{{ isBusinessCustomer(customerToUpdate) ? 'Contact Person' : 'Full Name' }}</span><span class="review-val">{{
             customerToUpdate.firstName }} {{ customerToUpdate.lastName }}</span></div>
-        <div class="review-row"><span class="review-label">Mobile</span><span class="review-val">{{
-            customerToUpdate.mobileNo || '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Alternate Mobile</span><span class="review-val">{{
-            customerToUpdate.alternateMobileNo || '—' }}</span></div>
+        <div class="review-row"><span class="review-label">Mobile</span><span class="review-val">{{ customerToUpdate.mobileNumber ? customerToUpdate.mobileCode + ' ' + customerToUpdate.mobileNumber : '—' }}</span></div>
+        <div class="review-row"><span class="review-label">Alternate Mobile</span><span class="review-val">{{ customerToUpdate.alternateMobileNumber ? customerToUpdate.alternateMobileCode + ' ' + customerToUpdate.alternateMobileNumber : '—' }}</span></div>
         <div class="review-row"><span class="review-label">Email</span><span class="review-val">{{
             customerToUpdate.email || '—' }}</span></div>
         <div class="review-row"><span class="review-label">Work Email</span><span class="review-val">{{
@@ -323,14 +331,16 @@
 
     <!-- Step 0: Customer details -->
     <div *ngIf="createStep === 0" class="stepper-body">
-      <h3 class="step-section-title">Customer Details</h3>
+      <app-customer-profile-form [model]="newCustomer" [businessType]="companyBusinessType" [modules]="companyModules"
+        idPrefix="cp"></app-customer-profile-form>
+      <h3 class="step-section-title">{{ isBusinessCustomer(newCustomer) ? 'Contact Person' : 'Customer Details' }}</h3>
       <div class="form-grid">
         <div class="form-field">
-          <label>First Name <span class="req">*</span></label>
+          <label>First Name <span class="req" *ngIf="!isBusinessCustomer(newCustomer)">*</span></label>
           <input name="firstName" placeholder="First Name" [(ngModel)]="newCustomer.firstName">
         </div>
         <div class="form-field">
-          <label>Last Name <span class="req">*</span></label>
+          <label>Last Name</label>
           <input name="lastName" placeholder="Last Name" [(ngModel)]="newCustomer.lastName">
         </div>
         <div class="form-field">
@@ -522,12 +532,18 @@
       <h3 class="step-section-title">Review & Create</h3>
       <p class="charges-subtitle" style="margin-top:0">Customer Information</p>
       <div class="review-grid">
-        <div class="review-row"><span class="review-label">Full Name</span><span class="review-val">{{
+        <div class="review-row"><span class="review-label">Customer Type</span><span class="review-val">{{
+            customerTypeLabel(newCustomer.customerType) || '—' }}<span *ngIf="newCustomer.customerCode"> · {{ newCustomer.customerCode }}</span></span></div>
+        <div class="review-row" *ngIf="isBusinessCustomer(newCustomer)"><span class="review-label">Business Name</span><span class="review-val">{{
+            newCustomer.legalName || '—' }}</span></div>
+        <div class="review-row" *ngIf="newCustomer.gstin"><span class="review-label">GSTIN</span><span class="review-val">{{
+            newCustomer.gstin }}</span></div>
+        <div class="review-row" *ngIf="newCustomer.addresses?.length"><span class="review-label">Branch Addresses</span><span class="review-val">{{
+            newCustomer.addresses.length }}</span></div>
+        <div class="review-row"><span class="review-label">{{ isBusinessCustomer(newCustomer) ? 'Contact Person' : 'Full Name' }}</span><span class="review-val">{{
             newCustomer.firstName }} {{ newCustomer.lastName }}</span></div>
-        <div class="review-row"><span class="review-label">Mobile</span><span class="review-val">{{ newCustomer.mobileNo
-            || '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Alternate Mobile</span><span class="review-val">{{
-            newCustomer.alternateMobileNo || '—' }}</span></div>
+        <div class="review-row"><span class="review-label">Mobile</span><span class="review-val">{{ newCustomer.mobileNumber ? newCustomer.mobileCode + ' ' + newCustomer.mobileNumber : '—' }}</span></div>
+        <div class="review-row"><span class="review-label">Alternate Mobile</span><span class="review-val">{{ newCustomer.alternateMobileNumber ? newCustomer.alternateMobileCode + ' ' + newCustomer.alternateMobileNumber : '—' }}</span></div>
         <div class="review-row"><span class="review-label">Email</span><span class="review-val">{{ newCustomer.email ||
             '—' }}</span></div>
         <div class="review-row"><span class="review-label">Work Email</span><span class="review-val">{{
@@ -618,6 +634,11 @@
   <section class="panel list-panel">
     <div class="panel-header">
       <h2>Customer List</h2>
+      <select class="type-filter" name="typeFilter" [(ngModel)]="selectedType" (ngModelChange)="onTypeFilterChange()"
+        *ngIf="optionLists.list(OPTION_LISTS.CUSTOMER_TYPE).length" title="Filter by customer type">
+        <option value="">All types</option>
+        <option *ngFor="let t of optionLists.list(OPTION_LISTS.CUSTOMER_TYPE)" [value]="t.code">{{ t.label }}</option>
+      </select>
       <button class="collapse-button" type="button">
         <i class="material-icons">remove</i>
       </button>
@@ -633,7 +654,7 @@
           <tr>
             <th>S.No.</th>
             <th>Name</th>
-            <th>Customer Number</th>
+            <th>Customer Code</th>
             <th>Email</th>
             <th>Work Email</th>
             <th>Mobile Number</th>
@@ -644,11 +665,15 @@
         <tbody>
           <tr *ngFor="let customer of filteredCustomers; let i = index">
             <td class="sno-cell">{{ i + 1 }}</td>
-            <td class="name-cell">{{ getCustomerName(customer) }}</td>
-            <td>{{ customer.uuid }}</td>
+            <td class="name-cell">
+              {{ getCustomerName(customer) }}
+              <span class="type-badge" *ngIf="customer.customerType">{{ customerTypeLabel(customer.customerType) }}</span>
+              <div class="gstin-line" *ngIf="customer.gstin">GST {{ customer.gstin }}</div>
+            </td>
+            <td>{{ customer.customerCode || customer.uuid }}</td>
             <td>{{ customer.email }}</td>
             <td>{{ customer.workEmail }}</td>
-            <td>{{ customer.mobileNo }}</td>
+            <td>{{ customer.mobileCountryCode }} {{ customer.mobileNo }}</td>
             <td>
               <div class="action-cell">
                 <!-- <button type="button" title="Billing"><i class="material-icons">receipt</i></button> -->

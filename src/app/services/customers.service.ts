@@ -11,12 +11,27 @@ export class CustomersService {
 
   constructor(private http: HttpClient) { }
 
-  getCustomers(pageNumber = 0, pageSize = 5): Observable<any> {
-    const params = new HttpParams()
+  /** Customer list; optional filters by CUSTOMER_TYPE code, tag, party role and search text. */
+  getCustomers(pageNumber = 0, pageSize = 5, filters: { type?: string | null; tag?: string | null; role?: string | null; q?: string | null } = {}): Observable<any> {
+    let params = new HttpParams()
       .set('pageNumber', pageNumber)
       .set('pageSize', pageSize);
+    if (filters.type) params = params.set('type', filters.type);
+    if (filters.tag) params = params.set('tag', filters.tag);
+    if (filters.role) params = params.set('role', filters.role);
+    if (filters.q && filters.q.trim()) params = params.set('q', filters.q.trim());
 
     return this.http.get<any>(`${this.BASE_URL}/api/v2/cargosetu/customer`, { params });
+  }
+
+  /** Customers of this company with the same mobile (warn) or GSTIN (blocked: true). */
+  checkDuplicate(mobileCode?: string, mobile?: string, gstin?: string, excludeCustomerId?: number | null): Observable<any> {
+    let params = new HttpParams();
+    if (mobile) params = params.set('mobile', mobile);
+    if (mobile && mobileCode) params = params.set('mobileCode', mobileCode);
+    if (gstin) params = params.set('gstin', gstin.toUpperCase());
+    if (excludeCustomerId) params = params.set('excludeCustomerId', excludeCustomerId);
+    return this.http.get<any>(`${this.BASE_URL}/api/v2/cargosetu/customer/check-duplicate`, { params });
   }
 
   // Changed to get customer by UUID

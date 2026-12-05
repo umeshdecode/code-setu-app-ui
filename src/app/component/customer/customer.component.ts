@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CustomerModels } from 'src/app/models/customer-models';
-import { MOBILE_COUNTRIES, MobileCountry, DEFAULT_MOBILE_CODE, getMobileDigits, getMobilePattern, sanitizeMobileNumber } from 'src/app/models/mobile-codes';
+import { MOBILE_COUNTRIES, MobileCountry, DEFAULT_MOBILE_CODE, getMobileDigits } from 'src/app/models/mobile-codes';
 import { CompanyService } from 'src/app/services/company.service';
 import { CustomersService } from 'src/app/services/customers.service';
 import { StaffuserServiceService } from 'src/app/services/staffuser-service';
@@ -10,6 +10,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { DialogboxComponent } from '../dialogbox/dialogbox.component';
 import { QuotationDialogComponent } from '../quotation-dialog/quotation-dialog.component';
 import { PlaceLookupService, PlaceSuggestion } from 'src/app/services/place-lookup.service';
+import { OptionListService, OPTION_LISTS } from 'src/app/services/option-list.service';
+import { emptyProfile, profileError, profileFrom, profilePayload } from './customer-profile-form/customer-profile';
 
 type ConnectionStatus = 'Online' | 'Offline';
 type CustomerRow = CustomerModels & {
@@ -45,6 +47,12 @@ export class CustomerComponent implements OnInit {
   staffLoadError = '';
   companyList: any[] = [];
   shiftingTypes: any[] = [];
+  /** Company business type and enabled modules (decide customer type default and shifting section). */
+  companyBusinessType: string | null = null;
+  companyModules: string[] = [];
+  /** CUSTOMER_TYPE filter for the list, or '' for all. */
+  selectedType = '';
+  readonly OPTION_LISTS = OPTION_LISTS;
 
   companyLoadError = '';
 
@@ -74,6 +82,7 @@ export class CustomerComponent implements OnInit {
   currentPageNumber = 0;
   totalPages = 0;
 
+  /** Country dial codes from the server list COUNTRY_DIAL_CODE (built-in list only if it can't load). */
   countryCodes: MobileCountry[] = MOBILE_COUNTRIES;
   // Server-driven city lookup for shifting From/To City (no hardcoded city list).
   citySuggestions: PlaceSuggestion[] = [];
@@ -87,7 +96,8 @@ export class CustomerComponent implements OnInit {
     private templateService: TemplateService,
     private dialog: MatDialog,
     private router: Router,
-    private placeLookup: PlaceLookupService
+    private placeLookup: PlaceLookupService,
+    public optionLists: OptionListService
   ) { }
 
   ngOnInit(): void {
@@ -95,6 +105,64 @@ export class CustomerComponent implements OnInit {
     this.loadStaffList();
     this.loadCompanyList();
     this.loadShiftingTypes();
+    this.optionLists.load([OPTION_LISTS.CUSTOMER_TYPE]).subscribe();
+  }
+
+  // ── Customer type helpers ───────────────────────────────────────────
+  hasModule(m: string): boolean { return !this.companyModules.length || this.companyModules.includes(m); }
+
+  isBusinessCustomer(m: any): boolean {
+    return !!this.optionLists.find(OPTION_LISTS.CUSTOMER_TYPE, m?.customerType)?.meta?.['business'];
+  }
+
+  /** Shifting steps apply to packers & movers; a "both" company chooses per customer. */
+  showShifting(m: any): boolean {
+    if (!this.hasModule('SHIFTING')) return false;
+    if (this.hasModule('CONSIGNMENT')) return m?.withShifting !== false;
+    return true;
+  }
+
+  customerTypeLabel(code?: string | null): string {
+    return code ? this.optionLists.labelOf(OPTION_LISTS.CUSTOMER_TYPE, code) : '';
+  }
+
+  onTypeFilterChange(): void {
+    this.currentPageNumber = 0;
+    this.loadCustomers(0);
+  }
+
+  /**
+   * Warns about another customer with the same mobile and blocks the same GSTIN.
+   * Calls [proceed] when saving may continue.
+   */
+  private checkDuplicateThen(mobileCode: string, mobile: string, gstin: string, excludeId: number | null,
+                             onError: (msg: string) => void, proceed: () => void): void {
+    this.customersService.checkDuplicate(mobileCode, mobile, gstin, excludeId).subscribe({
+      next: res => {
+        const d = res?.data || {};
+        const name = (m: any) => m.customerCode ? `${m.displayName} (${m.customerCode})` : m.displayName;
+        if (d.blocked && d.gstinMatches?.length) {
+          onError(`GSTIN already used by ${name(d.gstinMatches[0])}`);
+          return;
+        }
+        if (d.mobileMatches?.length) {
+          const ref = this.dialog.open(DialogboxComponent, {
+            width: '440px',
+            data: {
+              title: 'Mobile number already used',
+              message: `This number belongs to ${d.mobileMatches.map(name).join(', ')}. Families and brokers often share a phone. Save anyway?`,
+              confirmText: 'Save anyway',
+              cancelText: 'Go back'
+            }
+          });
+          ref.afterClosed().subscribe(ok => ok ? proceed() : onError('Not saved'));
+          return;
+        }
+        proceed();
+      },
+      // The server still blocks a duplicate GSTIN on save.
+      error: () => proceed()
+    });
   }
   loadShiftingTypes() {
     this.customersService.getShiftType().subscribe({
@@ -130,6 +198,7 @@ export class CustomerComponent implements OnInit {
     return this.customers.filter(customer => {
       const searchableText = [
         this.getCustomerName(customer),
+        customer.customerCode, customer.gstin,
         customer.username, customer.serviceArea, customer.accountNo,
         customer.isp, customer.mobileNo, customer.email,
         customer.shiftFromCity, customer.shiftToCity, customer.customerId
@@ -147,6 +216,7 @@ export class CustomerComponent implements OnInit {
   }
 
   getCustomerName(customer: CustomerModels): string {
+    if (customer.displayName) return customer.displayName;
     return [customer.firstName, customer.lastName].filter(Boolean).join(' ') || 'Customer';
   }
     getSerialNumber(customer: CustomerModels): string {
@@ -180,7 +250,7 @@ export class CustomerComponent implements OnInit {
   loadCustomers(pageNumber = this.currentPageNumber): void {
     this.isLoading = true;
     this.loadError = '';
-    this.customersService.getCustomers(pageNumber, this.pageSize).subscribe({
+    this.customersService.getCustomers(pageNumber, this.pageSize, { type: this.selectedType || null }).subscribe({
       next: response => {
         const customerList = this.extractCustomers(response);
         this.updatePagination(response, customerList.length);
@@ -214,6 +284,9 @@ export class CustomerComponent implements OnInit {
     this.companyService.getCurrentCompany().subscribe({
       next: response => {
         this.companyList = this.extractCompanies(response);
+        const company = this.companyList[0];
+        this.companyBusinessType = company?.businessType || null;
+        this.companyModules = Array.isArray(company?.enabledModules) ? company.enabledModules : [];
       },
       error: error => {
         console.error('Company API failed:', error);
@@ -264,15 +337,19 @@ export class CustomerComponent implements OnInit {
 
   nextCreateStep(): void {
     if (!this.validateCreateStep()) return;
+    if (this.createStep === 0 && !this.showShifting(this.newCustomer)) { this.createStep = this.createSteps.length - 1; return; }
     if (!this.isLastCreateStep) this.createStep++;
   }
-  prevCreateStep(): void { if (!this.isFirstCreateStep) this.createStep--; }
+  prevCreateStep(): void {
+    if (this.isLastCreateStep && !this.showShifting(this.newCustomer)) { this.createStep = 0; return; }
+    if (!this.isFirstCreateStep) this.createStep--;
+  }
   goToCreateStep(index: number): void { if (index < this.createStep) this.createStep = index; }
 
   validateCreateStep(): boolean {
     if (this.createStep === 0) {
-      if (!this.newCustomer.firstName?.trim()) { this.showCreateSnackbar('First name is required', true); return false; }
-      if (!this.newCustomer.lastName?.trim())  { this.showCreateSnackbar('Last name is required', true); return false; }
+      const profileProblem = profileError(this.newCustomer, this.isBusinessCustomer(this.newCustomer));
+      if (profileProblem) { this.showCreateSnackbar(profileProblem, true); return false; }
       if (!this.newCustomer.mobileNumber?.trim())  { this.showCreateSnackbar('Mobile number is required', true); return false; }
       if (this.isMobileInvalid(this.newCustomer, 'mobileNumber', 'mobileCode')) { this.showCreateSnackbar(`Mobile number must be ${this.mobileDigits(this.newCustomer.mobileCode)} digits for ${this.newCustomer.mobileCode}`, true); return false; }
       if (this.isMobileInvalid(this.newCustomer, 'alternateMobileNumber', 'alternateMobileCode')) { this.showCreateSnackbar(`Alternate mobile must be ${this.mobileDigits(this.newCustomer.alternateMobileCode)} digits for ${this.newCustomer.alternateMobileCode}`, true); return false; }
@@ -332,9 +409,23 @@ export class CustomerComponent implements OnInit {
     this.isCreating = true;
     this.createMessage = '';
     this.createError = '';
-    this.newCustomer.mobileNo = (this.newCustomer.mobileCode || '') + (this.newCustomer.mobileNumber || '');
-    this.newCustomer.alternateMobileNo = (this.newCustomer.alternateMobileCode || '') + (this.newCustomer.alternateMobileNumber || '');
-    this.customersService.createCustomer(this.newCustomer).subscribe({
+    // Code and national number are sent separately so web and app store phones the same way.
+    this.newCustomer.mobileNo = this.newCustomer.mobileNumber || '';
+    this.newCustomer.mobileCountryCode = this.newCustomer.mobileCode || DEFAULT_MOBILE_CODE;
+    this.newCustomer.alternateMobileNo = this.newCustomer.alternateMobileNumber || '';
+    this.newCustomer.alternateMobileCountryCode = this.newCustomer.alternateMobileNumber ? this.newCustomer.alternateMobileCode : null;
+    const payload = {
+      ...this.newCustomer,
+      ...profilePayload(this.newCustomer, this.isBusinessCustomer(this.newCustomer)),
+      shiftings: this.showShifting(this.newCustomer) ? this.newCustomer.shiftings : []
+    };
+    this.checkDuplicateThen(this.newCustomer.mobileCountryCode, this.newCustomer.mobileNo, payload.gstin, null,
+      msg => { this.isCreating = false; this.showCreateSnackbar(msg, true); },
+      () => this.submitCreate(payload));
+  }
+
+  private submitCreate(payload: any): void {
+    this.customersService.createCustomer(payload).subscribe({
       next: (res: any) => {
         this.isCreating = false;
         // The backend always answers HTTP 200 and embeds the real outcome in
@@ -381,10 +472,16 @@ export class CustomerComponent implements OnInit {
         const d = response?.data || response;
         if (!d) { this.updateError = 'Failed to load customer details.'; return; }
 
-        const parsedMobile = this.parsePhoneNumber(d.mobileNo || '');
-        const parsedAlternate = this.parsePhoneNumber(d.alternateMobileNo || '');
+        // Newer records carry the code separately; older ones may have "+91…" in the number.
+        const parsedMobile = d.mobileCountryCode
+          ? { code: d.mobileCountryCode, number: d.mobileNo || '' }
+          : this.parsePhoneNumber(d.mobileNo || '');
+        const parsedAlternate = d.alternateMobileCountryCode
+          ? { code: d.alternateMobileCountryCode, number: d.alternateMobileNo || '' }
+          : this.parsePhoneNumber(d.alternateMobileNo || '');
 
         this.customerToUpdate = {
+          ...profileFrom(d),
           customerId: d.customerId,
           firstName: d.firstName || '',
           lastName: d.lastName || '',
@@ -460,15 +557,19 @@ export class CustomerComponent implements OnInit {
 
   nextUpdateStep(): void {
     if (!this.validateUpdateStep()) return;
+    if (this.updateStep === 0 && !this.showShifting(this.customerToUpdate)) { this.updateStep = this.updateSteps.length - 1; return; }
     if (!this.isLastUpdateStep) this.updateStep++;
   }
-  prevUpdateStep(): void { if (!this.isFirstUpdateStep) this.updateStep--; }
+  prevUpdateStep(): void {
+    if (this.isLastUpdateStep && !this.showShifting(this.customerToUpdate)) { this.updateStep = 0; return; }
+    if (!this.isFirstUpdateStep) this.updateStep--;
+  }
   goToUpdateStep(index: number): void { if (index < this.updateStep) this.updateStep = index; }
 
   validateUpdateStep(): boolean {
     if (this.updateStep === 0) {
-      if (!this.customerToUpdate.firstName?.trim()) { this.showUpdateSnackbar('First name is required', true); return false; }
-      if (!this.customerToUpdate.lastName?.trim())  { this.showUpdateSnackbar('Last name is required', true); return false; }
+      const profileProblem = profileError(this.customerToUpdate, this.isBusinessCustomer(this.customerToUpdate));
+      if (profileProblem) { this.showUpdateSnackbar(profileProblem, true); return false; }
       if (!this.customerToUpdate.mobileNumber?.trim())  { this.showUpdateSnackbar('Mobile number is required', true); return false; }
       if (this.isMobileInvalid(this.customerToUpdate, 'mobileNumber', 'mobileCode')) { this.showUpdateSnackbar(`Mobile number must be ${this.mobileDigits(this.customerToUpdate.mobileCode)} digits for ${this.customerToUpdate.mobileCode}`, true); return false; }
       if (this.isMobileInvalid(this.customerToUpdate, 'alternateMobileNumber', 'alternateMobileCode')) { this.showUpdateSnackbar(`Alternate mobile must be ${this.mobileDigits(this.customerToUpdate.alternateMobileCode)} digits for ${this.customerToUpdate.alternateMobileCode}`, true); return false; }
@@ -527,17 +628,28 @@ export class CustomerComponent implements OnInit {
       customerId: this.customerToUpdate.customerId,
       firstName: this.customerToUpdate.firstName,
       lastName: this.customerToUpdate.lastName,
-      mobileNo: (this.customerToUpdate.mobileCode || '') + (this.customerToUpdate.mobileNumber || ''),
-      alternateMobileNo: (this.customerToUpdate.alternateMobileCode || '') + (this.customerToUpdate.alternateMobileNumber || ''),
+      mobileNo: this.customerToUpdate.mobileNumber || '',
+      mobileCountryCode: this.customerToUpdate.mobileCode || DEFAULT_MOBILE_CODE,
+      alternateMobileNo: this.customerToUpdate.alternateMobileNumber || '',
+      alternateMobileCountryCode: this.customerToUpdate.alternateMobileNumber ? this.customerToUpdate.alternateMobileCode : null,
       email: this.customerToUpdate.email,
       workEmail: this.customerToUpdate.workEmail,
       uuid: this.customerToUpdate.uuid,
-      shiftings: this.customerToUpdate.shiftings.map((s: any) => ({
-        ...s,
-        chargesDTO: s.charges  // send back as chargesDTO to match API
-      }))
+      ...profilePayload(this.customerToUpdate, this.isBusinessCustomer(this.customerToUpdate)),
+      shiftings: this.showShifting(this.customerToUpdate)
+        ? this.customerToUpdate.shiftings.map((s: any) => ({
+          ...s,
+          chargesDTO: s.charges  // send back as chargesDTO to match API
+        }))
+        : []
     };
 
+    this.checkDuplicateThen(payload.mobileCountryCode, payload.mobileNo, payload.gstin, payload.customerId,
+      msg => { this.isUpdating = false; this.showUpdateSnackbar(msg, true); },
+      () => this.submitUpdate(payload));
+  }
+
+  private submitUpdate(payload: any): void {
     this.customersService.updateCustomer(payload).subscribe({
       next: (res: any) => {
         this.isUpdating = false;
@@ -909,30 +1021,36 @@ export class CustomerComponent implements OnInit {
       email: '',
       workEmail: '',
       uuid: '',
+      ...emptyProfile(),
       shiftings: [this.getEmptyShiftingForm()]
     };
   }
 
-  /** Allowed digits for a mobile code, from the shared mobile-codes config. */
+  /** Allowed digits for a mobile code, from the server list COUNTRY_DIAL_CODE. */
   mobileDigits(code: string): number {
-    return getMobileDigits(code);
+    const c = this.countryCodes.find(x => x.code === code);
+    return c?.digits || getMobileDigits(code);
   }
 
   mobilePlaceholder(code: string): string {
-    return '0'.repeat(getMobileDigits(code));
+    return '0'.repeat(this.mobileDigits(code));
   }
 
   /** True when the number is present but does not match the code's digit count. */
   isMobileInvalid(model: any, numberField: string, codeField: string): boolean {
     const value = model?.[numberField];
     if (!value) return false;
-    return !getMobilePattern(model?.[codeField]).test(value);
+    return !new RegExp(`^[0-9]{${this.mobileDigits(model?.[codeField])}}$`).test(value);
+  }
+
+  private sanitizeMobile(value: string | null | undefined, code: string): string {
+    return (value ?? '').replace(/[^0-9]/g, '').slice(0, this.mobileDigits(code));
   }
 
   /** Keeps typing digit-only and capped at the selected country's length. */
   onMobileInput(model: any, numberField: string, codeField: string, event: Event): void {
     const input = event.target as HTMLInputElement;
-    const digits = sanitizeMobileNumber(input.value, model?.[codeField]);
+    const digits = this.sanitizeMobile(input.value, model?.[codeField]);
     if (input.value !== digits) {
       input.value = digits;
     }
@@ -942,7 +1060,7 @@ export class CustomerComponent implements OnInit {
   /** Re-trims an already typed number when the country code changes. */
   onMobileCodeChange(model: any, numberField: string, codeField: string): void {
     if (!model) return;
-    model[numberField] = sanitizeMobileNumber(model[numberField], model[codeField]);
+    model[numberField] = this.sanitizeMobile(model[numberField], model[codeField]);
   }
 
   /** Debounced server-driven lookup for a shifting's From/To City field. */
@@ -977,9 +1095,10 @@ export class CustomerComponent implements OnInit {
   }
 
   parsePhoneNumber(fullNo: string): { code: string, number: string } {
-    if (!fullNo) return { code: '+91', number: '' };
+    if (!fullNo) return { code: DEFAULT_MOBILE_CODE, number: '' };
     if (fullNo.startsWith('+')) {
-      const match = this.countryCodes.find(c => fullNo.startsWith(c.code));
+      const match = [...this.countryCodes].sort((a, b) => b.code.length - a.code.length)
+        .find(c => fullNo.startsWith(c.code));
       if (match) {
         return {
           code: match.code,
@@ -994,7 +1113,7 @@ export class CustomerComponent implements OnInit {
         };
       }
     }
-    return { code: '+91', number: fullNo };
+    return { code: DEFAULT_MOBILE_CODE, number: fullNo };
   }
 }
 

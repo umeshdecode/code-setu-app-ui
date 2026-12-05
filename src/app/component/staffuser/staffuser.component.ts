@@ -13,7 +13,7 @@ import { CompanyService } from 'src/app/services/company.service';
 import { forkJoin } from 'rxjs';
 import { debounceTime, distinctUntilChanged, filter, switchMap } from 'rxjs/operators';
 import { PlaceLookupService, PlaceSuggestion } from 'src/app/services/place-lookup.service';
-import { MOBILE_COUNTRIES, MobileCountry, getCountryFlag as countryFlag, getMobileDigits, getMobilePattern, sanitizeMobileNumber } from 'src/app/models/mobile-codes';
+import { MOBILE_COUNTRIES, MobileCountry, DEFAULT_MOBILE_CODE, getCountryFlag as countryFlag, getMobileDigits, getMobilePattern, sanitizeMobileNumber } from 'src/app/models/mobile-codes';
 
 
 @Component({
@@ -121,7 +121,7 @@ export class StaffuserComponent implements OnInit {
       lastName: ['', [Validators.required, Validators.minLength(2)]],
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.minLength(6)]],
-      mobileCode: ['+91'],
+      mobileCode: [DEFAULT_MOBILE_CODE],
       mobileNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
       country: ['India'],
       state: [''],
@@ -165,7 +165,7 @@ export class StaffuserComponent implements OnInit {
       lastName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       password: [''],
-      mobileCode: ['+91'],
+      mobileCode: [DEFAULT_MOBILE_CODE],
       mobileNumber: ['', [Validators.required]],
 
       alternateMobile: [''],
@@ -263,8 +263,8 @@ export class StaffuserComponent implements OnInit {
         const data = res.data || res;
         this.staffId = data.staffId ?? data.id ?? this.staffId;
 
-        const parsedMobile = this.parsePhone(data.mobileNumber || (data.mobileCode + data.mobileNumber), data.mobileCode || '+91');
-        const parsedAltMobile = this.parsePhone(data.alternateMobile, '+91');
+        const parsedMobile = this.parsePhone(data.mobileNumber || (data.mobileCode + data.mobileNumber), data.mobileCode || DEFAULT_MOBILE_CODE);
+        const parsedAltMobile = this.parsePhone(data.alternateMobile, DEFAULT_MOBILE_CODE);
 
         this.staffForm.patchValue({
           staffId: this.staffId,
@@ -327,7 +327,7 @@ export class StaffuserComponent implements OnInit {
   onReset() {
     if (confirm('Are you sure you want to reset the form? All unsaved changes will be lost.')) {
       this.staffForm.reset({
-        mobileCode: '+91',
+        mobileCode: DEFAULT_MOBILE_CODE,
         country: 'India',
         isActive: true
       });
@@ -434,8 +434,8 @@ export class StaffuserComponent implements OnInit {
     }
   }
   patchStaffData(data: any) {
-    const parsedMobile = this.parsePhone(data.mobileNumber || (data.mobileCode + data.mobileNumber), data.mobileCode || '+91');
-    const parsedAltMobile = this.parsePhone(data.alternateMobile, '+91');
+    const parsedMobile = this.parsePhone(data.mobileNumber || (data.mobileCode + data.mobileNumber), data.mobileCode || DEFAULT_MOBILE_CODE);
+    const parsedAltMobile = this.parsePhone(data.alternateMobile, DEFAULT_MOBILE_CODE);
 
     // Map the API data to your Form Controls
     this.staffForm.patchValue({
@@ -667,7 +667,7 @@ getSelectedDepartmentName(): string {
   return dept?.departmentName || '-';
 }
 
-parsePhone(fullNo: any, defaultCode: string = '+91'): { code: string, number: string } {
+parsePhone(fullNo: any, defaultCode: string = DEFAULT_MOBILE_CODE): { code: string, number: string } {
   if (fullNo === null || fullNo === undefined) return { code: defaultCode, number: '' };
   let str = fullNo.toString().replace(/[^\d+]/g, '').trim();
   if (!str) return { code: defaultCode, number: '' };
