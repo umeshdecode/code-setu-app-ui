@@ -1,0 +1,41 @@
+<div class="q-page">
+  <div class="q-card">
+    <div class="q-head">
+      <div>
+        <a class="q-note" routerLink="/quotations">← Quotations</a>
+        <h1>Charge heads and GST</h1>
+        <p class="q-sub">New quotation lines start with these values. Changing them does not change quotations already made.</p>
+      </div>
+      <div class="q-actions">
+        <button class="q-btn primary" [disabled]="saving || loading" (click)="save()">
+          <span class="material-icons">save</span>{{ saving ? 'Saving…' : 'Save' }}
+        </button>
+      </div>
+    </div>
+    <div class="q-empty" *ngIf="loading">Loading…</div>
+    <div class="q-error" *ngIf="error">{{ error }} <button class="q-btn" (click)="load()">Try again</button></div>
+    <div style="overflow-x:auto" *ngIf="!loading && heads.length">
+      <table class="q-table">
+        <thead><tr><th>On</th><th>Name on quotation</th><th>Used for</th><th>SAC</th><th>GST</th><th>Rate basis</th><th>Default rate</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let h of heads">
+            <td><input type="checkbox" [(ngModel)]="h.isActive"></td>
+            <td style="min-width:180px"><input class="q-input" [(ngModel)]="h.label"></td>
+            <td class="q-note">{{ typesOf(h) }}<span *ngIf="h.gta"> · Transport (GTA)</span></td>
+            <td style="width:110px"><input class="q-input" maxlength="8" [(ngModel)]="h.sacCode"></td>
+            <td style="width:90px">
+              <select class="q-select" [ngModel]="gstCode(h.gstRate)" (ngModelChange)="h.gstRate = +$event">
+                <option *ngFor="let g of options.list(L.GST_RATE)" [value]="g.code">{{ g.label }}</option>
+              </select></td>
+            <td style="min-width:150px">
+              <select class="q-select" [(ngModel)]="h.rateBasis">
+                <option *ngFor="let b of options.list(L.RATE_BASIS)" [ngValue]="b.code">{{ b.label }}</option>
+              </select></td>
+            <td style="width:120px"><input class="q-input" type="number" min="0" [(ngModel)]="h.defaultRate"
+                [placeholder]="h.percentOfDeclared ? '%' : '₹'"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

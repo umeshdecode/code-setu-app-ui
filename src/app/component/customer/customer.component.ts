@@ -8,7 +8,6 @@ import { StaffuserServiceService } from 'src/app/services/staffuser-service';
 import { TemplateService } from 'src/app/services/template.service';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogboxComponent } from '../dialogbox/dialogbox.component';
-import { QuotationDialogComponent } from '../quotation-dialog/quotation-dialog.component';
 import { PlaceLookupService, PlaceSuggestion } from 'src/app/services/place-lookup.service';
 import { OptionListService, OPTION_LISTS } from 'src/app/services/option-list.service';
 import { emptyProfile, profileError, profileFrom, profilePayload } from './customer-profile-form/customer-profile';
@@ -819,26 +818,9 @@ export class CustomerComponent implements OnInit {
     this.router.navigate(['/customer', customerId, 'shifting', shiftId]);
   }
 
+  /** Opens this customer's saved quotations, where a new one can be made. */
   generateQuotation(customer: CustomerRow): void {
-    const dialogRef = this.dialog.open(QuotationDialogComponent, {
-      width: '720px',
-      maxHeight: '90vh',
-      disableClose: false,
-      panelClass: 'quotation-dialog-container',
-      data: {
-        customerId: customer.customerId,
-        customerName: this.getCustomerName(customer)
-      }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      if (result?.blob) {
-        this.downloadBlob(result.blob, `quotation-${result.shiftingId}.pdf`);
-        this.showMessage('Quotation PDF downloaded successfully.');
-      } else if (result?.action === 'sent') {
-        this.showMessage(result.message || 'Quotation generated and sent to customer successfully.');
-      }
-    });
+    this.router.navigate(['/quotations'], { queryParams: { customerId: customer.customerId } });
   }
 
   generateInvoice(customer: CustomerRow): void {

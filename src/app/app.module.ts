@@ -40,7 +40,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { MatDialogModule } from '@angular/material/dialog';
 import { DialogboxComponent } from './component/dialogbox/dialogbox.component';
-import { QuotationDialogComponent } from './component/quotation-dialog/quotation-dialog.component';
+import { QuotationListComponent } from './component/quotation/quotation-list.component';
+import { QuotationEditorComponent } from './component/quotation/quotation-editor.component';
+import { QuotationViewComponent } from './component/quotation/quotation-view.component';
+import { ChargeHeadsComponent } from './component/quotation/charge-heads.component';
+import { InrPipe } from './component/quotation/inr.pipe';
 import { TemplatePreviewDialogComponent } from './component/template-preview-dialog/template-preview-dialog.component';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -131,7 +135,11 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
     WsDocumentsComponent,
     WsTimelineComponent,
     WsDetailsComponent,
-    QuotationDialogComponent
+    QuotationListComponent,
+    QuotationEditorComponent,
+    QuotationViewComponent,
+    ChargeHeadsComponent,
+    InrPipe
   ],
   imports: [
     BrowserModule,
