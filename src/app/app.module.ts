@@ -65,6 +65,7 @@ import { StaffDetailsComponent } from './component/staff-details/staff-details.c
 import { ImageCropperComponent } from './component/image-cropper/image-cropper.component';
 import { CreateplanComponent } from './component/createplan/createplan.component';
 import { CustomerComponent } from './component/customer/customer.component';
+import { CustomerProfileFormComponent } from './component/customer/customer-profile-form/customer-profile-form.component';
 import { CompanyComponent } from './component/company/company.component';
 import { PermissionComponent } from './component/permission/permission.component';
 import { VehicleManagementComponent } from './component/vehicle-management/vehicle-management.component';
@@ -110,6 +111,7 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
     ImageCropperComponent,
     CreateplanComponent,
     CustomerComponent,
+    CustomerProfileFormComponent,
     CompanyComponent,
     PermissionComponent,
     SyetemconfigurationComponent,

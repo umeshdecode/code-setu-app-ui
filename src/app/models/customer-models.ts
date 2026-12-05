@@ -30,6 +30,42 @@ export interface CustomerModels {
   deleteFlag?: boolean;
 
   shiftings?: Shifting[];
+
+  // Party profile (Phase B)
+  customerCode?: string;
+  customerType?: string;
+  displayName?: string;
+  legalName?: string;
+  gstin?: string;
+  pan?: string;
+  stateCode?: string;
+  contactPerson?: string;
+  billingAddress?: string;
+  billingCity?: string;
+  billingState?: string;
+  billingPincode?: string;
+  creditDays?: number;
+  creditLimit?: number;
+  defaultLrPaymentTerm?: string;
+  notes?: string;
+  roles?: string[];
+  tags?: string[];
+  addresses?: CustomerAddress[];
+}
+
+export interface CustomerAddress {
+  addressId?: number;
+  label?: string;
+  contactPerson?: string;
+  contactNo?: string;
+  address?: string;
+  city?: string;
+  state?: string;
+  stateCode?: string;
+  pincode?: string;
+  gstin?: string;
+  defaultBilling?: boolean;
+  defaultDelivery?: boolean;
 }
 
 export interface Shifting {

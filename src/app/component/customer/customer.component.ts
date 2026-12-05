@@ -10,6 +10,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { DialogboxComponent } from '../dialogbox/dialogbox.component';
 import { QuotationDialogComponent } from '../quotation-dialog/quotation-dialog.component';
 import { PlaceLookupService, PlaceSuggestion } from 'src/app/services/place-lookup.service';
+import { OptionListService, OPTION_LISTS } from 'src/app/services/option-list.service';
+import { emptyProfile, profileError, profileFrom, profilePayload } from './customer-profile-form/customer-profile';
 
 type ConnectionStatus = 'Online' | 'Offline';
 type CustomerRow = CustomerModels & {
@@ -45,6 +47,12 @@ export class CustomerComponent implements OnInit {
   staffLoadError = '';
   companyList: any[] = [];
   shiftingTypes: any[] = [];
+  /** Company business type and enabled modules (decide customer type default and shifting section). */
+  companyBusinessType: string | null = null;
+  companyModules: string[] = [];
+  /** CUSTOMER_TYPE filter for the list, or '' for all. */
+  selectedType = '';
+  readonly OPTION_LISTS = OPTION_LISTS;
 
   companyLoadError = '';
 
@@ -87,7 +95,8 @@ export class CustomerComponent implements OnInit {
     private templateService: TemplateService,
     private dialog: MatDialog,
     private router: Router,
-    private placeLookup: PlaceLookupService
+    private placeLookup: PlaceLookupService,
+    public optionLists: OptionListService
   ) { }
 
   ngOnInit(): void {
@@ -95,6 +104,64 @@ export class CustomerComponent implements OnInit {
     this.loadStaffList();
     this.loadCompanyList();
     this.loadShiftingTypes();
+    this.optionLists.load([OPTION_LISTS.CUSTOMER_TYPE]).subscribe();
+  }
+
+  // ── Customer type helpers ───────────────────────────────────────────
+  hasModule(m: string): boolean { return !this.companyModules.length || this.companyModules.includes(m); }
+
+  isBusinessCustomer(m: any): boolean {
+    return !!this.optionLists.find(OPTION_LISTS.CUSTOMER_TYPE, m?.customerType)?.meta?.['business'];
+  }
+
+  /** Shifting steps apply to packers & movers; a "both" company chooses per customer. */
+  showShifting(m: any): boolean {
+    if (!this.hasModule('SHIFTING')) return false;
+    if (this.hasModule('CONSIGNMENT')) return m?.withShifting !== false;
+    return true;
+  }
+
+  customerTypeLabel(code?: string | null): string {
+    return code ? this.optionLists.labelOf(OPTION_LISTS.CUSTOMER_TYPE, code) : '';
+  }
+
+  onTypeFilterChange(): void {
+    this.currentPageNumber = 0;
+    this.loadCustomers(0);
+  }
+
+  /**
+   * Warns about another customer with the same mobile and blocks the same GSTIN.
+   * Calls [proceed] when saving may continue.
+   */
+  private checkDuplicateThen(mobile: string, gstin: string, excludeId: number | null,
+                             onError: (msg: string) => void, proceed: () => void): void {
+    this.customersService.checkDuplicate(mobile, gstin, excludeId).subscribe({
+      next: res => {
+        const d = res?.data || {};
+        const name = (m: any) => m.customerCode ? `${m.displayName} (${m.customerCode})` : m.displayName;
+        if (d.blocked && d.gstinMatches?.length) {
+          onError(`GSTIN already used by ${name(d.gstinMatches[0])}`);
+          return;
+        }
+        if (d.mobileMatches?.length) {
+          const ref = this.dialog.open(DialogboxComponent, {
+            width: '440px',
+            data: {
+              title: 'Mobile number already used',
+              message: `This number belongs to ${d.mobileMatches.map(name).join(', ')}. Families and brokers often share a phone. Save anyway?`,
+              confirmText: 'Save anyway',
+              cancelText: 'Go back'
+            }
+          });
+          ref.afterClosed().subscribe(ok => ok ? proceed() : onError('Not saved'));
+          return;
+        }
+        proceed();
+      },
+      // The server still blocks a duplicate GSTIN on save.
+      error: () => proceed()
+    });
   }
   loadShiftingTypes() {
     this.customersService.getShiftType().subscribe({
@@ -130,6 +197,7 @@ export class CustomerComponent implements OnInit {
     return this.customers.filter(customer => {
       const searchableText = [
         this.getCustomerName(customer),
+        customer.customerCode, customer.gstin,
         customer.username, customer.serviceArea, customer.accountNo,
         customer.isp, customer.mobileNo, customer.email,
         customer.shiftFromCity, customer.shiftToCity, customer.customerId
@@ -147,6 +215,7 @@ export class CustomerComponent implements OnInit {
   }
 
   getCustomerName(customer: CustomerModels): string {
+    if (customer.displayName) return customer.displayName;
     return [customer.firstName, customer.lastName].filter(Boolean).join(' ') || 'Customer';
   }
     getSerialNumber(customer: CustomerModels): string {
@@ -180,7 +249,7 @@ export class CustomerComponent implements OnInit {
   loadCustomers(pageNumber = this.currentPageNumber): void {
     this.isLoading = true;
     this.loadError = '';
-    this.customersService.getCustomers(pageNumber, this.pageSize).subscribe({
+    this.customersService.getCustomers(pageNumber, this.pageSize, { type: this.selectedType || null }).subscribe({
       next: response => {
         const customerList = this.extractCustomers(response);
         this.updatePagination(response, customerList.length);
@@ -214,6 +283,9 @@ export class CustomerComponent implements OnInit {
     this.companyService.getCurrentCompany().subscribe({
       next: response => {
         this.companyList = this.extractCompanies(response);
+        const company = this.companyList[0];
+        this.companyBusinessType = company?.businessType || null;
+        this.companyModules = Array.isArray(company?.enabledModules) ? company.enabledModules : [];
       },
       error: error => {
         console.error('Company API failed:', error);
@@ -264,15 +336,19 @@ export class CustomerComponent implements OnInit {
 
   nextCreateStep(): void {
     if (!this.validateCreateStep()) return;
+    if (this.createStep === 0 && !this.showShifting(this.newCustomer)) { this.createStep = this.createSteps.length - 1; return; }
     if (!this.isLastCreateStep) this.createStep++;
   }
-  prevCreateStep(): void { if (!this.isFirstCreateStep) this.createStep--; }
+  prevCreateStep(): void {
+    if (this.isLastCreateStep && !this.showShifting(this.newCustomer)) { this.createStep = 0; return; }
+    if (!this.isFirstCreateStep) this.createStep--;
+  }
   goToCreateStep(index: number): void { if (index < this.createStep) this.createStep = index; }
 
   validateCreateStep(): boolean {
     if (this.createStep === 0) {
-      if (!this.newCustomer.firstName?.trim()) { this.showCreateSnackbar('First name is required', true); return false; }
-      if (!this.newCustomer.lastName?.trim())  { this.showCreateSnackbar('Last name is required', true); return false; }
+      const profileProblem = profileError(this.newCustomer, this.isBusinessCustomer(this.newCustomer));
+      if (profileProblem) { this.showCreateSnackbar(profileProblem, true); return false; }
       if (!this.newCustomer.mobileNumber?.trim())  { this.showCreateSnackbar('Mobile number is required', true); return false; }
       if (this.isMobileInvalid(this.newCustomer, 'mobileNumber', 'mobileCode')) { this.showCreateSnackbar(`Mobile number must be ${this.mobileDigits(this.newCustomer.mobileCode)} digits for ${this.newCustomer.mobileCode}`, true); return false; }
       if (this.isMobileInvalid(this.newCustomer, 'alternateMobileNumber', 'alternateMobileCode')) { this.showCreateSnackbar(`Alternate mobile must be ${this.mobileDigits(this.newCustomer.alternateMobileCode)} digits for ${this.newCustomer.alternateMobileCode}`, true); return false; }
@@ -334,7 +410,18 @@ export class CustomerComponent implements OnInit {
     this.createError = '';
     this.newCustomer.mobileNo = (this.newCustomer.mobileCode || '') + (this.newCustomer.mobileNumber || '');
     this.newCustomer.alternateMobileNo = (this.newCustomer.alternateMobileCode || '') + (this.newCustomer.alternateMobileNumber || '');
-    this.customersService.createCustomer(this.newCustomer).subscribe({
+    const payload = {
+      ...this.newCustomer,
+      ...profilePayload(this.newCustomer, this.isBusinessCustomer(this.newCustomer)),
+      shiftings: this.showShifting(this.newCustomer) ? this.newCustomer.shiftings : []
+    };
+    this.checkDuplicateThen(this.newCustomer.mobileNo, payload.gstin, null,
+      msg => { this.isCreating = false; this.showCreateSnackbar(msg, true); },
+      () => this.submitCreate(payload));
+  }
+
+  private submitCreate(payload: any): void {
+    this.customersService.createCustomer(payload).subscribe({
       next: (res: any) => {
         this.isCreating = false;
         // The backend always answers HTTP 200 and embeds the real outcome in
@@ -385,6 +472,7 @@ export class CustomerComponent implements OnInit {
         const parsedAlternate = this.parsePhoneNumber(d.alternateMobileNo || '');
 
         this.customerToUpdate = {
+          ...profileFrom(d),
           customerId: d.customerId,
           firstName: d.firstName || '',
           lastName: d.lastName || '',
@@ -460,15 +548,19 @@ export class CustomerComponent implements OnInit {
 
   nextUpdateStep(): void {
     if (!this.validateUpdateStep()) return;
+    if (this.updateStep === 0 && !this.showShifting(this.customerToUpdate)) { this.updateStep = this.updateSteps.length - 1; return; }
     if (!this.isLastUpdateStep) this.updateStep++;
   }
-  prevUpdateStep(): void { if (!this.isFirstUpdateStep) this.updateStep--; }
+  prevUpdateStep(): void {
+    if (this.isLastUpdateStep && !this.showShifting(this.customerToUpdate)) { this.updateStep = 0; return; }
+    if (!this.isFirstUpdateStep) this.updateStep--;
+  }
   goToUpdateStep(index: number): void { if (index < this.updateStep) this.updateStep = index; }
 
   validateUpdateStep(): boolean {
     if (this.updateStep === 0) {
-      if (!this.customerToUpdate.firstName?.trim()) { this.showUpdateSnackbar('First name is required', true); return false; }
-      if (!this.customerToUpdate.lastName?.trim())  { this.showUpdateSnackbar('Last name is required', true); return false; }
+      const profileProblem = profileError(this.customerToUpdate, this.isBusinessCustomer(this.customerToUpdate));
+      if (profileProblem) { this.showUpdateSnackbar(profileProblem, true); return false; }
       if (!this.customerToUpdate.mobileNumber?.trim())  { this.showUpdateSnackbar('Mobile number is required', true); return false; }
       if (this.isMobileInvalid(this.customerToUpdate, 'mobileNumber', 'mobileCode')) { this.showUpdateSnackbar(`Mobile number must be ${this.mobileDigits(this.customerToUpdate.mobileCode)} digits for ${this.customerToUpdate.mobileCode}`, true); return false; }
       if (this.isMobileInvalid(this.customerToUpdate, 'alternateMobileNumber', 'alternateMobileCode')) { this.showUpdateSnackbar(`Alternate mobile must be ${this.mobileDigits(this.customerToUpdate.alternateMobileCode)} digits for ${this.customerToUpdate.alternateMobileCode}`, true); return false; }
@@ -532,12 +624,21 @@ export class CustomerComponent implements OnInit {
       email: this.customerToUpdate.email,
       workEmail: this.customerToUpdate.workEmail,
       uuid: this.customerToUpdate.uuid,
-      shiftings: this.customerToUpdate.shiftings.map((s: any) => ({
-        ...s,
-        chargesDTO: s.charges  // send back as chargesDTO to match API
-      }))
+      ...profilePayload(this.customerToUpdate, this.isBusinessCustomer(this.customerToUpdate)),
+      shiftings: this.showShifting(this.customerToUpdate)
+        ? this.customerToUpdate.shiftings.map((s: any) => ({
+          ...s,
+          chargesDTO: s.charges  // send back as chargesDTO to match API
+        }))
+        : []
     };
 
+    this.checkDuplicateThen(payload.mobileNo, payload.gstin, payload.customerId,
+      msg => { this.isUpdating = false; this.showUpdateSnackbar(msg, true); },
+      () => this.submitUpdate(payload));
+  }
+
+  private submitUpdate(payload: any): void {
     this.customersService.updateCustomer(payload).subscribe({
       next: (res: any) => {
         this.isUpdating = false;
@@ -909,6 +1010,7 @@ export class CustomerComponent implements OnInit {
       email: '',
       workEmail: '',
       uuid: '',
+      ...emptyProfile(),
       shiftings: [this.getEmptyShiftingForm()]
     };
   }
