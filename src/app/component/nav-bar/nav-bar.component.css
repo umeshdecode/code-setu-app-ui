@@ -1,7 +1,7 @@
 /* Sticky Navbar */
 .mat-toolbar {
-    background: var(--app-header-gradient) !important;
-    color: #ffffff !important;
+    background: var(--app-primary) !important;
+    color: var(--app-primary-contrast) !important;
     box-shadow: 0 4px 20px var(--app-primary-shadow);
     transition: all 0.3s ease;
     position: sticky;
@@ -50,13 +50,13 @@
 /* Mobile Menu Toggle Button */
 .mobile-menu-toggle {
     display: none;
-    color: white !important;
+    color: var(--app-sidebar-text) !important;
 }
 
 /* All navbar links/buttons */
 .mat-toolbar a[mat-button],
 .mat-toolbar button[mat-button] {
-    color: #ffffff !important;
+    color: var(--app-sidebar-text) !important;
     transition: all 0.3s ease;
     position: relative;
     white-space: nowrap;
@@ -66,7 +66,7 @@
 
 .mat-toolbar a[mat-button]:hover,
 .mat-toolbar button[mat-button]:hover {
-    background-color: rgba(255, 255, 255, 0.1) !important;
+    background-color: var(--app-sidebar-hover-bg) !important;
     transform: translateY(-2px);
 }
 
@@ -78,7 +78,7 @@
     height: 2px;
     bottom: 5px;
     left: 50%;
-    background-color: white;
+    background-color: var(--app-sidebar-text);
     transition: all 0.3s ease-in-out;
 }
 
@@ -99,7 +99,7 @@
 
 /* Scrolled navbar effect */
 .mat-toolbar.scrolled {
-    background: var(--app-header-gradient) !important;
+    background: var(--app-primary) !important;
     box-shadow: 0 6px 25px var(--app-primary-shadow);
 }
 
@@ -118,7 +118,7 @@
     top: 64px;
     left: 0;
     right: 0;
-    background: var(--app-sidebar-gradient);
+    background: var(--app-sidebar-bg);
     box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
     padding: 20px 0;
     max-height: calc(100vh - 64px);
@@ -148,13 +148,13 @@
     width: 100%;
     text-align: left !important;
     padding: 15px 30px !important;
-    color: white !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--app-sidebar-text) !important;
+    border-bottom: 1px solid var(--app-sidebar-hover-bg);
 }
 
 .mobile-menu a:hover,
 .mobile-menu button:hover {
-    background-color: rgba(255, 255, 255, 0.1) !important;
+    background-color: var(--app-sidebar-hover-bg) !important;
 }
 
 .mobile-menu .mat-icon {
@@ -256,7 +256,7 @@
 }
 
 .profile-button:hover {
-  background-color: rgba(255, 255, 255, 0.1);
+  background-color: var(--app-sidebar-hover-bg);
 }
 
 .user-name {
@@ -292,21 +292,21 @@
   display: flex;
   align-items: center;
   padding: 16px !important;
-  background: var(--app-action-gradient);
-  color: white;
+  background: var(--app-primary);
+  color: var(--app-primary-contrast);
   cursor: default !important;
   gap: 12px;
 }
 
 .profile-header:hover {
-  background: var(--app-action-gradient) !important;
+  background: var(--app-primary) !important;
 }
 
 .avatar-circle {
   width: 50px;
   height: 50px;
   border-radius: 50%;
-  background-color: rgba(255, 255, 255, 0.2);
+  background-color: var(--app-sidebar-hover-bg-strong);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -317,7 +317,7 @@
   font-size: 36px;
   width: 36px;
   height: 36px;
-  color: white;
+  color: var(--app-sidebar-text);
 }
 
 .user-info {
@@ -359,7 +359,7 @@
 }
 
 ::ng-deep .profile-menu .mat-mdc-menu-item mat-icon {
-  color: #666;
+  color: var(--app-muted-text);
   font-size: 20px;
   width: 20px;
   height: 20px;
@@ -371,7 +371,7 @@
 }
 
 ::ng-deep .profile-menu .mat-mdc-menu-item:hover {
-  background-color: #f5f5f5;
+  background-color: var(--app-surface-muted);
 }
 
 ::ng-deep .profile-menu .mat-mdc-menu-item:hover mat-icon {
@@ -380,15 +380,15 @@
 
 /* Logout Button */
 ::ng-deep .profile-menu .logout-button {
-  color: #d32f2f;
+  color: var(--app-error);
 }
 
 ::ng-deep .profile-menu .logout-button mat-icon {
-  color: #d32f2f !important;
+  color: var(--app-error) !important;
 }
 
 ::ng-deep .profile-menu .logout-button:hover {
-  background-color: #ffebee;
+  background-color: var(--app-error-soft);
 }
 
 /* Divider */

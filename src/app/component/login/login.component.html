@@ -9,7 +9,7 @@
       <p>Transport Business, Ab Digital!!</p>
     </div>
 
-    <mat-tab-group mat-stretch-tabs>
+    <mat-tab-group mat-stretch-tabs (selectedTabChange)="onTabChange()">
 
       <!-- EMAIL LOGIN -->
       <mat-tab label="Email">
@@ -17,10 +17,16 @@
 
           <mat-form-field appearance="outline" class="full">
             <mat-label>Email</mat-label>
-            <input matInput type="email" [(ngModel)]="credential.email" name="email" required>
+            <input matInput type="email" [(ngModel)]="credential.email" name="email" required
+              (blur)="checkEmailExists()" (ngModelChange)="userExists = null">
           </mat-form-field>
+          <small class="error-msg" *ngIf="checkingEmail">Checking...</small>
+          <small class="error-msg" *ngIf="userExists === false">
+            No account found with this email.
+            <a style="cursor:pointer; text-decoration:underline;" (click)="goToSignup()">Sign up instead?</a>
+          </small>
 
-          <mat-form-field appearance="outline" class="full">
+          <mat-form-field appearance="outline" class="full" *ngIf="userExists !== false">
             <mat-label>Password</mat-label>
             <input matInput [type]="hidePassword ? 'password' : 'text'" [(ngModel)]="credential.password"
               name="password" required>
@@ -29,7 +35,7 @@
             </button>
           </mat-form-field>
 
-          <button mat-raised-button color="primary" class="btn" [disabled]="loginForm.invalid">Login</button>
+          <button mat-raised-button color="primary" class="btn" [disabled]="loginForm.invalid || userExists === false">Login</button>
         </form>
         <!-- <a href=""></a> -->
         <button class="mat-mdc-stroked-button google-btn">
@@ -48,16 +54,18 @@
           <div class="mobile-field-container">
             <mat-form-field appearance="outline" class="mobile-code-field">
               <mat-label>Code</mat-label>
-              <mat-select [(ngModel)]="otp.mobileCode" name="mobileCode">
+              <mat-select [(ngModel)]="otp.mobileCode" name="mobileCode" (selectionChange)="onMobileCodeChange()">
                 <mat-option *ngFor="let c of countryCodes" [value]="c.code">
-                  {{c.cca2 ? c.cca2 + ' (' + c.code + ')' : c.code + ' (' + c.name + ')'}}
+                  {{ c.flag }} {{ c.code }}
                 </mat-option>
               </mat-select>
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="mobile-number-field">
               <mat-label>Mobile Number</mat-label>
-              <input matInput type="tel" [(ngModel)]="otp.mobile" name="mobile" required>
+              <input matInput type="tel" [(ngModel)]="otp.mobile" name="mobile" required
+                [placeholder]="mobilePlaceholder" (input)="onMobileInput($event)"
+                [maxLength]="mobileDigits" inputmode="numeric">
             </mat-form-field>
           </div>
 
@@ -86,16 +94,7 @@
           <span>OR</span>
         </div>
 
-        <!-- <button mat-stroked-button class="google-btn" type="button">
-          <img src="assets/images/google.svg" alt="Google">
-          Continue with Google
-        </button> -->
-        <button class="mat-mdc-stroked-button google-btn">
-          <span class="mdc-button__label">
-            <img src="google-logo.webp"> Continue with Google
-          </span>
-        </button>
-
+        <div id="googleSignInDiv" class="google-btn"></div>
 
       </mat-tab>
 

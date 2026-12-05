@@ -3,14 +3,15 @@ import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { LoaderComponent } from '../loader/loader.component';
-import { VehiclePayload, VehicleService } from 'src/app/services/vehicle.service';
+import { VehicleBrand, VehicleModel, VehiclePayload, VehicleService } from 'src/app/services/vehicle.service';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { DialogboxComponent } from '../dialogbox/dialogbox.component';
+import { VehicleTypePickerComponent } from '../shared/vehicle-type-picker/vehicle-type-picker.component';
 
 @Component({
   selector: 'app-vehicle',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule, LoaderComponent, MatDialogModule],
+  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule, LoaderComponent, MatDialogModule, VehicleTypePickerComponent],
   templateUrl: './vehicle.component.html',
   styleUrls: ['./vehicle.component.css']
 })
@@ -27,6 +28,10 @@ export class VehicleComponent implements OnInit {
   message = '';
   error = '';
   showForm = true;
+  manufacturerBrands: VehicleBrand[] = [];
+  manufacturers: string[] = [];
+  models: VehicleModel[] = [];
+  isLoadingModels = false;
 
   constructor(
     private fb: FormBuilder,
@@ -37,10 +42,55 @@ export class VehicleComponent implements OnInit {
   ngOnInit(): void {
     this.initForm();
     this.loadVehicles();
+    this.loadManufacturers();
+
+    this.vehicleForm.get('manufacturer')?.valueChanges.subscribe(manufacturer => {
+      this.vehicleForm.get('model')?.setValue('');
+      this.models = [];
+      if (manufacturer) {
+        this.loadModelsForManufacturer(manufacturer);
+      }
+    });
+  }
+
+  loadManufacturers(): void {
+    this.vehicleService.getManufacturers().subscribe({
+      next: response => {
+        this.manufacturerBrands = this.extractList(response);
+        this.manufacturers = this.manufacturerBrands.map(b => b.name);
+      },
+      error: error => console.error('Failed to load manufacturers:', error)
+    });
+  }
+
+  loadModelsForManufacturer(manufacturer: string): void {
+    const slug = this.manufacturerBrands.find(b => b.name === manufacturer)?.slug;
+    if (!slug) {
+      this.models = [];
+      return;
+    }
+
+    this.isLoadingModels = true;
+    this.vehicleService.getModelsForManufacturer(slug).subscribe({
+      next: response => {
+        this.models = this.extractList(response);
+        this.isLoadingModels = false;
+      },
+      error: error => {
+        console.error('Failed to load models:', error);
+        this.isLoadingModels = false;
+      }
+    });
   }
 
   get isApiBusy(): boolean {
     return this.isLoading || this.isSaving || this.isDeleting;
+  }
+
+  get modelPlaceholder(): string {
+    if (this.isLoadingModels) return 'Loading models...';
+    if (!this.vehicleForm.get('manufacturer')?.value) return '-- Select manufacturer first --';
+    return '-- Select Model --';
   }
 
   get filteredVehicles(): any[] {
@@ -71,6 +121,12 @@ export class VehicleComponent implements OnInit {
       mileage: [0, [Validators.required, Validators.min(0)]],
       capacity: [0, [Validators.required, Validators.min(1)]],
       weightUnit: ['Kg', Validators.required],
+      capacityCbm: [null],
+      lengthCm: [null],
+      widthCm: [null],
+      heightCm: [null],
+      bodyType: ['OPEN'],
+      equipmentTags: [''],
       status: ['AVAILABLE', Validators.required],
       fuelType: ['DIESEL', Validators.required],
       registrationDate: [new Date().toISOString().slice(0, 10), Validators.required],
@@ -119,6 +175,12 @@ export class VehicleComponent implements OnInit {
       manufacturer: formVal.manufacturer,
       mileage: formVal.mileage,
       capacityKg: computedCapacityKg,
+      capacityCbm: formVal.capacityCbm || undefined,
+      lengthCm: formVal.lengthCm || undefined,
+      widthCm: formVal.widthCm || undefined,
+      heightCm: formVal.heightCm || undefined,
+      bodyType: formVal.bodyType || undefined,
+      equipmentTags: formVal.equipmentTags || undefined,
       status: formVal.status,
       fuelType: formVal.fuelType,
       registrationDate: formVal.registrationDate,
@@ -151,7 +213,13 @@ export class VehicleComponent implements OnInit {
     
     const capKg = vehicle.capacityKg || 0;
     const isTon = capKg > 0 && capKg % 1000 === 0;
-    
+
+    if (vehicle.manufacturer) {
+      this.loadModelsForManufacturer(vehicle.manufacturer);
+    }
+
+    // emitEvent: false - avoids the manufacturer valueChanges listener resetting
+    // the model value we're patching in the same call.
     this.vehicleForm.patchValue({
       chassisNumber: vehicle.chassisNumber || '',
       engineNumber: vehicle.engineNumber || '',
@@ -162,13 +230,19 @@ export class VehicleComponent implements OnInit {
       mileage: vehicle.mileage || 0,
       capacity: isTon ? capKg / 1000 : capKg,
       weightUnit: isTon ? 'Ton' : 'Kg',
+      capacityCbm: vehicle.capacityCbm ?? null,
+      lengthCm: vehicle.lengthCm ?? null,
+      widthCm: vehicle.widthCm ?? null,
+      heightCm: vehicle.heightCm ?? null,
+      bodyType: vehicle.bodyType || 'OPEN',
+      equipmentTags: vehicle.equipmentTags || '',
       status: vehicle.status || 'AVAILABLE',
       fuelType: vehicle.fuelType || 'DIESEL',
       registrationDate: vehicle.registrationDate || '',
       insuranceExpiryDate: vehicle.insuranceExpiryDate || '',
       pollutionExpiryDate: vehicle.pollutionExpiryDate || '',
       currentLocation: vehicle.currentLocation || ''
-    });
+    }, { emitEvent: false });
   }
 
   delete(id: number): void {
@@ -213,6 +287,12 @@ export class VehicleComponent implements OnInit {
       mileage: 0,
       capacity: 0,
       weightUnit: 'Kg',
+      capacityCbm: null,
+      lengthCm: null,
+      widthCm: null,
+      heightCm: null,
+      bodyType: 'OPEN',
+      equipmentTags: '',
       status: 'AVAILABLE',
       fuelType: 'DIESEL',
       registrationDate: new Date().toISOString().slice(0, 10)

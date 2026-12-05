@@ -1,0 +1,139 @@
+<app-loader [isLoading]="isLoading"></app-loader>
+
+<div class="details-panel" *ngIf="!isLoading">
+
+  <div class="panel-header">
+    <span class="panel-title">Shifting Details</span>
+    <button class="btn-edit" (click)="enterEdit()" *ngIf="!isEditMode && shift">
+      <i class="material-icons">edit</i> Edit
+    </button>
+  </div>
+
+  <div class="success-banner" *ngIf="successMessage">
+    <i class="material-icons">check_circle</i> {{ successMessage }}
+  </div>
+  <div class="error-banner" *ngIf="errorMessage">
+    <i class="material-icons">error_outline</i> {{ errorMessage }}
+  </div>
+
+  <!-- View Mode -->
+  <div class="details-grid" *ngIf="!isEditMode && shift">
+    <div class="detail-item readonly">
+      <span class="detail-label">Customer</span>
+      <span class="detail-value">{{ customerName }}</span>
+    </div>
+    <div class="detail-item readonly">
+      <span class="detail-label">Shift ID</span>
+      <span class="detail-value mono">{{ shift.shiftNumber || shift.shiftId || shiftId }}</span>
+    </div>
+    <div class="detail-item readonly">
+      <span class="detail-label">Created Date</span>
+      <span class="detail-value">{{ formatDate(shift.createdAt || shift.createdDate) }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">From City</span>
+      <span class="detail-value">{{ shift.shiftFromCity || '—' }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">To City</span>
+      <span class="detail-value">{{ shift.shiftToCity || '—' }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Shift Type</span>
+      <span class="detail-value">{{ shift.shiftingType || '—' }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Status</span>
+      <span class="detail-value"><span class="status-chip">{{ shift.status || '—' }}</span></span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Move Date</span>
+      <span class="detail-value">{{ formatDate(shift.shiftingStartDate) }}</span>
+    </div>
+    <div class="detail-item">
+      <span class="detail-label">Reach Date</span>
+      <span class="detail-value">{{ formatDate(shift.shiftingEndDate || shift.shiftReachedDate) }}</span>
+    </div>
+    <div class="detail-item full-width">
+      <span class="detail-label">From Address</span>
+      <span class="detail-value">{{ shift.fromAddress || '—' }}</span>
+    </div>
+    <div class="detail-item full-width">
+      <span class="detail-label">To Address</span>
+      <span class="detail-value">{{ shift.toAddress || '—' }}</span>
+    </div>
+  </div>
+
+  <!-- Edit Mode -->
+  <form class="details-grid" *ngIf="isEditMode" #detailsForm="ngForm">
+    <!-- Read-only fields -->
+    <div class="detail-item readonly">
+      <span class="detail-label">Customer</span>
+      <span class="detail-value">{{ customerName }}</span>
+    </div>
+    <div class="detail-item readonly">
+      <span class="detail-label">Shift ID</span>
+      <span class="detail-value mono">{{ shift?.shiftingId || shift?.shiftNumber || shiftId }}</span>
+    </div>
+    <div class="detail-item readonly">
+      <span class="detail-label">Created Date</span>
+      <span class="detail-value">{{ formatDate(shift?.createdAt || shift?.createdDate) }}</span>
+    </div>
+
+    <!-- Editable fields -->
+    <div class="form-field">
+      <label class="field-label">From City</label>
+      <input class="field-input" [(ngModel)]="formData.shiftFromCity" name="shiftFromCity" placeholder="From City">
+    </div>
+    <div class="form-field">
+      <label class="field-label">To City</label>
+      <input class="field-input" [(ngModel)]="formData.shiftToCity" name="shiftToCity" placeholder="To City">
+    </div>
+    <div class="form-field">
+      <label class="field-label">Shift Type</label>
+      <select class="field-input" [(ngModel)]="formData.shiftingType" name="shiftingType">
+        <option value="">Select type</option>
+        <option *ngFor="let t of shiftTypes" [value]="t">{{ t }}</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label class="field-label">Status</label>
+      <select class="field-input" [(ngModel)]="formData.status" name="status">
+        <option value="">Select status</option>
+        <option *ngFor="let s of statusOptions" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label class="field-label">Move Date</label>
+      <input type="date" class="field-input" [(ngModel)]="formData.shiftingStartDate" name="shiftingStartDate">
+    </div>
+    <div class="form-field">
+      <label class="field-label">Reach Date</label>
+      <input type="date" class="field-input" [(ngModel)]="formData.shiftingEndDate" name="shiftingEndDate">
+    </div>
+    <div class="form-field full-width">
+      <label class="field-label">From Address</label>
+      <textarea class="field-input" [(ngModel)]="formData.fromAddress" name="fromAddress"
+        rows="2" placeholder="From Address"></textarea>
+    </div>
+    <div class="form-field full-width">
+      <label class="field-label">To Address</label>
+      <textarea class="field-input" [(ngModel)]="formData.toAddress" name="toAddress"
+        rows="2" placeholder="To Address"></textarea>
+    </div>
+
+    <div class="form-actions full-width">
+      <button class="btn-cancel" type="button" (click)="cancelEdit()" [disabled]="isSaving">Cancel</button>
+      <button class="btn-save" type="button" (click)="save()" [disabled]="isSaving">
+        <i class="material-icons spin" *ngIf="isSaving">sync</i>
+        {{ isSaving ? 'Saving…' : 'Save Changes' }}
+      </button>
+    </div>
+  </form>
+
+  <div class="empty-state" *ngIf="!shift && !errorMessage">
+    <i class="material-icons">info_outline</i>
+    <p>No shifting details found.</p>
+  </div>
+
+</div>

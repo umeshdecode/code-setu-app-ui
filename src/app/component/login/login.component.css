@@ -4,7 +4,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #f4f6fb;
+  background: var(--app-bg);
   padding: 16px;
 }
 
@@ -26,7 +26,7 @@
 
 .login-header p {
   font-size: 13px;
-  color: #666;
+  color: var(--app-muted-text);
 }
 
 .full {
@@ -49,7 +49,7 @@
   margin-top: 10px;
   font-size: 12px;
   text-align: center;
-  color: #2563eb;
+  color: var(--app-primary);
   cursor: pointer;
 }
 
@@ -76,40 +76,13 @@
   }
 }
 /* ==============================
-   GOOGLE BUTTON – FIXED
+   GOOGLE BUTTON (rendered by Google Identity Services)
 ================================ */
 
-/* Target Material + your class */
-.google-btn.mat-mdc-stroked-button {
-  width: 100%;
-  height: 44px;
-
-  border-radius: 8px;
-  font-weight: 500;
-  text-transform: none;
-
-  display: inline-flex; /* override Material defaults */
-  align-items: center;
-  justify-content: center;
-}
-
-/* VERY IMPORTANT: inner content */
-.google-btn.mat-mdc-stroked-button .mdc-button__label {
+.google-btn {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 10px;
-}
-
-/* Google icon */
-.google-btn img {
-  width: 18px;
-  height: 18px;
-}
-
-/* Optional hover (safe) */
-.google-btn.mat-mdc-stroked-button:hover {
-  background-color: #f8f9ff;
+  margin-top: 8px;
 }
 
 .divider {
@@ -125,7 +98,7 @@
   content: "";
   flex: 1;
   height: 1px;
-  background-color: #dcdcdc;
+  background-color: var(--app-border);
 }
 
 .divider span {
@@ -135,7 +108,7 @@
 
   font-size: 12px;
   font-weight: 500;
-  color: #888;
+  color: var(--app-muted-text);
 
   line-height: 1;
   padding: 0 6px;

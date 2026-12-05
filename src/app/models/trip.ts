@@ -19,6 +19,16 @@ export type TripStatus =
 export type ExpenseCategory = 'FUEL' | 'TOLL' | 'PARKING' | 'FOOD' | 'LABOUR' | 'REPAIR' | 'POLICE_FINE' | 'OTHER';
 export type ExpensePaidBy   = 'DRIVER' | 'COMPANY' | 'CUSTOMER';
 
+export interface TripStop {
+  tripStopId?: number;
+  tripId?: number;
+  stopCity: string;
+  sequenceOrder: number;
+  latitude?: number;
+  longitude?: number;
+  locationSource?: string;
+}
+
 export interface TripStatusHistory {
   id?: number;
   tripId?: number;
@@ -49,6 +59,7 @@ export interface Trip {
   driverId?: number;
   vehicleId?: number;
   plannedStartTime?: string;
+  plannedEndTime?: string;
   actualStartTime?: string;
   actualEndTime?: string;
   plannedDistanceKm?: number;
@@ -68,6 +79,16 @@ export interface Trip {
   statusHistory?: TripStatusHistory[];
   createdAt?: string;
   updatedAt?: string;
+  // Capacity tracking (Smart Load Matching phase 1)
+  remainingWeightKg?: number;
+  remainingVolumeCbm?: number;
+  totalWeightKg?: number;
+  totalVolumeCbm?: number;
+  vehicleCapacityKg?: number;
+  vehicleCapacityCbm?: number;
+  vehicleTypeCategory?: string;
+  equipmentTags?: string;
+  stops?: TripStop[];
 }
 
 export interface TripPayload {
@@ -77,6 +98,7 @@ export interface TripPayload {
   driverId?: number;
   vehicleId?: number;
   plannedStartTime?: string;
+  plannedEndTime?: string;
   actualStartTime?: string;
   actualEndTime?: string;
   plannedDistanceKm?: number;

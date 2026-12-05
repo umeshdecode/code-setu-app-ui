@@ -63,12 +63,16 @@
           <label>Phone Number *</label>
           <div class="mobile-split-group">
             <select class="code-select" formControlName="phoneCode">
-              <option *ngFor="let c of countryCodes" [value]="c.code">
-                {{c.cca2 ? c.cca2 + ' (' + c.code + ')' : c.code + ' (' + c.name + ')'}}
-              </option>
+              <option *ngFor="let c of countryCodes" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
             </select>
-            <input formControlName="phoneNumber" placeholder="Phone Number">
+            <input formControlName="phoneNumber" type="tel" inputmode="numeric"
+              [placeholder]="phonePlaceholder" [maxLength]="phoneDigits" (input)="onPhoneInput($event)">
           </div>
+          <span class="validation-error"
+            *ngIf="driverForm.get('phoneNumber')?.invalid && driverForm.get('phoneNumber')?.touched">
+            <span *ngIf="driverForm.get('phoneNumber')?.errors?.['required']">Phone number is required</span>
+            <span *ngIf="driverForm.get('phoneNumber')?.errors?.['pattern']">Phone number must be {{ phoneDigits }} digits</span>
+          </span>
         </div>
         <div class="form-group">
           <label>Email *</label>
@@ -89,9 +93,9 @@
         <div class="form-group">
           <label>Status *</label>
           <select formControlName="status">
-            <option value="AVAILABLE">Available</option>
-            <option value="ASSIGNED">Assigned</option>
+            <option value="ACTIVE">Active</option>
             <option value="INACTIVE">Inactive</option>
+            <option value="SUSPENDED">Suspended</option>
           </select>
         </div>
         <div class="form-group">
@@ -126,9 +130,9 @@
         </div>
         <select [(ngModel)]="statusFilter" [ngModelOptions]="{standalone: true}">
           <option value="ALL">All Status</option>
-          <option value="AVAILABLE">Available</option>
-          <option value="ASSIGNED">Assigned</option>
+          <option value="ACTIVE">Active</option>
           <option value="INACTIVE">Inactive</option>
+          <option value="SUSPENDED">Suspended</option>
         </select>
       </div>
     </div>

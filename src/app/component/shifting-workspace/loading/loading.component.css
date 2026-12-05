@@ -1,0 +1,141 @@
+.progress-bar-wrap {
+  margin-bottom: 20px;
+}
+
+.progress-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.stat-label {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--app-muted-text);
+}
+
+.stat-val {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--app-primary);
+}
+
+.progress-track {
+  height: 8px;
+  background: var(--app-border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--app-action-gradient);
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+.remaining-label {
+  font-size: 12px;
+  color: var(--app-muted-text);
+  margin-top: 4px;
+  display: block;
+}
+
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.select-all-btn, .clear-sel-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--app-muted-text);
+  cursor: pointer;
+}
+
+.clear-sel-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.sel-count {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--app-primary);
+}
+
+.bulk-actions { display: flex; gap: 8px; }
+
+.bulk-btn {
+  padding: 6px 16px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.loaded-btn { background: var(--app-action-gradient); color: var(--app-primary-contrast); }
+.unloaded-btn { background: var(--app-warning-soft); color: var(--app-warning); border: 1px solid var(--app-warning-soft); }
+
+.loading-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.loading-table th {
+  background: var(--app-surface-muted);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--app-muted-text);
+  border-bottom: 1px solid var(--app-border);
+}
+
+.loading-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--app-surface-muted);
+  color: var(--app-text);
+  cursor: pointer;
+}
+
+.loading-table tbody tr:hover { background: var(--app-surface-muted); }
+.selected-row { background: var(--app-primary-soft) !important; }
+
+.check-col { width: 40px; text-align: center; }
+
+.item-name-cell { font-weight: 600; }
+
+.status-badge {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.status-packed { background: var(--app-info-soft); color: var(--app-info); }
+.status-loaded { background: var(--app-success-soft); color: var(--app-success); }
+.status-unloaded { background: var(--app-warning-soft); color: var(--app-warning); }
+.status-delivered { background: var(--app-success-soft); color: var(--app-success); }
+.status-pending { background: var(--app-neutral-soft); color: var(--app-neutral); }
+
+.empty-state {
+  text-align: center;
+  color: var(--app-muted-text);
+  padding: 40px 0;
+}
+
+.tab-error { color: var(--app-error); font-size: 13px; margin-bottom: 10px; }
+.tab-success { color: var(--app-success); font-size: 13px; margin-bottom: 10px; }

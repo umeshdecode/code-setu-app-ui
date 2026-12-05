@@ -1,5 +1,7 @@
 import { APP_INITIALIZER, Component, NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
+import { ServiceWorkerModule } from '@angular/service-worker';
+import { environment } from '../environments/environment';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -38,6 +40,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatTableModule } from '@angular/material/table';
 import { MatDialogModule } from '@angular/material/dialog';
 import { DialogboxComponent } from './component/dialogbox/dialogbox.component';
+import { QuotationDialogComponent } from './component/quotation-dialog/quotation-dialog.component';
+import { TemplatePreviewDialogComponent } from './component/template-preview-dialog/template-preview-dialog.component';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatNativeDateModule } from '@angular/material/core';
 import { MatPaginatorModule } from '@angular/material/paginator';
@@ -73,12 +77,26 @@ import { ThemeCustomizerComponent } from './component/theme-customizer/theme-cus
 import { ThemeService } from './services/theme.service';
 import { ViewcomponentComponent } from './component/viewcomponent/viewcomponent.component';
 import { TripComponent } from './component/trip/trip.component';
+import { TripRouteSectionComponent } from './component/trip-route/trip-route-section.component';
+import { ShiftingWorkspaceComponent } from './component/shifting-workspace/shifting-workspace.component';
+import { WsOverviewComponent } from './component/shifting-workspace/overview/overview.component';
+import { WsInventoryComponent } from './component/shifting-workspace/inventory/inventory.component';
+import { WsInventoryDrawerComponent } from './component/shifting-workspace/inventory/inventory-drawer/inventory-drawer.component';
+import { WsPackingComponent } from './component/shifting-workspace/packing/packing.component';
+import { WsLoadingComponent } from './component/shifting-workspace/loading/loading.component';
+import { WsWorkspaceTripComponent } from './component/shifting-workspace/trip/workspace-trip.component';
+import { WsChargesComponent } from './component/shifting-workspace/charges/charges.component';
+import { WsDocumentsComponent } from './component/shifting-workspace/documents/workspace-documents.component';
+import { WsTimelineComponent } from './component/shifting-workspace/timeline/timeline.component';
+import { WsDetailsComponent } from './component/shifting-workspace/details/ws-details.component';
+import { HasPermissionDirective } from './directives/has-permission.directive';
 
 // import { DownloadscreenComponent } from './component/downloadscreen/downloadscreen.component';
 
 @NgModule({
   declarations: [
     AppComponent,
+    HasPermissionDirective,
     LoginComponent,
     NavBarComponent,
     SignupComponent,
@@ -99,6 +117,18 @@ import { TripComponent } from './component/trip/trip.component';
     ThemeCustomizerComponent,
     ViewcomponentComponent,
     TripComponent,
+    ShiftingWorkspaceComponent,
+    WsOverviewComponent,
+    WsInventoryComponent,
+    WsInventoryDrawerComponent,
+    WsPackingComponent,
+    WsLoadingComponent,
+    WsWorkspaceTripComponent,
+    WsChargesComponent,
+    WsDocumentsComponent,
+    WsTimelineComponent,
+    WsDetailsComponent,
+    QuotationDialogComponent
   ],
   imports: [
     BrowserModule,
@@ -132,6 +162,10 @@ import { TripComponent } from './component/trip/trip.component';
     MatTooltipModule,
     ImageCropperModule,
     GoogleMapsModule,
+    ServiceWorkerModule.register('ngsw-worker.js', {
+      enabled: environment.production,
+      registrationStrategy: 'registerWhenStable:30000'
+    }),
     // Standalone components
     HomeComponent,
     DashboardComponent,
@@ -143,6 +177,7 @@ import { TripComponent } from './component/trip/trip.component';
     FeaturescreenComponent,
     VehicleManagementComponent,
     DriverLocationComponent,
+    TripRouteSectionComponent,
     PaginationComponent,
     DialogboxComponent,
   ],

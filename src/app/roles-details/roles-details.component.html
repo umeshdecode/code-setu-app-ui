@@ -19,7 +19,7 @@
         </div>
       </div>
 
-      <button class="circle-btn" (click)="openCreateForm()">
+      <button *appHasPermission="{ module: 'ROLE', action: 'CREATE' }" class="circle-btn" (click)="openCreateForm()">
         <span class="material-icons">add</span>
       </button>
 
@@ -98,7 +98,7 @@
 
             <label class="permission-box" *ngFor="let item of $any(group.value)">
 
-              <input type="checkbox" [formControlName]="item.id">
+              <input type="checkbox" [formControlName]="item.id || item.permissionId">
 
               <span>{{ item.name }}</span>
 
@@ -177,11 +177,11 @@
 
             <td class="action-td">
 
-              <button class="table-btn edit-btn" (click)="editRole(item)">
+              <button *appHasPermission="{ module: 'ROLE', action: 'MODIFY' }" class="table-btn edit-btn" (click)="editRole(item)">
                 <span class="material-icons">edit</span>
               </button>
 
-              <button class="table-btn delete-btn" (click)="deleteRole(item.rolesId)">
+              <button *appHasPermission="{ module: 'ROLE', action: 'DELETE' }" class="table-btn delete-btn" (click)="deleteRole(item.rolesId)">
                 <span class="material-icons">delete</span>
               </button>
 

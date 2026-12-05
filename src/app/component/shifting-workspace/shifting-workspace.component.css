@@ -1,0 +1,233 @@
+.workspace-page {
+  padding: 24px 32px 40px;
+  min-height: 100vh;
+  background: var(--app-bg);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+.workspace-header {
+  background: var(--app-surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(45, 55, 72, 0.1);
+  padding: 20px 28px;
+  margin-bottom: 24px;
+  border-top: 4px solid var(--app-header-gradient);
+}
+
+.header-main {
+  display: flex;
+  gap: 40px;
+  margin-bottom: 12px;
+}
+
+.header-row {
+  display: flex;
+  flex-direction: column;
+}
+
+.header-label {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--app-muted-text);
+}
+
+.header-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--app-text);
+}
+
+.header-value.mono {
+  font-family: monospace;
+  font-size: 16px;
+}
+
+.header-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.header-route {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--app-muted-text);
+}
+
+.header-route .material-icons {
+  font-size: 18px;
+  color: var(--app-primary);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--app-header-gradient);
+  color: var(--app-primary-contrast);
+}
+
+.move-date {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--app-muted-text);
+}
+
+.move-date .material-icons {
+  font-size: 15px;
+}
+
+.load-error {
+  color: var(--app-error);
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+/* ── Header top row (title + quick actions) ──────────────── */
+.header-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+/* ── Quick Actions ───────────────────────────────────────── */
+.ws-quick-actions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.qa-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  border: 1px solid var(--app-border);
+  background: var(--app-surface);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--app-muted-text);
+  transition: all 0.15s;
+}
+
+.qa-btn:hover {
+  background: var(--app-action-gradient);
+  color: var(--app-primary-contrast);
+  border-color: transparent;
+}
+
+.qa-btn .material-icons { font-size: 18px; }
+
+/* ── Progress Bar ────────────────────────────────────────── */
+.ws-progress-bar {
+  display: flex;
+  align-items: center;
+  margin-top: 16px;
+  padding: 0 4px;
+}
+
+.ws-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ws-step-circle {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px solid var(--app-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--app-muted-text);
+  background: var(--app-surface);
+  transition: all 0.2s;
+}
+
+.ws-step.done .ws-step-circle {
+  background: var(--app-action-gradient);
+  border-color: var(--app-primary);
+  color: var(--app-primary-contrast);
+}
+
+.ws-step-label {
+  font-size: 10px;
+  color: var(--app-muted-text);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.ws-step.done .ws-step-label { color: var(--app-primary); }
+
+.ws-step-connector {
+  flex: 1;
+  height: 2px;
+  background: var(--app-border);
+  margin-bottom: 14px;
+  min-width: 20px;
+}
+
+.ws-step-connector.done {
+  background: var(--app-action-gradient);
+}
+
+/* ── Tabs ────────────────────────────────────────────────── */
+.workspace-tabs {
+  background: var(--app-surface);
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(45, 55, 72, 0.08);
+  overflow: hidden;
+}
+
+::ng-deep .workspace-tabs .mat-tab-label {
+  font-weight: 600;
+  font-size: 13px;
+  letter-spacing: 0.03em;
+  min-width: 100px;
+  opacity: 1;
+}
+
+::ng-deep .workspace-tabs .mat-ink-bar {
+  height: 3px;
+}
+
+::ng-deep .workspace-tabs .mat-tab-body-wrapper {
+  padding: 24px;
+}
+
+@media (max-width: 700px) {
+  .workspace-page { padding: 12px 10px 24px; }
+  .header-main { flex-wrap: wrap; gap: 16px; }
+  .header-meta { flex-direction: column; align-items: flex-start; }
+}

@@ -1,0 +1,72 @@
+<app-loader [isLoading]="isLoading"></app-loader>
+
+<p class="tab-error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+<div class="overview-grid" *ngIf="!isLoading">
+
+  <!-- Customer Details -->
+  <div class="info-card">
+    <div class="card-title"><i class="material-icons">person</i> Customer Details</div>
+    <div class="info-row"><span class="info-label">Name</span><span class="info-val">{{ customerName }}</span></div>
+    <div class="info-row"><span class="info-label">Mobile</span><span class="info-val">{{ customerMobile }}</span></div>
+    <div class="info-row"><span class="info-label">Email</span><span class="info-val">{{ customerEmail }}</span></div>
+  </div>
+
+  <!-- Moving Route -->
+  <div class="info-card">
+    <div class="card-title"><i class="material-icons">route</i> Moving Route</div>
+    <div class="info-row"><span class="info-label">From City</span><span class="info-val">{{ shift?.shiftFromCity || '—' }}</span></div>
+    <div class="info-row"><span class="info-label">To City</span><span class="info-val">{{ shift?.shiftToCity || '—' }}</span></div>
+    <div class="info-row"><span class="info-label">From Address</span><span class="info-val">{{ shift?.fromAddress || '—' }}</span></div>
+    <div class="info-row"><span class="info-label">To Address</span><span class="info-val">{{ shift?.toAddress || '—' }}</span></div>
+    <div class="info-row"><span class="info-label">Move Date</span><span class="info-val">{{ shift?.shiftingStartDate | date:'dd MMM yyyy' }}</span></div>
+    <div class="info-row"><span class="info-label">Type</span><span class="info-val">{{ shift?.shiftingType || '—' }}</span></div>
+    <div class="info-row"><span class="info-label">Status</span><span class="info-val">{{ shift?.status || shift?.shiftStatus || '—' }}</span></div>
+  </div>
+
+  <!-- Charges Summary -->
+  <div class="info-card">
+    <div class="card-title"><i class="material-icons">receipt_long</i> Charges Summary</div>
+    <div class="info-row"><span class="info-label">Transport</span><span class="info-val">₹ {{ charges.transportCharge || 0 }}</span></div>
+    <div class="info-row"><span class="info-label">Packing</span><span class="info-val">₹ {{ charges.packingCharge || 0 }}</span></div>
+    <div class="info-row"><span class="info-label">Loading</span><span class="info-val">₹ {{ charges.loadingCharge || 0 }}</span></div>
+    <div class="info-row"><span class="info-label">Unloading</span><span class="info-val">₹ {{ charges.unloadingCharge || 0 }}</span></div>
+    <div class="info-row"><span class="info-label">Insurance</span><span class="info-val">₹ {{ charges.riskInsureCharge || 0 }}</span></div>
+    <div class="info-row"><span class="info-label">GST ({{ charges.gstRate || 0 }}%)</span><span class="info-val">₹ {{ charges.gstCharge || 0 }}</span></div>
+    <div class="info-row total-row"><span class="info-label">Grand Total</span><span class="info-val total">₹ {{ grandTotal }}</span></div>
+  </div>
+
+  <!-- Inventory Summary -->
+  <div class="info-card">
+    <div class="card-title"><i class="material-icons">inventory_2</i> Inventory Summary</div>
+    <div class="info-row"><span class="info-label">Total Rooms</span><span class="info-val">{{ uniqueRooms }}</span></div>
+    <div class="info-row"><span class="info-label">Total Items</span><span class="info-val">{{ totalItems }}</span></div>
+    <div class="info-row"><span class="info-label">Packed</span><span class="info-val">{{ packedCount }}</span></div>
+    <div class="info-row"><span class="info-label">Loaded</span><span class="info-val">{{ loadedCount }}</span></div>
+    <div *ngIf="totalItems === 0" class="no-data-hint">No inventory added yet</div>
+  </div>
+
+  <!-- Trip Summary -->
+  <div class="info-card">
+    <div class="card-title"><i class="material-icons">local_shipping</i> Trip Summary</div>
+    <ng-container *ngIf="trip; else noTrip">
+      <div class="info-row"><span class="info-label">Trip No</span><span class="info-val">{{ trip.tripNumber || trip.id || '—' }}</span></div>
+      <div class="info-row"><span class="info-label">Driver</span><span class="info-val">{{ tripDriver }}</span></div>
+      <div class="info-row"><span class="info-label">Vehicle</span><span class="info-val">{{ tripVehicle }}</span></div>
+      <div class="info-row"><span class="info-label">Status</span><span class="info-val">{{ tripStatus }}</span></div>
+    </ng-container>
+    <ng-template #noTrip>
+      <div class="no-data-hint">No trip created yet.</div>
+    </ng-template>
+  </div>
+
+  <!-- Company -->
+  <div class="info-card">
+    <div class="card-title"><i class="material-icons">business</i> Company</div>
+    <div class="info-row"><span class="info-label">Company</span><span class="info-val">{{ companyDisplay }}</span></div>
+    <div class="info-row"><span class="info-label">Shift ID</span><span class="info-val mono">{{ shift?.shiftingId || shiftId }}</span></div>
+    <div class="info-row"><span class="info-label">Completed By</span><span class="info-val">{{ shift?.shiftCompletedBy || '—' }}</span></div>
+    <div class="info-row"><span class="info-label">Completed</span><span class="info-val">{{ shift?.shiftCompleted ? 'Yes' : 'No' }}</span></div>
+  </div>
+
+</div>

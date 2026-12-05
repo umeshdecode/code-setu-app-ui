@@ -5,11 +5,14 @@ import { BehaviorSubject, Observable, throwError } from 'rxjs';
 import { JwttokenService } from './jwttoken.service';
 import { jwtDecode, JwtPayload } from 'jwt-decode';
 import { StaffuserServiceService } from './staffuser-service';
-import { tap } from 'rxjs/operators'; // Required to use tap in .pipe()
+import { tap, switchMap } from 'rxjs/operators';
 import { ENV } from 'src/assets/env';
 import { AuthResponse } from '../models/authresponse';
 import { GenericDataDTO } from '../models/generic-data-dto';
 import { Router } from '@angular/router';
+import { ThemeService } from './theme.service';
+import { PushNotificationService } from './push-notification.service';
+import { getDeviceId } from './device-id';
 
 // import { url } from 'inspector';
 
@@ -30,6 +33,8 @@ export class LoginService {
     private jwtdecode: JwttokenService,
     private staffuserservice: StaffuserServiceService,
     private router: Router,
+    private themeService: ThemeService,
+    private pushNotificationService: PushNotificationService,
   ) { }
 
   private hasToken(): boolean {
@@ -48,14 +53,44 @@ export class LoginService {
     return this.http.post<AuthResponse>(`${this.BASE_URL}/auth/login`, creadential);
   }
 
+  checkUserExists(email: string): Observable<{ exists: boolean }> {
+    return this.http.post<{ exists: boolean }>(`${this.BASE_URL}/auth/check-user`, { email });
+  }
+
+  googleLogin(idToken: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.BASE_URL}/auth/google/login`, { idToken });
+  }
+
+  googleSignup(idToken: string): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.BASE_URL}/auth/google/signup`, { idToken });
+  }
+
   refereseToken() {
-    return this.http.get<AuthResponse>(`${this.BASE_URL}/cargosetu/refreshtoken`);
+    return this.http.get<AuthResponse>(`${this.BASE_URL}/api/v2/cargosetu/refreshtoken`);
+  }
+
+  // Refresh the JWT and rebuild the full local session (token, user_session, user)
+  // so that a freshly created/updated company binds to the current session.
+  refreshSession(): Observable<any> {
+    return this.refereseToken().pipe(
+      switchMap((tokenResponse: any) => {
+        const newToken = tokenResponse?.accessToken || tokenResponse?.token || tokenResponse?.data?.accessToken;
+        if (!newToken) {
+          return throwError(() => new Error('No access token in refresh response'));
+        }
+        localStorage.setItem('token', newToken);
+        return this.loginAndFetchUser(newToken);
+      }),
+      tap((userDetails: any) => {
+        this.setUserData(userDetails);
+      })
+    );
   }
   // loginUser(token: string) {
   //   if (!token) return false;
 
   //   localStorage.setItem('token', token);
-  //   this.loggedInSubject.next(true);   
+  //   this.loggedInSubject.next(true);
 
   //   return true;
   // }
@@ -122,6 +157,7 @@ export class LoginService {
       }
 
       this.loggedInSubject.next(true);
+      this.themeService.hydrateFromServer();
       return true;
 
     } catch (error) {
@@ -137,11 +173,29 @@ export class LoginService {
     return this.http.post('/api/auth/refresh', { token: refreshToken });
   }
 
+  /**
+   * Single source of truth for ending a session - unregisters this device's
+   * push token and tells the backend the session ended, THEN clears local
+   * state. auth.interceptor.ts's 403 handler also routes through this method
+   * instead of clearing localStorage on its own, so a token-expiry logout
+   * unregisters push the same way an explicit logout click does.
+   *
+   * Best-effort: the backend calls are fire-and-forget (errors swallowed) so
+   * a flaky network never blocks the user from actually logging out locally.
+   */
   logout() {
+    if (this.hasToken()) {
+      this.pushNotificationService.unregisterCurrentDevice();
+      this.http.post(`${this.BASE_URL}/auth/logout`, { deviceId: getDeviceId() }).subscribe({
+        error: () => { /* best-effort - local logout proceeds regardless */ },
+      });
+    }
     localStorage.removeItem('token');
+    localStorage.removeItem('refreshToken');
     localStorage.removeItem('user_session');
     localStorage.removeItem('staffInfo');
     localStorage.removeItem('user');
+    this.themeService.clearLocalTheme();
     this.loggedInSubject.next(false);
     this.router.navigateByUrl("/login");
   }
@@ -176,6 +230,7 @@ export class LoginService {
             localStorage.setItem('user_session', JSON.stringify(userSession));
           }
           this.loggedInSubject.next(true);
+          this.themeService.hydrateFromServer();
         })
       );
     }

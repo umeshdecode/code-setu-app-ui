@@ -59,9 +59,12 @@
           <label>Registration No *</label>
           <input formControlName="registrationNumber" placeholder="MH-12-AB-1234">
         </div>
-        <div class="form-group">
+        <div class="form-group form-group-full">
           <label>Vehicle Type *</label>
-          <input formControlName="vehicleType" placeholder="TRUCK">
+          <app-vehicle-type-picker
+            [selected]="vehicleForm.get('vehicleType')?.value"
+            (selectionChange)="vehicleForm.get('vehicleType')?.setValue($event)">
+          </app-vehicle-type-picker>
         </div>
         <div class="form-group">
           <label>Chassis Number *</label>
@@ -72,12 +75,18 @@
           <input formControlName="engineNumber" placeholder="Engine number">
         </div>
         <div class="form-group">
-          <label>Model *</label>
-          <input formControlName="model" placeholder="LPT 1613">
+          <label>Manufacturer *</label>
+          <select formControlName="manufacturer">
+            <option value="" disabled>-- Select Manufacturer --</option>
+            <option *ngFor="let m of manufacturers" [value]="m">{{ m }}</option>
+          </select>
         </div>
         <div class="form-group">
-          <label>Manufacturer *</label>
-          <input formControlName="manufacturer" placeholder="Tata Motors">
+          <label>Model *</label>
+          <select formControlName="model">
+            <option value="" disabled>{{ modelPlaceholder }}</option>
+            <option *ngFor="let m of models" [value]="m.name">{{ m.name }}</option>
+          </select>
         </div>
         <div class="form-group">
           <label>Mileage *</label>
@@ -92,6 +101,35 @@
               <option value="Ton">Ton</option>
             </select>
           </div>
+        </div>
+        <div class="form-group">
+          <label>Capacity (cbm)</label>
+          <input type="number" formControlName="capacityCbm" placeholder="12.5">
+        </div>
+        <div class="form-group">
+          <label>Length (cm)</label>
+          <input type="number" formControlName="lengthCm" placeholder="600">
+        </div>
+        <div class="form-group">
+          <label>Width (cm)</label>
+          <input type="number" formControlName="widthCm" placeholder="240">
+        </div>
+        <div class="form-group">
+          <label>Height (cm)</label>
+          <input type="number" formControlName="heightCm" placeholder="240">
+        </div>
+        <div class="form-group">
+          <label>Body Type</label>
+          <select formControlName="bodyType">
+            <option value="OPEN">Open</option>
+            <option value="CLOSED">Closed</option>
+            <option value="REEFER">Reefer</option>
+            <option value="FLATBED">Flatbed</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Equipment Tags</label>
+          <input formControlName="equipmentTags" placeholder="Tail-lift, GPS, Straps">
         </div>
         <div class="form-group">
           <label>Status *</label>

@@ -1,7 +1,8 @@
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Subscription } from 'rxjs';
 import { AppThemeSettings, ThemeService } from 'src/app/services/theme.service';
-
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-theme-customizer',
   templateUrl: './theme-customizer.component.html',
@@ -9,6 +10,15 @@ import { AppThemeSettings, ThemeService } from 'src/app/services/theme.service';
 })
 export class ThemeCustomizerComponent implements OnInit, OnDestroy {
   settings!: AppThemeSettings;
+
+  /** Read-only: the palette is fixed in styles.css and is not user-editable. */
+  readonly paletteSwatches = [
+    { label: 'Primary', hex: '#4663ac' },
+    { label: 'Surface tint', hex: '#e1f1fd' },
+    { label: 'Muted', hex: '#c8d9ed' },
+    { label: 'Border', hex: '#d2deeb' },
+    { label: 'Border strong', hex: '#c1d8f0' }
+  ];
 
   readonly fontOptions = [
     { label: 'Roboto', value: 'Roboto, "Helvetica Neue", sans-serif' },

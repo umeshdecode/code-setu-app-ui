@@ -7,10 +7,13 @@ import { StaffuserServiceService } from 'src/app/services/staffuser-service';
 import { GenericDataDTO } from 'src/app/models/generic-data-dto';
 import { ShowpopupService } from 'src/app/services/showpopup.service';
 import { ImageCroppedEvent } from 'ngx-image-cropper';
-import { MatSnackBar } from '@angular/material/snack-bar';
 import { RoleserviceService } from 'src/app/services/role/roleservice.service';
 import { DepartmentService } from 'src/app/services/department.service';
+import { CompanyService } from 'src/app/services/company.service';
 import { forkJoin } from 'rxjs';
+import { debounceTime, distinctUntilChanged, filter, switchMap } from 'rxjs/operators';
+import { PlaceLookupService, PlaceSuggestion } from 'src/app/services/place-lookup.service';
+import { MOBILE_COUNTRIES, MobileCountry, getCountryFlag as countryFlag, getMobileDigits, getMobilePattern, sanitizeMobileNumber } from 'src/app/models/mobile-codes';
 
 
 @Component({
@@ -39,17 +42,28 @@ export class StaffuserComponent implements OnInit {
 
   roles: any[] = [];
   departments: any[] = [];
+  /**
+   * The designations tblm_staff.staff_type actually holds (see the comment on
+   * Staff.java). SUPERADMIN is excluded — it is seeded once and never assignable here.
+   */
+  readonly staffTypeOptions = [
+    { value: 'COMPANY_ADMIN', label: 'Company Admin' },
+    { value: 'MANAGER', label: 'Manager' },
+    { value: 'DRIVER', label: 'Driver' },
+    { value: 'ACCOUNTANT', label: 'Accountant' }
+  ];
+  mobileCountries: MobileCountry[] = MOBILE_COUNTRIES;
   constructor(
     private fb: FormBuilder,
     private router: Router,
     private staffservice: StaffuserServiceService,
     private cd: ChangeDetectorRef,
-    private snackBar: MatSnackBar,
     private route: ActivatedRoute,
     private roleservice: RoleserviceService,
     private departmentservice: DepartmentService,
-
-    private shoepopup: ShowpopupService
+    private companyService: CompanyService,
+    private shoepopup: ShowpopupService,
+    private placeLookup: PlaceLookupService
   ) {
     // this.initializeForm();
 
@@ -75,6 +89,7 @@ export class StaffuserComponent implements OnInit {
     this.buildForm();
     this.loadRoles();
     this.loadDepartments();
+    this.resolveCompanyId();
 
     this.route.params.subscribe(params => {
       if (params['staffId']) {
@@ -82,6 +97,20 @@ export class StaffuserComponent implements OnInit {
         this.staffId = +params['staffId'];
         this.loadStaffById();
       }
+    });
+  }
+
+  currentCompanyId: number | null = null;
+
+  private resolveCompanyId(): void {
+    this.companyService.getCurrentCompany().subscribe({
+      next: (res: any) => {
+        if (res && res.responseCode === 200 && res.data) {
+          this.currentCompanyId = res.data.companyId ?? res.data.id ?? null;
+          this.staffForm?.patchValue({ companyId: this.currentCompanyId });
+        }
+      },
+      error: () => this.currentCompanyId = null
     });
   }
 
@@ -100,7 +129,7 @@ export class StaffuserComponent implements OnInit {
       address: [''],
       pincode: [null, [Validators.pattern('^[0-9]{6}$')]],
       departmentId: [null],
-      staffType: ['STAFF', Validators.required],
+      staffType: ['', Validators.required],
       isActive: [true],
       dob: [null]
     });
@@ -112,8 +141,6 @@ export class StaffuserComponent implements OnInit {
     this.showUpdateForm = false;
   }
   loadStaffData() {
-    // Load existing staff data from service or route params
-    // Example: Get from localStorage or API
     const savedData = localStorage.getItem('currentStaff');
     if (savedData) {
       const staffData = JSON.parse(savedData);
@@ -121,64 +148,158 @@ export class StaffuserComponent implements OnInit {
     }
   }
 
+
+  getCountryFlag(code: string): string {
+    return countryFlag(code);
+  }
+
+
+  citySuggestions: PlaceSuggestion[] = [];
+
   buildForm() {
     this.staffForm = this.fb.group({
+      staffId: [null],
+      uuid: [''],
       userName: ['', Validators.required],
       firstName: ['', Validators.required],
       lastName: ['', Validators.required],
       email: ['', [Validators.required, Validators.email]],
       password: [''],
       mobileCode: ['+91'],
-      mobileNumber: ['', Validators.required],
+      mobileNumber: ['', [Validators.required]],
+
+      alternateMobile: [''],
 
       address: [''],
       city: [''],
       state: [''],
-      pincode: [''],
+      pincode: ['', [Validators.pattern('^[0-9]{6}$')]],
 
       roleId: ['', Validators.required],
       departmentId: ['', Validators.required],
-      companyId: [101],
+      companyId: [null],
 
-      staffType: ['PERMANENT'],
+      staffType: ['', Validators.required],
       isActive: [true],
+      salary: [null],
 
       licenseNumber: [''],
-      licenseExpiryDate: ['']
+      licenseExpiryDate: [''],
+      profileImageUrl: ['']
     });
+
+    // Server-driven city lookup — no hardcoded city list.
+    this.staffForm.get('city')?.valueChanges.pipe(
+      debounceTime(400),
+      distinctUntilChanged(),
+      filter(val => typeof val === 'string'),
+      switchMap(val => this.placeLookup.searchCities(val))
+    ).subscribe(suggestions => {
+      this.citySuggestions = suggestions;
+    });
+
+    // Keep mobile validation in sync with the selected country code.
+    this.staffForm.get('mobileCode')?.valueChanges.subscribe(() => {
+      this.refreshMobileValidators();
+      const code = this.staffForm.get('mobileCode')?.value;
+      ['mobileNumber', 'alternateMobile'].forEach(field => {
+        const control = this.staffForm.get(field);
+        if (control?.value) {
+          control.setValue(sanitizeMobileNumber(control.value, code), { emitEvent: false });
+        }
+      });
+    });
+  }
+
+  get mobileDigits(): number {
+    return getMobileDigits(this.staffForm?.get('mobileCode')?.value);
+  }
+
+  get mobilePlaceholder(): string {
+    return '0'.repeat(this.mobileDigits);
+  }
+
+  getMobileInputPattern(): RegExp {
+    return getMobilePattern(this.staffForm?.get('mobileCode')?.value);
+  }
+
+  private refreshMobileValidators(): void {
+    const mobileControl = this.staffForm?.get('mobileNumber');
+    if (!mobileControl) return;
+    mobileControl.setValidators([
+      Validators.required,
+      Validators.pattern(this.getMobileInputPattern())
+    ]);
+    mobileControl.updateValueAndValidity();
+    const alt = this.staffForm.get('alternateMobile');
+    if (alt) {
+      alt.setValidators([Validators.pattern(this.getMobileInputPattern())]);
+      alt.updateValueAndValidity();
+    }
+  }
+
+  selectCity(cityName: string): void {
+    // The control already holds cityName via its own value accessor; only
+    // the state needs to be looked up and patched in alongside it.
+    const place = this.citySuggestions.find(p => p.name === cityName);
+    if (place?.state) {
+      this.staffForm.get('state')?.setValue(place.state, { emitEvent: false });
+    }
+    this.citySuggestions = [];
+  }
+
+  onMobileInput(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    const digits = sanitizeMobileNumber(input.value, this.staffForm?.get('mobileCode')?.value);
+    if (input.value !== digits) {
+      input.value = digits;
+      this.staffForm?.get('mobileNumber')?.setValue(digits);
+    }
   }
   loadStaffById() {
     this.staffservice.getStaffById(this.staffId).subscribe({
       next: (res) => {
 
         const data = res.data || res;
+        this.staffId = data.staffId ?? data.id ?? this.staffId;
+
+        const parsedMobile = this.parsePhone(data.mobileNumber || (data.mobileCode + data.mobileNumber), data.mobileCode || '+91');
+        const parsedAltMobile = this.parsePhone(data.alternateMobile, '+91');
 
         this.staffForm.patchValue({
+          staffId: this.staffId,
+          uuid: data.uuid,
           userName: data.userName,
           firstName: data.firstName,
           lastName: data.lastName,
           email: data.email,
-          mobileCode: data.mobileCode,
-          mobileNumber: data.mobileNumber,
+          mobileCode: parsedMobile.code,
+          mobileNumber: parsedMobile.number,
+
+          alternateMobile: parsedAltMobile.number,
 
           address: data.address,
           city: data.city,
           state: data.state,
           pincode: data.pincode,
 
-          roleId: data.roles?.[0]?.roleId ?? data.roles?.[0]?.rolesId,
+          roleId: data.roles?.[0]?.roleId ?? data.roleIds?.[0] ?? data.roles?.[0]?.rolesId,
           departmentId: data.department?.departmentId ?? data.department?.id,
-          companyId: data.companyId,
+          companyId: data.companyId ?? this.currentCompanyId,
 
           staffType: data.staffType,
           isActive: data.isActive,
+          salary: data.salary,
 
           licenseNumber: data.licenseNumber,
-          licenseExpiryDate: data.licenseExpiryDate
+          licenseExpiryDate: data.licenseExpiryDate,
+          profileImageUrl: data.profileImageUrl
         });
+        this.refreshMobileValidators();
       }
     });
   }
+
   onSubmit() {
     if (this.staffForm.valid) {
       this.isSubmitting = true;
@@ -208,7 +329,6 @@ export class StaffuserComponent implements OnInit {
       this.staffForm.reset({
         mobileCode: '+91',
         country: 'India',
-        staffType: 'STAFF',
         isActive: true
       });
     }
@@ -314,22 +434,36 @@ export class StaffuserComponent implements OnInit {
     }
   }
   patchStaffData(data: any) {
+    const parsedMobile = this.parsePhone(data.mobileNumber || (data.mobileCode + data.mobileNumber), data.mobileCode || '+91');
+    const parsedAltMobile = this.parsePhone(data.alternateMobile, '+91');
+
     // Map the API data to your Form Controls
     this.staffForm.patchValue({
 
+      staffId: data.staffId,
+      uuid: data.uuid,
       userName: data.userName,
       firstName: data.firstName,
       lastName: data.lastName,
       email: data.email,
-      mobileCode: data.mobileCode,
-      mobileNumber: data.mobileNumber,
+      mobileCode: parsedMobile.code,
+      mobileNumber: parsedMobile.number,
+      alternateMobile: parsedAltMobile.number,
       state: data.state,
       city: data.city,
       address: data.address,
       pincode: data.pincode,
+      roleId: data.roles?.[0]?.roleId ?? data.roleIds?.[0],
+      departmentId: data.department?.departmentId ?? data.department?.id,
+      companyId: data.companyId ?? this.currentCompanyId,
       staffType: data.staffType,
-      isActive: data.isActive
+      isActive: data.isActive,
+      salary: data.salary,
+      licenseNumber: data.licenseNumber,
+      licenseExpiryDate: data.licenseExpiryDate,
+      profileImageUrl: data.profileImageUrl
     });
+    this.refreshMobileValidators();
     this.cd.detectChanges(); // Force UI update
 
 
@@ -402,29 +536,29 @@ export class StaffuserComponent implements OnInit {
 
     const form = this.staffForm.value;
 
-    const payload = {
+    const payload: any = {
 
+      staffId: form.staffId,
+      uuid: form.uuid,
       userName: form.userName,
       firstName: form.firstName,
       lastName: form.lastName,
       email: form.email,
-      password: form.password,
+      password: form.password || undefined,
       mobileCode: form.mobileCode,
       mobileNumber: form.mobileNumber,
+      alternateMobile: form.alternateMobile || undefined,
 
-      roles: [
-        {
-          roleId: form.roleId,
-          roleName: ''
-        }
-      ],
+      // Roles: send ids only (backend StaffDTO uses roleIds)
+      roles: [],
+      roleIds: form.roleId ? [Number(form.roleId)] : [],
 
       department: {
         departmentId: form.departmentId,
         departmentName: ''
       },
 
-      companyId: form.companyId,
+      companyId: form.companyId ?? this.currentCompanyId,
 
       address: form.address,
       city: form.city,
@@ -433,31 +567,56 @@ export class StaffuserComponent implements OnInit {
 
       staffType: form.staffType,
       isActive: form.isActive,
+      salary: form.salary ?? 0,
 
       licenseNumber: form.licenseNumber,
-      licenseExpiryDate: form.licenseExpiryDate
+      licenseExpiryDate: form.licenseExpiryDate,
+      profileImageUrl: form.profileImageUrl || undefined
     };
 
     if (this.isEditMode) {
-      this.staffservice.updateStaff(payload).subscribe({
-        next: () => {
-          this.staffId
+      this.staffservice.updateStaffRecord(this.staffId, payload).subscribe({
+        next: (res: any) => {
           this.isLoading = false;
-          this.snackBar.open('Staff Updated Successfully', 'Close', { duration: 3000 });
+          if (res && res.responseMessege) {
+            this.shoepopup.showResponsePopup(res.responseMessege, res.responseCode);
+          } else if (res && res.responseMessage) {
+            this.shoepopup.showResponsePopup(res.responseMessage, res.responseCode);
+          } else {
+            this.shoepopup.showSuccess('Staff Updated Successfully');
+          }
           this.router.navigate(['/staffdetails']);
         },
-        error: () => this.isLoading = false
+        error: (err: any) => {
+          this.isLoading = false;
+          console.error(err);
+          const errorMsg = err?.error?.responseMessage || err?.error?.responseMessege || err?.message || 'Failed to update staff';
+          const errorCode = err?.error?.responseCode || err?.status || 400;
+          this.shoepopup.showResponsePopup(errorMsg, errorCode);
+        }
       });
 
     } else {
 
-      this.staffservice.createStaff(payload).subscribe({
-        next: () => {
+      this.staffservice.createStaffRecord(payload).subscribe({
+        next: (res: any) => {
           this.isLoading = false;
-          this.snackBar.open('Staff Created Successfully', 'Close', { duration: 3000 });
+          if (res && res.responseMessege) {
+            this.shoepopup.showResponsePopup(res.responseMessege, res.responseCode);
+          } else if (res && res.responseMessage) {
+            this.shoepopup.showResponsePopup(res.responseMessage, res.responseCode);
+          } else {
+            this.shoepopup.showSuccess('Staff Created Successfully');
+          }
           this.router.navigate(['/staffdetails']);
         },
-        error: () => this.isLoading = false
+        error: (err: any) => {
+          this.isLoading = false;
+          console.error(err);
+          const errorMsg = err?.error?.responseMessage || err?.error?.responseMessege || err?.message || 'Failed to create staff';
+          const errorCode = err?.error?.responseCode || err?.status || 400;
+          this.shoepopup.showResponsePopup(errorMsg, errorCode);
+        }
       });
 
     }
@@ -507,4 +666,38 @@ getSelectedDepartmentName(): string {
   );
   return dept?.departmentName || '-';
 }
+
+parsePhone(fullNo: any, defaultCode: string = '+91'): { code: string, number: string } {
+  if (fullNo === null || fullNo === undefined) return { code: defaultCode, number: '' };
+  let str = fullNo.toString().replace(/[^\d+]/g, '').trim();
+  if (!str) return { code: defaultCode, number: '' };
+
+  let code = defaultCode;
+  if (!str.startsWith('+')) {
+    const match = this.mobileCountries.find(c => {
+      if (!c.code) return false;
+      const cleanCode = c.code.replace('+', '');
+      return str.startsWith(cleanCode) && str.length > 10;
+    });
+    if (match) {
+      code = match.code;
+      const cleanCode = match.code.replace('+', '');
+      str = str.substring(cleanCode.length);
+    }
+  } else {
+    const match = this.mobileCountries.find(c => c.code && str.startsWith(c.code));
+    if (match) {
+      code = match.code;
+      str = str.substring(match.code.length);
+    }
+  }
+
+  const codeDigits = code.replace('+', '');
+  while (str.startsWith(codeDigits) && str.length > 10) {
+    str = str.substring(codeDigits.length);
+  }
+
+  return { code: code, number: str };
 }
+}
+

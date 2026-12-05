@@ -1,9 +1,8 @@
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, AbstractControl, ValidationErrors } from '@angular/forms';
-import { HttpClient } from '@angular/common/http';
 import { debounceTime, switchMap, of, filter } from 'rxjs';
 import { StaffuserServiceService } from 'src/app/services/staffuser-service';
-import { Route, Router } from '@angular/router';
+import { ActivatedRoute, Route, Router } from '@angular/router';
 import { ShowpopupService } from 'src/app/services/showpopup.service';
 import { GenericDataDTO } from 'src/app/models/generic-data-dto';
 import { LoginService } from 'src/app/services/login.service';
@@ -11,25 +10,25 @@ import { AuthResponse } from 'src/app/models/authresponse';
 import { CompanyService } from 'src/app/services/company.service';
 import { MatDialog } from '@angular/material/dialog';
 import { DialogboxComponent } from '../dialogbox/dialogbox.component';
+import { ENV } from 'src/assets/env';
+import { PlaceLookupService } from 'src/app/services/place-lookup.service';
+import { MOBILE_COUNTRIES, MobileCountry, DEFAULT_MOBILE_CODE, getMobileDigits, getMobilePattern, sanitizeMobileNumber } from 'src/app/models/mobile-codes';
+
+declare const google: any;
 
 @Component({
   selector: 'app-signup',
   templateUrl: './signup.component.html',
   styleUrls: ['./signup.component.css']
 })
-export class SignupComponent implements OnInit {
+export class SignupComponent implements OnInit, AfterViewInit {
   staffForm!: FormGroup;
   currentStep = 1;
   citySuggestions: any[] = [];
   submitting = false;
   hidePassword = true;
   hideConfirmPassword = true;
-  countryCodes = [
-    { name: 'India', code: '+91' },
-    { name: 'USA', code: '+1' },
-    { name: 'UK', code: '+44' },
-    { name: 'UAE', code: '+971' }
-  ];
+  countryCodes: MobileCountry[] = MOBILE_COUNTRIES;
   isLoading = false; // Add this property
 
   credential = {
@@ -40,13 +39,14 @@ export class SignupComponent implements OnInit {
 
   constructor(
     private fb: FormBuilder,
-    private http: HttpClient,
+    private placeLookup: PlaceLookupService,
     private staffService: StaffuserServiceService,
     private router: Router,
     private showpopupservice: ShowpopupService,
     private loginService: LoginService,
     private companyService: CompanyService,
-    private dialog: MatDialog
+    private dialog: MatDialog,
+    private route: ActivatedRoute
   ) { }
 
   ngOnInit(): void {
@@ -62,9 +62,10 @@ export class SignupComponent implements OnInit {
 
       // STEP 2: Contact Info
       otherInfo: this.fb.group({
-        mobileNumber: ['', [Validators.required, Validators.pattern('^[0-9]{10}$')]],
-        mobileCode: ['+91', Validators.required],
-        staffType: ['STAFF'],
+        mobileNumber: ['', [Validators.required, Validators.pattern(getMobilePattern(DEFAULT_MOBILE_CODE))]],
+        mobileCode: [DEFAULT_MOBILE_CODE, Validators.required],
+        // staffType is not user-editable here: the backend derives it as COMPANY_ADMIN
+        // for every self-signup, since that's the only role this flow ever creates.
         departmentId: [1],
         isActive: [true]
       }),
@@ -86,6 +87,94 @@ export class SignupComponent implements OnInit {
     });
 
     this.setupCitySearch();
+
+    // Changing the country code re-applies the digit rule and trims the number.
+    this.staffForm.get('otherInfo.mobileCode')?.valueChanges.subscribe(() => {
+      this.refreshMobileValidators();
+      const mobile = this.staffForm.get('otherInfo.mobileNumber');
+      mobile?.setValue(sanitizeMobileNumber(mobile.value, this.mobileCode), { emitEvent: false });
+    });
+
+    const emailFromQuery = this.route.snapshot.queryParamMap.get('email');
+    if (emailFromQuery) {
+      this.staffForm.get('basicInfo.email')?.setValue(emailFromQuery);
+    }
+  }
+
+  ngAfterViewInit(): void {
+    this.initGoogleSignIn();
+  }
+
+  private googleInitialized = false;
+
+  private initGoogleSignIn(): void {
+    const clientId = ENV?.GOOGLE_CLIENT_ID;
+    if (!clientId) {
+      console.warn('GOOGLE_CLIENT_ID is not configured; Google sign-up is disabled.');
+      return;
+    }
+    if (typeof google === 'undefined') {
+      setTimeout(() => this.initGoogleSignIn(), 300);
+      return;
+    }
+
+    if (!this.googleInitialized) {
+      google.accounts.id.initialize({
+        client_id: clientId,
+        callback: (response: any) => this.handleGoogleCredential(response)
+      });
+      this.googleInitialized = true;
+    }
+
+    const target = document.getElementById('googleSignInDiv');
+    if (target) {
+      target.innerHTML = '';
+      google.accounts.id.renderButton(target, {
+        theme: 'outline',
+        size: 'large',
+        width: 280,
+        text: 'signup_with'
+      });
+    }
+  }
+
+  handleGoogleCredential(response: any) {
+    if (!response?.credential) {
+      this.showpopupservice.showError('Google sign-in failed. Please try again.');
+      return;
+    }
+    this.submitting = true;
+    this.loginService.googleSignup(response.credential).pipe(
+      switchMap((tokenResponse: AuthResponse) => {
+        return this.loginService.loginAndFetchUser(tokenResponse.accessToken);
+      })
+    ).subscribe({
+      next: (userDetails: any) => {
+        this.loginService.setUserData(userDetails);
+        this.router.navigate(['/dashboard']);
+
+        setTimeout(() => {
+          this.companyService.getCurrentCompany().subscribe({
+            next: (res) => {
+              if (res && res.responseCode === 200 && res.data) {
+                this.companyService.setCompanyStatus(true);
+              } else {
+                this.companyService.setCompanyStatus(false);
+              }
+            },
+            error: () => this.companyService.setCompanyStatus(false)
+          });
+        }, 1500);
+      },
+      error: (err) => {
+        console.error('Google sign-up failed', err);
+        this.showpopupservice.showApiError(err, 'Google sign-up failed');
+        this.submitting = false;
+      },
+      complete: () => {
+        this.submitting = false;
+      }
+    });
   }
 
   // Password matching logic
@@ -101,13 +190,49 @@ export class SignupComponent implements OnInit {
     return !!(control && control.invalid && (control.dirty || control.touched));
   }
 
+  get mobileCode(): string {
+    return this.staffForm?.get('otherInfo.mobileCode')?.value;
+  }
+
+  get mobileDigits(): number {
+    return getMobileDigits(this.mobileCode);
+  }
+
+  get mobilePlaceholder(): string {
+    return '0'.repeat(this.mobileDigits);
+  }
+
+  private refreshMobileValidators(): void {
+    const mobile = this.staffForm?.get('otherInfo.mobileNumber');
+    if (!mobile) return;
+    mobile.setValidators([Validators.required, Validators.pattern(getMobilePattern(this.mobileCode))]);
+    mobile.updateValueAndValidity({ emitEvent: false });
+  }
+
+  restrictMobileNumber(event: Event): void {
+    this.restrictDigits(event, 'otherInfo.mobileNumber', this.mobileDigits);
+  }
+
+  restrictPincode(event: Event): void {
+    this.restrictDigits(event, 'addressInfo.pincode', 6);
+  }
+
+  private restrictDigits(event: Event, controlPath: string, maxLength: number): void {
+    const input = event.target as HTMLInputElement;
+    const digits = input.value.replace(/[^0-9]/g, '').slice(0, maxLength);
+    this.staffForm.get(controlPath)?.setValue(digits, { emitEvent: false });
+    if (input.value !== digits) {
+      input.value = digits;
+    }
+  }
+
   setupCitySearch() {
     this.staffForm.get('addressInfo.city')?.valueChanges.pipe(
       debounceTime(400),
       filter(val => typeof val === 'string'),
-      switchMap(val => val?.length > 2 ? this.http.get(`https://photon.komoot.io/api/?q=${val}`) : of(null))
-    ).subscribe((data: any) => {
-      this.citySuggestions = data ? data.features : [];
+      switchMap(val => this.placeLookup.searchCities(val))
+    ).subscribe(suggestions => {
+      this.citySuggestions = suggestions;
     });
   }
 
@@ -146,11 +271,10 @@ export class SignupComponent implements OnInit {
     if (this.currentStep > 1) this.currentStep--;
   }
 
-  selectCity(city: any) {
-    const props = city.properties;
+  selectCity(place: any) {
     this.staffForm.get('addressInfo')?.patchValue({
-      city: props.name,
-      state: props.state || '',
+      city: place.name,
+      state: place.state || '',
     }, { emitEvent: false });
     this.citySuggestions = [];
   }
@@ -198,19 +322,23 @@ export class SignupComponent implements OnInit {
     ).subscribe({
       next: (userDetails: any) => {
         console.log('Auto login successful:', userDetails);
-        this.companyService.getCurrentCompany().subscribe({
-          next: (res) => {
-            if (res && res.responseCode === 200 && res.data) {
-              this.router.navigate(['/dashboard']);
-            } else {
-              this.showNoCompanyDialog();
+        this.router.navigate(['/dashboard']);
+
+        setTimeout(() => {
+          this.companyService.getCurrentCompany().subscribe({
+            next: (res) => {
+              if (res && res.responseCode === 200 && res.data) {
+                this.companyService.setCompanyStatus(true);
+              } else {
+                this.companyService.setCompanyStatus(false);
+              }
+            },
+            error: (err) => {
+              console.warn('getCurrentCompany failed, likely no company bound:', err);
+              this.companyService.setCompanyStatus(false);
             }
-          },
-          error: (err) => {
-            console.warn('getCurrentCompany failed, likely no company bound:', err);
-            this.showNoCompanyDialog();
-          }
-        });
+          });
+        }, 1500);
       },
       error: (err) => {
         console.error('Signup/Login flow error', err);

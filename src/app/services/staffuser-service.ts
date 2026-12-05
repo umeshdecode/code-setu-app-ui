@@ -21,6 +21,16 @@ export class StaffuserServiceService {
    updateStaff(payload: any): Observable<any> {
     return this.http.post(`${this.BASE_URL}/auth/user/register`, payload);
   }
+  // Staff management endpoints (matches backend StaffDTO)
+  createStaffRecord(payload: any): Observable<any> {
+    return this.http.post(`${this.BASE_URL}/api/v2/cargosetu/staff`, payload);
+  }
+  updateStaffRecord(staffId: any, payload: any): Observable<any> {
+    return this.http.put(`${this.BASE_URL}/api/v2/cargosetu/staff/${staffId}`, payload);
+  }
+  deleteStaff(staffId: any): Observable<any> {
+    return this.http.delete(`${this.BASE_URL}/api/v2/cargosetu/staff/${staffId}`);
+  }
   // staff.service.ts
   private staffDetailsSubject = new BehaviorSubject<any>(null);
   staffDetails$ = this.staffDetailsSubject.asObservable(); // Components subscribe to this
@@ -43,6 +53,21 @@ export class StaffuserServiceService {
    getAllStaff(page: number, size: number): Observable<GenericDataDTO> {
     return this.http.get<GenericDataDTO>(
       `${this.BASE_URL}/api/v2/cargosetu/staff?page=${page}&size=${size}`,
+    );
+  }
+
+  /** The signed-in user's own UI preferences, so their theme follows them across devices. */
+  getMyPreferences(): Observable<GenericDataDTO> {
+    return this.http.get<GenericDataDTO>(
+      `${this.BASE_URL}/api/v2/cargosetu/staff/myprofile/preferences`,
+    );
+  }
+
+  /** PUT, not PATCH — PATCH is missing from the backend's CORS allowed-methods list. */
+  updateMyPreferences(payload: any): Observable<GenericDataDTO> {
+    return this.http.put<GenericDataDTO>(
+      `${this.BASE_URL}/api/v2/cargosetu/staff/myprofile/preferences`,
+      payload,
     );
   }
 
