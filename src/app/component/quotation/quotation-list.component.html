@@ -1,0 +1,96 @@
+<div class="q-page">
+  <div class="q-card">
+    <div class="q-head">
+      <div>
+        <h1>Quotations</h1>
+        <p class="q-sub">{{ totalRecords }} quotations<span *ngIf="customerId || shiftingId"> for this customer
+          · <a href="javascript:void(0)" (click)="clearFilter()">show all</a></span></p>
+      </div>
+      <div class="q-actions">
+        <a class="q-btn" routerLink="/quotations/charge-heads"><span class="material-icons">tune</span>Charge heads &amp; GST</a>
+        <a class="q-btn" routerLink="/quotations/templates"><span class="material-icons">description</span>Templates</a>
+        <button class="q-btn primary" (click)="startNew()"><span class="material-icons">add</span>New quotation</button>
+      </div>
+    </div>
+
+    <input class="q-input" placeholder="Search number, customer or phone" [(ngModel)]="query" (ngModelChange)="onSearch()">
+    <div class="q-chips">
+      <button class="q-chip" [class.active]="!status" (click)="setStatus('')">All</button>
+      <button class="q-chip" *ngFor="let s of statuses" [class.active]="status === s.code" (click)="setStatus(s.code)">{{ s.label }}</button>
+    </div>
+
+    <div class="q-error" *ngIf="error">{{ error }} <button class="q-btn" (click)="load(page)">Try again</button></div>
+    <div class="q-empty" *ngIf="!loading && !error && !items.length">No quotations yet. Click "New quotation" to make one.</div>
+    <div class="q-empty" *ngIf="loading && !items.length">Loading…</div>
+
+    <table class="q-table" *ngIf="items.length">
+      <thead>
+        <tr>
+          <th>Number</th><th>Customer</th><th class="q-hide-sm">Route</th><th class="q-hide-sm">Date</th>
+          <th class="q-hide-sm">Valid till</th><th>Status</th><th class="q-num">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="clickable" *ngFor="let q of items" (click)="open(q)">
+          <td><b>{{ q.displayNo }}</b></td>
+          <td>{{ q.customerName }}<div class="q-note" *ngIf="q.customerCode">{{ q.customerCode }}</div></td>
+          <td class="q-hide-sm">{{ q.fromCity }}<span *ngIf="q.fromCity || q.toCity"> → </span>{{ q.toCity }}</td>
+          <td class="q-hide-sm">{{ q.quoteDate | date:'d MMM y' }}</td>
+          <td class="q-hide-sm">{{ q.validTill | date:'d MMM y' }}</td>
+          <td><span class="q-badge" [ngClass]="statusColor(q.status)">{{ options.labelOf('QUOTATION_STATUS', q.status) }}</span></td>
+          <td class="q-num"><b>{{ q.grandTotal | inr:true }}</b></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="q-pager" *ngIf="totalPages > 1">
+      <button class="q-btn" [disabled]="page === 0 || loading" (click)="load(page - 1)">Previous</button>
+      <span>Page {{ page + 1 }} of {{ totalPages }}</span>
+      <button class="q-btn" [disabled]="page + 1 >= totalPages || loading" (click)="load(page + 1)">Next</button>
+    </div>
+  </div>
+</div>
+
+<div class="q-modal-backdrop" *ngIf="picking" (click)="picking = false">
+  <div class="q-modal" (click)="$event.stopPropagation()">
+    <h3>New quotation</h3>
+
+    <ng-container *ngIf="!pickType">
+      <ul class="q-pick-list">
+        <li *ngFor="let t of allowedTypes" (click)="pickType = t">
+          <b>{{ t.label }}</b>
+          <div class="q-note">{{ t.code === 'MOVE' ? 'From a shifting and its survey' : 'For a customer, by route and load' }}</div>
+        </li>
+      </ul>
+      <div class="q-note" *ngIf="!allowedTypes.length">Quotation types are still loading.</div>
+    </ng-container>
+
+    <ng-container *ngIf="pickType && !(pickType.code === 'MOVE' && pickedCustomer)">
+      <p class="q-sub">{{ pickType.label }}: choose the customer</p>
+      <input class="q-input" placeholder="Search name, code or phone" [(ngModel)]="customerQuery" (ngModelChange)="onCustomerSearch()">
+      <ul class="q-pick-list">
+        <li *ngFor="let c of customers" (click)="pickCustomer(c)">
+          {{ customerName(c) }} <span class="q-note">{{ c.customerCode }} {{ c.mobileNo }}</span>
+        </li>
+      </ul>
+      <div class="q-note" *ngIf="customersLoading">Loading…</div>
+      <div class="q-note" *ngIf="!customersLoading && !customers.length">No customers found.</div>
+    </ng-container>
+
+    <ng-container *ngIf="pickType?.code === 'MOVE' && pickedCustomer">
+      <p class="q-sub">{{ customerName(pickedCustomer) }}: choose the shifting</p>
+      <ul class="q-pick-list">
+        <li *ngFor="let s of shiftingsOf(pickedCustomer)" (click)="pickShifting(s)">
+          {{ s.shiftFromCity || '?' }} → {{ s.shiftToCity || '?' }}
+          <span class="q-note" *ngIf="s.shiftingStartDate"> · {{ s.shiftingStartDate | date:'d MMM y' }}</span>
+        </li>
+      </ul>
+      <div class="q-note" *ngIf="!shiftingsOf(pickedCustomer).length">This customer has no shifting yet. Add one on the customer first.</div>
+    </ng-container>
+
+    <div class="q-actions" style="justify-content:flex-end;margin-top:12px">
+      <button class="q-btn" *ngIf="pickType && allowedTypes.length > 1" (click)="pickType = null; pickedCustomer = null">Back</button>
+      <button class="q-btn" (click)="picking = false">Cancel</button>
+    </div>
+  </div>
+</div>

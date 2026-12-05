@@ -1,0 +1,173 @@
+<div class="q-page">
+  <div class="q-card" *ngIf="loading"><div class="q-empty">Loading…</div></div>
+  <div class="q-card" *ngIf="!loading && (loadError || !q)">
+    <div class="q-error">{{ loadError || 'Could not open the quotation.' }}</div>
+    <div class="q-actions" style="margin-top:12px">
+      <button class="q-btn" (click)="cancel()">Back</button>
+      <button class="q-btn" (click)="load()">Try again</button>
+    </div>
+  </div>
+
+  <ng-container *ngIf="!loading && !loadError && q">
+    <div class="q-card">
+      <div class="q-head">
+        <div>
+          <h1>{{ q.uuid ? 'Edit ' + q.displayNo : 'New quotation' }}</h1>
+          <p class="q-sub">{{ options.labelOf(L.QUOTE_TYPE, q.quoteType) }} · {{ q.customerName }}
+            <span *ngIf="q.customerCode"> ({{ q.customerCode }})</span>
+            <span *ngIf="q.customerGstin"> · GSTIN {{ q.customerGstin }}</span></p>
+        </div>
+        <div class="q-actions">
+          <button class="q-btn" (click)="cancel()">Cancel</button>
+          <button class="q-btn primary" [disabled]="saving" (click)="save()">
+            <span class="material-icons">save</span>{{ saving ? 'Saving…' : 'Save draft' }}
+          </button>
+        </div>
+      </div>
+      <div class="q-grid">
+        <div class="q-field"><label>Quotation date</label>
+          <input class="q-input" type="date" [(ngModel)]="q.quoteDate" (ngModelChange)="changed()"></div>
+        <div class="q-field"><label>Valid till</label>
+          <input class="q-input" type="date" [(ngModel)]="q.validTill"></div>
+        <div class="q-field"><label>{{ isMove ? 'Move date' : 'Pickup date' }}</label>
+          <input class="q-input" type="date" [(ngModel)]="q.moveDate"></div>
+        <div class="q-field"><label>Declared value (₹)</label>
+          <input class="q-input" type="number" min="0" [(ngModel)]="q.declaredValue" (ngModelChange)="changed()"></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><h2>{{ isMove ? 'Move details' : 'Route and load' }}</h2></div>
+      <div class="q-grid">
+        <div class="q-field"><label>From city</label><input class="q-input" [(ngModel)]="q.fromCity"></div>
+        <div class="q-field"><label>From state</label>
+          <select class="q-select" [(ngModel)]="q.fromStateCode" (ngModelChange)="changed()">
+            <option [ngValue]="null">Select</option>
+            <option *ngFor="let s of list(L.INDIAN_STATE)" [ngValue]="s.code">{{ s.label }}</option>
+          </select></div>
+        <div class="q-field"><label>From pincode</label><input class="q-input" maxlength="6" [(ngModel)]="q.fromPincode"></div>
+        <div class="q-field"><label>To city</label><input class="q-input" [(ngModel)]="q.toCity"></div>
+        <div class="q-field"><label>To state</label>
+          <select class="q-select" [(ngModel)]="q.toStateCode">
+            <option [ngValue]="null">Select</option>
+            <option *ngFor="let s of list(L.INDIAN_STATE)" [ngValue]="s.code">{{ s.label }}</option>
+          </select></div>
+        <div class="q-field"><label>To pincode</label><input class="q-input" maxlength="6" [(ngModel)]="q.toPincode"></div>
+      </div>
+      <div class="q-grid" style="margin-top:12px">
+        <div class="q-field"><label>From address</label><textarea class="q-textarea" [(ngModel)]="q.fromAddress"></textarea></div>
+        <div class="q-field"><label>To address</label><textarea class="q-textarea" [(ngModel)]="q.toAddress"></textarea></div>
+      </div>
+      <div class="q-grid" style="margin-top:12px" *ngIf="!isMove">
+        <div class="q-field"><label>Vehicle type</label><input class="q-input" [(ngModel)]="q.vehicleType"></div>
+        <div class="q-field"><label>Material</label><input class="q-input" [(ngModel)]="q.material"></div>
+        <div class="q-field"><label>Weight (kg)</label>
+          <input class="q-input" type="number" min="0" [(ngModel)]="q.weightKg" (ngModelChange)="changed()"></div>
+        <div class="q-field"><label>Freight payment</label>
+          <select class="q-select" [(ngModel)]="q.lrPaymentTerm">
+            <option [ngValue]="null">Select</option>
+            <option *ngFor="let t of list(L.LR_PAYMENT_TERM)" [ngValue]="t.code">{{ t.label }}</option>
+          </select></div>
+      </div>
+    </div>
+
+    <div class="q-card" *ngIf="q.shiftingId">
+      <div class="q-head">
+        <h2>Survey</h2>
+        <button class="q-btn" (click)="refreshSurvey()"><span class="material-icons">refresh</span>Refresh from packing list</button>
+      </div>
+      <div class="q-grid">
+        <div class="q-stat"><span class="q-note">Items</span><b>{{ q.itemCount || 0 }}</b></div>
+        <div class="q-stat"><span class="q-note">Rooms</span><b>{{ q.roomCount || 0 }}</b></div>
+        <div class="q-stat"><span class="q-note">Volume</span><b>{{ q.totalCft || 0 }} CFT</b></div>
+        <div class="q-field"><label>Truck</label>
+          <select class="q-select" [(ngModel)]="q.suggestedTruck">
+            <option [ngValue]="null">Select</option>
+            <option *ngFor="let t of list(L.TRUCK_SIZE)" [ngValue]="t.code">{{ t.label }}</option>
+          </select></div>
+        <div class="q-field"><label>Trips</label><input class="q-input" type="number" min="1" step="1" [(ngModel)]="q.truckTrips"></div>
+      </div>
+      <p class="q-note" *ngIf="!q.itemCount">Add items with their type in the packing list to get a volume and truck suggestion.</p>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head">
+        <h2>Charges</h2>
+        <div class="q-actions">
+          <select class="q-select" style="width:auto" [(ngModel)]="addCode">
+            <option value="">Add a charge…</option>
+            <option *ngFor="let h of addableHeads" [value]="h.code">{{ h.label }}</option>
+            <option value="__custom">Custom charge</option>
+          </select>
+          <button class="q-btn" [disabled]="!addCode" (click)="addLine()"><span class="material-icons">add</span>Add</button>
+        </div>
+      </div>
+      <div class="q-empty" *ngIf="!q.lines.length">No charges yet. Add one above.</div>
+      <div style="overflow-x:auto" *ngIf="q.lines.length">
+        <table class="q-table">
+          <thead><tr>
+            <th></th><th>Description</th><th>SAC</th><th>Basis</th><th>Qty</th><th>Rate</th><th>GST</th><th class="q-num">Amount</th><th></th>
+          </tr></thead>
+          <tbody>
+            <tr *ngFor="let l of q.lines; let i = index">
+              <td style="white-space:nowrap">
+                <button class="q-btn" style="padding:2px 4px" [disabled]="i === 0" (click)="moveLine(i, -1)" title="Move up"><span class="material-icons">arrow_upward</span></button>
+                <button class="q-btn" style="padding:2px 4px" [disabled]="i === q.lines.length - 1" (click)="moveLine(i, 1)" title="Move down"><span class="material-icons">arrow_downward</span></button>
+              </td>
+              <td style="min-width:180px"><input class="q-input" [(ngModel)]="l.description" (ngModelChange)="changed()"></td>
+              <td style="width:110px"><input class="q-input" maxlength="8" [(ngModel)]="l.sacCode" (ngModelChange)="changed()"></td>
+              <td style="min-width:140px">
+                <select class="q-select" [(ngModel)]="l.rateBasis" (ngModelChange)="changed()">
+                  <option *ngFor="let b of list(L.RATE_BASIS)" [ngValue]="b.code">{{ b.label }}</option>
+                </select></td>
+              <td style="width:80px"><input class="q-input" type="number" min="0" [disabled]="isPercent(l)" [(ngModel)]="l.quantity" (ngModelChange)="changed()"></td>
+              <td style="width:120px"><input class="q-input" type="number" min="0" [(ngModel)]="l.rate" (ngModelChange)="changed()"
+                  [title]="isPercent(l) ? 'Percent of declared value' : 'Rate in rupees'">
+                <div class="q-note" *ngIf="isPercent(l)">% of declared value</div></td>
+              <td style="width:90px">
+                <select class="q-select" [ngModel]="gstCode(l.gstRate)" (ngModelChange)="setGst(l, $event)">
+                  <option *ngFor="let g of list(L.GST_RATE)" [value]="g.code">{{ g.label }}</option>
+                </select>
+                <div class="q-note" *ngIf="l.reverseCharge">RCM</div></td>
+              <td class="q-num">{{ l.amount | inr }}</td>
+              <td><button class="q-btn danger" style="padding:4px 6px" (click)="removeLine(i)" title="Remove"><span class="material-icons">delete</span></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><h2>Discount, advance and terms</h2></div>
+      <div class="q-grid">
+        <div class="q-field"><label>Discount %</label>
+          <input class="q-input" type="number" min="0" max="100" [(ngModel)]="q.discountPercent" (ngModelChange)="onDiscountPercent()"></div>
+        <div class="q-field"><label>or discount ₹</label>
+          <input class="q-input" type="number" min="0" [(ngModel)]="q.discountAmount" (ngModelChange)="onDiscountAmount()"></div>
+        <div class="q-field"><label>Advance (₹)</label>
+          <input class="q-input" type="number" min="0" [(ngModel)]="q.advanceAmount"></div>
+      </div>
+      <div class="q-grid" style="margin-top:12px">
+        <div class="q-field"><label>Terms and conditions</label><textarea class="q-textarea" rows="5" [(ngModel)]="q.terms"></textarea></div>
+        <div class="q-field"><label>Note to customer</label><textarea class="q-textarea" rows="5" [(ngModel)]="q.notes"></textarea></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <div class="q-head"><h2>Totals</h2><span class="q-note" *ngIf="calculating">Calculating…</span></div>
+      <div class="q-totals">
+        <div class="q-total-row"><span>Subtotal</span><span>{{ q.subtotal | inr }}</span></div>
+        <div class="q-total-row" *ngIf="discountShown > 0.004"><span>Discount</span><span>- {{ discountShown | inr }}</span></div>
+        <div class="q-total-row"><span>Taxable value</span><span>{{ q.taxableTotal | inr }}</span></div>
+        <div class="q-total-row" *ngIf="q.cgst"><span>CGST</span><span>{{ q.cgst | inr }}</span></div>
+        <div class="q-total-row" *ngIf="q.sgst"><span>SGST</span><span>{{ q.sgst | inr }}</span></div>
+        <div class="q-total-row" *ngIf="q.igst"><span>IGST</span><span>{{ q.igst | inr }}</span></div>
+        <div class="q-total-row" *ngIf="q.roundOff"><span>Round off</span><span>{{ q.roundOff | inr }}</span></div>
+        <div class="q-total-row grand"><span>Grand total</span><span>{{ q.grandTotal | inr }}</span></div>
+        <p class="q-note" *ngIf="q.rcmTax">GST of {{ q.rcmTax | inr }} on transport is payable by the customer under reverse charge.</p>
+        <p class="q-note" *ngIf="q.placeOfSupplyName">Place of supply: {{ q.placeOfSupplyName }}</p>
+      </div>
+      <div class="q-error" *ngIf="calcError">{{ calcError }}</div>
+    </div>
+  </ng-container>
+</div>

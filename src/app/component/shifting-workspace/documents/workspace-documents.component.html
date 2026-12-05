@@ -6,9 +6,9 @@
 <div class="pdf-actions">
   <div class="section-title">Generate Documents</div>
   <div class="pdf-btn-row">
-    <button class="pdf-btn" (click)="generatePdf('quotation')">
-      <i class="material-icons">receipt_long</i> Quotation
-    </button>
+    <a class="pdf-btn" routerLink="/quotations" [queryParams]="{ shiftingId: shiftId }">
+      <i class="material-icons">receipt_long</i> Quotations
+    </a>
     <button class="pdf-btn" (click)="generatePdf('invoice')">
       <i class="material-icons">request_quote</i> Invoice
     </button>

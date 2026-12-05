@@ -29,6 +29,10 @@ import { DriverComponent } from './component/driver/driver.component';
 import { AssignmentComponent } from './component/assignment/assignment.component';
 import { SyetemconfigurationComponent } from './component/syetemconfiguration/syetemconfiguration.component';
 import { QuotaionComponent } from './component/quotaion/quotaion.component';
+import { QuotationListComponent } from './component/quotation/quotation-list.component';
+import { QuotationEditorComponent } from './component/quotation/quotation-editor.component';
+import { QuotationViewComponent } from './component/quotation/quotation-view.component';
+import { ChargeHeadsComponent } from './component/quotation/charge-heads.component';
 import { TripComponent } from './component/trip/trip.component';
 import { ShiftingWorkspaceComponent } from './component/shifting-workspace/shifting-workspace.component';
 import { ShipmentListComponent } from './component/shipment/shipment-list/shipment-list.component';
@@ -75,7 +79,13 @@ const routes: Routes = [
 { path: 'vehicle-management/drivers', component: DriverComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'VEHICLE', action: 'READ' } },
 { path: 'vehicle-management/assignments', component: AssignmentComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'VEHICLE', action: 'READ' } },
 { path: 'system-configuration', component: SyetemconfigurationComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'SYSTEMCONFIG', action: 'READ' } },
-{ path: 'quotations', component: QuotaionComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'QUOTATION', action: 'READ' } },
+{ path: 'quotations', component: QuotationListComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'QUOTATION', action: 'READ' } },
+// Fixed paths are listed before :uuid. The quotation API checks CUSTOMER permissions, so the editor routes do too.
+{ path: 'quotations/templates', component: QuotaionComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'QUOTATION', action: 'READ' } },
+{ path: 'quotations/charge-heads', component: ChargeHeadsComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'QUOTATION', action: 'READ' } },
+{ path: 'quotations/new', component: QuotationEditorComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'CUSTOMER', action: 'CREATE' } },
+{ path: 'quotations/:uuid', component: QuotationViewComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'QUOTATION', action: 'READ' } },
+{ path: 'quotations/:uuid/edit', component: QuotationEditorComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'CUSTOMER', action: 'MODIFY' } },
 { path: 'trips', component: TripComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'TRIP', action: 'READ' } },
 { path: 'customer/:customerId/shifting/:shiftId', component: ShiftingWorkspaceComponent, canActivate: [AuthGuard, PermissionGuard], data: { module: 'SHIFTING', action: 'READ' } },
 { path: 'shipments', component: ShipmentListComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'SHIPMENT', action: 'READ' } },
