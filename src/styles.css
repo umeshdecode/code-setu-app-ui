@@ -1036,3 +1036,32 @@ body.app-dark-theme .pop-permission .mat-simple-snackbar > span {
     max-width: 100% !important;
   }
 }
+
+/* Customer list: type filter and badges (kept global to stay under the component style budget) */
+app-customer .type-filter {
+  margin-left: auto;
+  margin-right: 10px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--app-border);
+  border-radius: 8px;
+  background: var(--app-surface);
+  color: var(--app-text);
+  font-size: 13px;
+}
+app-customer .type-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 7px;
+  border-radius: 4px;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--app-primary);
+  background: var(--app-primary-soft);
+  vertical-align: middle;
+}
+app-customer .gstin-line {
+  font-size: 11px;
+  color: var(--app-muted-text);
+  font-family: monospace;
+}
