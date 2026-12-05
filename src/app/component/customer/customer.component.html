@@ -264,10 +264,8 @@
             customerToUpdate.addresses.length }}</span></div>
         <div class="review-row"><span class="review-label">{{ isBusinessCustomer(customerToUpdate) ? 'Contact Person' : 'Full Name' }}</span><span class="review-val">{{
             customerToUpdate.firstName }} {{ customerToUpdate.lastName }}</span></div>
-        <div class="review-row"><span class="review-label">Mobile</span><span class="review-val">{{
-            customerToUpdate.mobileNo || '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Alternate Mobile</span><span class="review-val">{{
-            customerToUpdate.alternateMobileNo || '—' }}</span></div>
+        <div class="review-row"><span class="review-label">Mobile</span><span class="review-val">{{ customerToUpdate.mobileNumber ? customerToUpdate.mobileCode + ' ' + customerToUpdate.mobileNumber : '—' }}</span></div>
+        <div class="review-row"><span class="review-label">Alternate Mobile</span><span class="review-val">{{ customerToUpdate.alternateMobileNumber ? customerToUpdate.alternateMobileCode + ' ' + customerToUpdate.alternateMobileNumber : '—' }}</span></div>
         <div class="review-row"><span class="review-label">Email</span><span class="review-val">{{
             customerToUpdate.email || '—' }}</span></div>
         <div class="review-row"><span class="review-label">Work Email</span><span class="review-val">{{
@@ -544,10 +542,8 @@
             newCustomer.addresses.length }}</span></div>
         <div class="review-row"><span class="review-label">{{ isBusinessCustomer(newCustomer) ? 'Contact Person' : 'Full Name' }}</span><span class="review-val">{{
             newCustomer.firstName }} {{ newCustomer.lastName }}</span></div>
-        <div class="review-row"><span class="review-label">Mobile</span><span class="review-val">{{ newCustomer.mobileNo
-            || '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Alternate Mobile</span><span class="review-val">{{
-            newCustomer.alternateMobileNo || '—' }}</span></div>
+        <div class="review-row"><span class="review-label">Mobile</span><span class="review-val">{{ newCustomer.mobileNumber ? newCustomer.mobileCode + ' ' + newCustomer.mobileNumber : '—' }}</span></div>
+        <div class="review-row"><span class="review-label">Alternate Mobile</span><span class="review-val">{{ newCustomer.alternateMobileNumber ? newCustomer.alternateMobileCode + ' ' + newCustomer.alternateMobileNumber : '—' }}</span></div>
         <div class="review-row"><span class="review-label">Email</span><span class="review-val">{{ newCustomer.email ||
             '—' }}</span></div>
         <div class="review-row"><span class="review-label">Work Email</span><span class="review-val">{{
@@ -677,7 +673,7 @@
             <td>{{ customer.customerCode || customer.uuid }}</td>
             <td>{{ customer.email }}</td>
             <td>{{ customer.workEmail }}</td>
-            <td>{{ customer.mobileNo }}</td>
+            <td>{{ customer.mobileCountryCode }} {{ customer.mobileNo }}</td>
             <td>
               <div class="action-cell">
                 <!-- <button type="button" title="Billing"><i class="material-icons">receipt</i></button> -->

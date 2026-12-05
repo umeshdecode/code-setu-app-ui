@@ -6,6 +6,9 @@ export interface CustomerModels {
 
   mobileNo?: string;
   alternateMobileNo?: string;
+  /** Dial code like +91; mobileNo holds the national number. */
+  mobileCountryCode?: string;
+  alternateMobileCountryCode?: string;
 
   email?: string;
   workEmail?: string;

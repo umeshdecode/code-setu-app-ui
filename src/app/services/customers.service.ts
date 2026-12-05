@@ -25,9 +25,10 @@ export class CustomersService {
   }
 
   /** Customers of this company with the same mobile (warn) or GSTIN (blocked: true). */
-  checkDuplicate(mobile?: string, gstin?: string, excludeCustomerId?: number | null): Observable<any> {
+  checkDuplicate(mobileCode?: string, mobile?: string, gstin?: string, excludeCustomerId?: number | null): Observable<any> {
     let params = new HttpParams();
     if (mobile) params = params.set('mobile', mobile);
+    if (mobile && mobileCode) params = params.set('mobileCode', mobileCode);
     if (gstin) params = params.set('gstin', gstin.toUpperCase());
     if (excludeCustomerId) params = params.set('excludeCustomerId', excludeCustomerId);
     return this.http.get<any>(`${this.BASE_URL}/api/v2/cargosetu/customer/check-duplicate`, { params });
