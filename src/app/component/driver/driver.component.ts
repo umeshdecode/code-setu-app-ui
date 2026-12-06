@@ -20,11 +20,13 @@ export class DriverComponent implements OnInit {
   driverForm!: FormGroup;
   isEditMode = false;
   editId: number | null = null;
+  editStaffId: number | null = null;
   searchText = '';
   statusFilter = 'ALL';
   isLoading = false;
   isSaving = false;
   isDeleting = false;
+  isProvisioningLogin = false;
   message = '';
   error = '';
   showForm = true;
@@ -143,6 +145,7 @@ export class DriverComponent implements OnInit {
     const formVal = this.driverForm.value;
     const payload = {
       ...formVal,
+      staffId: this.editStaffId ?? this.getCurrentStaffId(),
       phoneNumber: (formVal.phoneCode || '') + (formVal.phoneNumber || '')
     };
     delete (payload as any).phoneCode;
@@ -168,6 +171,7 @@ export class DriverComponent implements OnInit {
   edit(driver: any): void {
     this.isEditMode = true;
     this.editId = driver.id || driver.driverId;
+    this.editStaffId = driver.staffId ?? null;
     const parsedPhone = this.parsePhoneNumber(driver.phoneNumber || '');
     this.driverForm.patchValue({
       name: driver.name || '',
@@ -219,6 +223,28 @@ export class DriverComponent implements OnInit {
     });
   }
 
+  enableAppLogin(driver: any): void {
+    const id = driver.id || driver.driverId;
+    if (!id || driver.loginStaffId) return;
+
+    this.isProvisioningLogin = true;
+    this.message = '';
+    this.error = '';
+
+    this.driverService.provisionLogin(id).subscribe({
+      next: () => {
+        this.isProvisioningLogin = false;
+        this.message = 'App login enabled for this driver.';
+        this.loadDrivers();
+      },
+      error: error => {
+        console.error('Enable app login failed:', error);
+        this.error = this.getApiError(error, 'Unable to enable app login.');
+        this.isProvisioningLogin = false;
+      }
+    });
+  }
+
   reset(): void {
     this.driverForm.reset({
       phoneCode: DEFAULT_MOBILE_CODE,
@@ -228,6 +254,7 @@ export class DriverComponent implements OnInit {
     });
     this.isEditMode = false;
     this.editId = null;
+    this.editStaffId = null;
     this.loadDrivers();
   }
 
@@ -248,6 +275,15 @@ export class DriverComponent implements OnInit {
 
   private getApiError(error: any, fallback: string): string {
     return error?.error?.responseMessege || error?.error?.message || error?.message || fallback;
+  }
+
+  private getCurrentStaffId(): number {
+    try {
+      const session = JSON.parse(localStorage.getItem('user_session') || '{}');
+      return session?.staffId;
+    } catch {
+      return 0;
+    }
   }
 
   parsePhoneNumber(fullNo: string): { code: string, number: string } {

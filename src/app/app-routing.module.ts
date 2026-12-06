@@ -42,6 +42,7 @@ import { MatchingLoadsComponent } from './component/load-matching/matching-loads
 import { MatchingTrucksComponent } from './component/load-matching/matching-trucks/matching-trucks.component';
 import { TripManifestComponent } from './component/load-matching/manifest/trip-manifest.component';
 import { FindLoadsComponent } from './component/load-matching/find-loads/find-loads.component';
+import { DriverLocationComponent } from './component/driver-location/driver-location.component';
 
 const routes: Routes = [
   { path: '', component: HomeComponent, pathMatch: 'full' },
@@ -87,6 +88,7 @@ const routes: Routes = [
 { path: 'quotations/:uuid', component: QuotationViewComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'QUOTATION', action: 'READ' } },
 { path: 'quotations/:uuid/edit', component: QuotationEditorComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'CUSTOMER', action: 'MODIFY' } },
 { path: 'trips', component: TripComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'TRIP', action: 'READ' } },
+{ path: 'trips/:tripId/track', component: DriverLocationComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'TRIP', action: 'READ' } },
 { path: 'customer/:customerId/shifting/:shiftId', component: ShiftingWorkspaceComponent, canActivate: [AuthGuard, PermissionGuard], data: { module: 'SHIFTING', action: 'READ' } },
 { path: 'shipments', component: ShipmentListComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'SHIPMENT', action: 'READ' } },
 { path: 'shipments/new', component: PostShipmentComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'SHIPMENT', action: 'CREATE' } },

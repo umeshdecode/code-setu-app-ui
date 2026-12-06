@@ -166,6 +166,14 @@
               <span class="status-badge" [ngClass]="d.status?.toLowerCase()">{{ d.status }}</span>
             </td>
             <td class="action-td">
+              <button
+                class="table-btn"
+                type="button"
+                [title]="d.loginStaffId ? 'App login already enabled' : 'Enable App Login'"
+                [disabled]="!!d.loginStaffId || isProvisioningLogin"
+                (click)="enableAppLogin(d)">
+                <span class="material-icons">{{ d.loginStaffId ? 'verified_user' : 'phone_android' }}</span>
+              </button>
               <button class="table-btn edit-btn" type="button" (click)="edit(d)">
                 <span class="material-icons">edit</span>
               </button>

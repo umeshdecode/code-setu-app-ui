@@ -2,12 +2,12 @@
   <header class="vehicle-map-header">
     <div>
       <h1>Vehicle Tracking</h1>
-      <p>Live location for vehicle #{{ vehicleId }}</p>
+      <p *ngIf="vehicleId">Live location for vehicle #{{ vehicleId }}</p>
     </div>
   </header>
 
   <google-map
-    *ngIf="mapsLoaded; else mapsUnavailable"
+    *ngIf="mapsLoaded && vehicleId; else mapsUnavailable"
     height="100%"
     width="100%"
     [center]="center"
