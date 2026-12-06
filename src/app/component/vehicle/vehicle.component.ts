@@ -20,6 +20,7 @@ export class VehicleComponent implements OnInit {
   vehicleForm!: FormGroup;
   isEditMode = false;
   editId: number | null = null;
+  editStaffId: number | null = null;
   searchText = '';
   statusFilter = 'ALL';
   isLoading = false;
@@ -167,6 +168,7 @@ export class VehicleComponent implements OnInit {
     const computedCapacityKg = formVal.weightUnit === 'Ton' ? formVal.capacity * 1000 : formVal.capacity;
 
     const payload: VehiclePayload = {
+      staffId: this.editStaffId ?? this.getCurrentStaffId(),
       chassisNumber: formVal.chassisNumber,
       engineNumber: formVal.engineNumber,
       registrationNumber: formVal.registrationNumber,
@@ -210,7 +212,8 @@ export class VehicleComponent implements OnInit {
   edit(vehicle: any): void {
     this.isEditMode = true;
     this.editId = vehicle.id || vehicle.vehicleId;
-    
+    this.editStaffId = vehicle.staffId ?? null;
+
     const capKg = vehicle.capacityKg || 0;
     const isTon = capKg > 0 && capKg % 1000 === 0;
 
@@ -299,6 +302,7 @@ export class VehicleComponent implements OnInit {
     });
     this.isEditMode = false;
     this.editId = null;
+    this.editStaffId = null;
     this.loadVehicles();
   }
 
@@ -319,5 +323,14 @@ export class VehicleComponent implements OnInit {
 
   private getApiError(error: any, fallback: string): string {
     return error?.error?.responseMessege || error?.error?.message || error?.message || fallback;
+  }
+
+  private getCurrentStaffId(): number {
+    try {
+      const session = JSON.parse(localStorage.getItem('user_session') || '{}');
+      return session?.staffId;
+    } catch {
+      return 0;
+    }
   }
 }

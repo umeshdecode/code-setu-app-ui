@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { GoogleMapsModule } from '@angular/google-maps';
 import { MatIconModule } from '@angular/material/icon';
 import { Subject, takeUntil } from 'rxjs';
@@ -15,8 +16,8 @@ import { VehicleLocationService } from 'src/app/services/vehicle-location.servic
 })
 export class DriverLocationComponent implements OnInit, OnDestroy {
 
-
-  vehicleId = 1; // 🔥 replace with route param later
+  tripId: number | null = null;
+  vehicleId: number | null = null;
 
   mapsLoaded = false;
   mapsLoadError = '';
@@ -45,17 +46,27 @@ export class DriverLocationComponent implements OnInit, OnDestroy {
   };
 
   constructor(
+    private route: ActivatedRoute,
     private vehicleService: VehicleLocationService,
     private mapsLoader: GoogleMapsLoaderService
   ) {}
 
   ngOnInit(): void {
+    this.tripId = Number(this.route.snapshot.paramMap.get('tripId')) || null;
+    this.vehicleId = Number(this.route.snapshot.queryParamMap.get('vehicleId')) || null;
+
     this.mapsLoader.load()
       .then(() => this.mapsLoaded = true)
       .catch((err: Error) => this.mapsLoadError = err.message || 'Unable to load Google Maps.');
+
+    if (!this.vehicleId) {
+      this.mapsLoadError = 'No vehicle assigned to this trip yet.';
+      return;
+    }
+
     this.loadInitialLocation();
 
-    this.vehicleService.connect(this.vehicleId);
+    this.vehicleService.connect(this.vehicleId!);
 
     this.vehicleService.location$
       .pipe(takeUntil(this.destroy$))
@@ -74,7 +85,7 @@ export class DriverLocationComponent implements OnInit, OnDestroy {
   }
 
   loadInitialLocation() {
-    this.vehicleService.loadInitialLocation(this.vehicleId)
+    this.vehicleService.loadInitialLocation(this.vehicleId!)
       .pipe(takeUntil(this.destroy$))
       .subscribe(res => {
         if (res) {

@@ -492,6 +492,14 @@
                 <button type="button" title="View Route" (click)="openDetailPanel(trip, true)">
                   <i class="material-icons">route</i>
                 </button>
+                <button
+                  type="button"
+                  title="Track Live"
+                  *ngIf="trip.vehicleId"
+                  [routerLink]="['/trips', trip.tripId, 'track']"
+                  [queryParams]="{ vehicleId: trip.vehicleId }">
+                  <i class="material-icons">near_me</i>
+                </button>
                 <button type="button" title="Delete" (click)="deleteTrip(trip)">
                   <i class="material-icons">delete</i>
                 </button>

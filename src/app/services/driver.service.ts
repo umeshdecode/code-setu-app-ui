@@ -5,6 +5,7 @@ import { ENV } from 'src/assets/env';
 
 export interface DriverPayload {
   id?: number;
+  staffId: number;
   name: string;
   phoneNumber: string;
   email: string;
@@ -42,5 +43,10 @@ export class DriverService {
 
   deleteDriver(id: number): Observable<any> {
     return this.http.delete<any>(`${this.BASE_URL}/${id}`);
+  }
+
+  /** Grants this driver their own minimal app login (OTP-based, no password). */
+  provisionLogin(id: number): Observable<any> {
+    return this.http.post<any>(`${this.BASE_URL}/${id}/provision-login`, {});
   }
 }

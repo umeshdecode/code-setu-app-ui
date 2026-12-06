@@ -18,6 +18,7 @@ export interface VehicleModel {
 
 export interface VehiclePayload {
   id?: number;
+  staffId: number;
   chassisNumber: string;
   engineNumber: string;
   registrationNumber: string;
