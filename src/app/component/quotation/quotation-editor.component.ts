@@ -135,6 +135,44 @@ export class QuotationEditorComponent implements OnInit, OnDestroy {
     this.changed();
   }
 
+  /** The quotation's GST mode, or the list's default. */
+  get gstMode(): string | null {
+    return this.q?.gstMode || this.options.defaultCode(OPTION_LISTS.GST_MODE);
+  }
+
+  /** True when one GST rate goes on every charge (GST_MODE meta common). */
+  get commonGst(): boolean {
+    return !!this.options.find(OPTION_LISTS.GST_MODE, this.gstMode)?.meta?.['common'];
+  }
+
+  get noGst(): boolean { return this.q?.taxMode === 'NONE'; }
+
+  /** Switches GST mode. Going back to per charge puts each charge head's own rate back. */
+  setGstMode(code: string): void {
+    if (!this.q) return;
+    this.q.gstMode = code;
+    if (this.commonGst) {
+      if (this.q.commonGstRate == null) this.q.commonGstRate = Number(this.options.defaultCode(OPTION_LISTS.GST_RATE) || 0);
+    } else {
+      this.q.lines.forEach(l => {
+        const h = this.heads.find(x => x.code === l.chargeCode);
+        if (h) l.gstRate = h.gstRate;
+      });
+    }
+    this.changed();
+  }
+
+  setCommonGst(code: string): void {
+    if (!this.q) return;
+    this.q.commonGstRate = Number(code);
+    this.changed();
+  }
+
+  setGstApplicable(l: QuotationLine, applies: boolean): void {
+    l.gstApplicable = applies;
+    this.changed();
+  }
+
   /** Discount percent and amount are exclusive: a percent wins. */
   onDiscountPercent(): void {
     if (this.q && this.q.discountPercent) this.q.discountAmount = null;
@@ -180,6 +218,7 @@ export class QuotationEditorComponent implements OnInit, OnDestroy {
           c.lines.forEach((s, i) => Object.assign(q.lines[i], {
             amount: s.amount, discount: s.discount, taxableValue: s.taxableValue,
             cgst: s.cgst, sgst: s.sgst, igst: s.igst, reverseCharge: s.reverseCharge,
+            gstApplicable: s.gstApplicable !== false,
           }));
         }
         this.calcError = '';

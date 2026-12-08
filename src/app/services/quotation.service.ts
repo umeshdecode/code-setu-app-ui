@@ -15,6 +15,8 @@ export interface QuotationLine {
   quantity: number;
   rate: number;
   gstRate: number;
+  /** False leaves this charge out of GST. Missing means true. */
+  gstApplicable?: boolean;
   amount?: number;
   discount?: number;
   taxableValue?: number;
@@ -74,6 +76,9 @@ export interface Quotation {
   placeOfSupply?: string | null;
   placeOfSupplyName?: string | null;
   taxMode?: string | null;
+  /** GST_MODE code: a rate per charge, or commonGstRate on every charge. */
+  gstMode?: string | null;
+  commonGstRate?: number | null;
   subtotal?: number;
   discountPercent?: number | null;
   discountAmount?: number | null;
@@ -144,6 +149,7 @@ export function toPayload(q: Quotation): any {
     lineId: l.lineId ?? null, sortOrder: i, chargeCode: l.chargeCode ?? null, description: l.description,
     sacCode: l.sacCode ?? null, rateBasis: l.rateBasis ?? null,
     quantity: Number(l.quantity) || 0, rate: Number(l.rate) || 0, gstRate: Number(l.gstRate) || 0,
+    gstApplicable: l.gstApplicable !== false,
   }));
   return out;
 }

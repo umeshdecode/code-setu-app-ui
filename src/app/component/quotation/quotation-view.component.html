@@ -64,7 +64,7 @@
               <td>{{ l.sacCode }}</td>
               <td class="q-num">{{ l.quantity }}</td>
               <td class="q-num">{{ l.rate }}</td>
-              <td class="q-num">{{ l.gstRate }}%</td>
+              <td class="q-num">{{ l.gstApplicable === false ? 'No GST' : l.gstRate + '%' }}</td>
               <td class="q-num">{{ l.amount | inr }}</td>
             </tr>
           </tbody>

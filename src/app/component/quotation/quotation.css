@@ -49,3 +49,6 @@
 .q-pick-list li:hover, .q-pick-list li.selected { background: var(--app-primary-soft); }
 .q-stat { display: flex; flex-direction: column; } .q-stat b { font-size: 1.1rem; color: var(--app-text); }
 @media (max-width: 720px) { .q-page { padding: 12px; } .q-hide-sm { display: none; } }
+
+.q-gst-choice { background: var(--app-surface-alt, rgba(0,0,0,0.03)); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.q-gst-choice .q-chips { margin: 8px 0 4px; }
