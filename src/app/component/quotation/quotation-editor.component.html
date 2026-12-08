@@ -102,6 +102,19 @@
           <button class="q-btn" [disabled]="!addCode" (click)="addLine()"><span class="material-icons">add</span>Add</button>
         </div>
       </div>
+      <div class="q-gst-choice" *ngIf="!noGst && list(L.GST_MODE).length">
+        <strong>How should GST be added?</strong>
+        <div class="q-chips">
+          <button type="button" *ngFor="let m of list(L.GST_MODE)" class="q-chip" [class.active]="m.code === gstMode"
+                  (click)="setGstMode(m.code)">{{ m.label }}</button>
+        </div>
+        <div class="q-note" *ngIf="options.find(L.GST_MODE, gstMode)?.description">{{ options.find(L.GST_MODE, gstMode)?.description }}</div>
+        <div class="q-field" *ngIf="commonGst" style="max-width:240px; margin-top:8px"><label>GST rate for all charges</label>
+          <select class="q-select" [ngModel]="gstCode(q.commonGstRate || 0)" (ngModelChange)="setCommonGst($event)">
+            <option *ngFor="let g of list(L.GST_RATE)" [value]="g.code">{{ g.label }}</option>
+          </select></div>
+        <div class="q-note" style="margin-top:6px">Untick "Add GST" on a charge to leave it out of GST.</div>
+      </div>
       <div class="q-empty" *ngIf="!q.lines.length">No charges yet. Add one above.</div>
       <div style="overflow-x:auto" *ngIf="q.lines.length">
         <table class="q-table">
@@ -124,10 +137,15 @@
               <td style="width:120px"><input class="q-input" type="number" min="0" [(ngModel)]="l.rate" (ngModelChange)="changed()"
                   [title]="isPercent(l) ? 'Percent of declared value' : 'Rate in rupees'">
                 <div class="q-note" *ngIf="isPercent(l)">% of declared value</div></td>
-              <td style="width:90px">
-                <select class="q-select" [ngModel]="gstCode(l.gstRate)" (ngModelChange)="setGst(l, $event)">
-                  <option *ngFor="let g of list(L.GST_RATE)" [value]="g.code">{{ g.label }}</option>
-                </select>
+              <td style="width:120px">
+                <ng-container *ngIf="!noGst">
+                  <label class="q-note" style="display:flex; align-items:center; gap:4px; white-space:nowrap">
+                    <input type="checkbox" [ngModel]="l.gstApplicable !== false" (ngModelChange)="setGstApplicable(l, $event)"> Add GST</label>
+                  <select class="q-select" *ngIf="!commonGst && l.gstApplicable !== false" [ngModel]="gstCode(l.gstRate)" (ngModelChange)="setGst(l, $event)">
+                    <option *ngFor="let g of list(L.GST_RATE)" [value]="g.code">{{ g.label }}</option>
+                  </select>
+                  <div class="q-note" *ngIf="commonGst && l.gstApplicable !== false">{{ q.commonGstRate || 0 }}%</div>
+                </ng-container>
                 <div class="q-note" *ngIf="l.reverseCharge">RCM</div></td>
               <td class="q-num">{{ l.amount | inr }}</td>
               <td><button class="q-btn danger" style="padding:4px 6px" (click)="removeLine(i)" title="Remove"><span class="material-icons">delete</span></button></td>
