@@ -8,7 +8,7 @@ export interface DriverPayload {
   staffId: number;
   name: string;
   phoneNumber: string;
-  email: string;
+  email?: string | null;
   licenseNumber: string;
   licenseExpiryDate: string;
   experienceYears: number;
