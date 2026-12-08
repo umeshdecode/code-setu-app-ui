@@ -71,7 +71,7 @@ export class DriverComponent implements OnInit {
       name: ['', Validators.required],
       phoneCode: [DEFAULT_MOBILE_CODE, [Validators.required, Validators.pattern(codePattern)]],
       phoneNumber: ['', [Validators.required, Validators.pattern(getMobilePattern(DEFAULT_MOBILE_CODE))]],
-      email: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.email]], // optional
       licenseNumber: ['', Validators.required],
       licenseExpiryDate: ['', Validators.required],
       experienceYears: [0, [Validators.required, Validators.min(0)]],
@@ -146,7 +146,8 @@ export class DriverComponent implements OnInit {
     const payload = {
       ...formVal,
       staffId: this.editStaffId ?? this.getCurrentStaffId(),
-      phoneNumber: (formVal.phoneCode || '') + (formVal.phoneNumber || '')
+      phoneNumber: (formVal.phoneCode || '') + (formVal.phoneNumber || ''),
+      email: (formVal.email || '').trim() || null // optional: send null when blank
     };
     delete (payload as any).phoneCode;
 
