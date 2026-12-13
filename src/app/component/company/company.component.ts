@@ -43,6 +43,13 @@ export class CompanyComponent implements OnInit {
   citySuggestions: PlaceSuggestion[] = [];
   /** PDF language choices (DOCUMENT_LANGUAGE: English, Hindi, both). */
   documentLanguages: OptionItem[] = [];
+  /** Watermark choices (WATERMARK_MODE: none, logo, COPY). */
+  watermarkModes: OptionItem[] = [];
+  /** Certification badges for document headers (COMPANY_BADGE). */
+  badgeOptions: OptionItem[] = [];
+  /** Badges picked in the form, in order. */
+  badges: { badgeCode: string; certificateNo?: string; validTill?: string }[] = [];
+  readonly maxBadges = 6;
 
   constructor(
     private fb: FormBuilder,
@@ -58,8 +65,10 @@ export class CompanyComponent implements OnInit {
   ngOnInit(): void {
     this.buildForm();
     this.loadCompanies();
-    this.optionLists.load([OPTION_LISTS.DOCUMENT_LANGUAGE]).subscribe(lists => {
+    this.optionLists.load([OPTION_LISTS.DOCUMENT_LANGUAGE, OPTION_LISTS.WATERMARK_MODE, OPTION_LISTS.COMPANY_BADGE]).subscribe(lists => {
       this.documentLanguages = lists[OPTION_LISTS.DOCUMENT_LANGUAGE] || [];
+      this.watermarkModes = lists[OPTION_LISTS.WATERMARK_MODE] || [];
+      this.badgeOptions = lists[OPTION_LISTS.COMPANY_BADGE] || [];
       const ctrl = this.companyForm.get('documentLanguage');
       if (ctrl && !ctrl.value) ctrl.setValue(this.optionLists.defaultCode(OPTION_LISTS.DOCUMENT_LANGUAGE));
     });
@@ -91,6 +100,8 @@ export class CompanyComponent implements OnInit {
       city: [''],
       website: [''],
       documentLanguage: [null as string | null],
+      tagline: ['', [Validators.maxLength(200)]],
+      watermarkMode: [null as string | null],
       isActive: [true],
       assetType: [this.defaultAssetType],
       assetFile: [null]
@@ -163,10 +174,12 @@ export class CompanyComponent implements OnInit {
     this.isEditMode = false;
     this.clearAssetFile();
     this.addedAssets = [];
+    this.badges = [];
     this.companyForm.reset();
     this.companyForm.patchValue({
       country: 'India',
       documentLanguage: this.optionLists.defaultCode(OPTION_LISTS.DOCUMENT_LANGUAGE),
+      watermarkMode: this.optionLists.defaultCode(OPTION_LISTS.WATERMARK_MODE),
       whatsappCode: DEFAULT_MOBILE_CODE,
       contactNo1Code: DEFAULT_MOBILE_CODE,
       contactNo2Code: DEFAULT_MOBILE_CODE,
@@ -305,6 +318,9 @@ export class CompanyComponent implements OnInit {
       this.clearAssetFile();
       this.addedAssets = [];
 
+      this.badges = (company.badges || []).map((b: any) => ({
+        badgeCode: b.badgeCode, certificateNo: b.certificateNo || '', validTill: b.validTill || ''
+      }));
       const parsedWhatsapp = this.parsePhoneNumber(company.whatsappNumber);
       const parsedContact1 = this.parsePhoneNumber(company.contactNo1);
       const parsedContact2 = this.parsePhoneNumber(company.contactNo2);
@@ -412,6 +428,22 @@ export class CompanyComponent implements OnInit {
     this.addedAssets.splice(index, 1);
   }
 
+  hasBadge(code: string): boolean {
+    return this.badges.some(b => b.badgeCode === code);
+  }
+
+  toggleBadge(code: string, on: boolean): void {
+    if (!on) {
+      this.badges = this.badges.filter(b => b.badgeCode !== code);
+    } else if (!this.hasBadge(code) && this.badges.length < this.maxBadges) {
+      this.badges = [...this.badges, { badgeCode: code, certificateNo: '', validTill: '' }];
+    }
+  }
+
+  badgeLabel(code: string): string {
+    return this.badgeOptions.find(o => o.code === code)?.label || code;
+  }
+
   private buildCompanyFormData(): FormData {
     const formData = new FormData();
     const payload = this.getCompanyPayload();
@@ -425,6 +457,14 @@ export class CompanyComponent implements OnInit {
       if (value !== null && value !== undefined && value !== '') {
         formData.append(key, value);
       }
+    });
+
+    // Header badges as badges[i].x; with none left, clearBadges removes the saved ones.
+    if (!this.badges.length) formData.append('clearBadges', 'true');
+    this.badges.forEach((b, i) => {
+      formData.append(`badges[${i}].badgeCode`, b.badgeCode);
+      if ((b.certificateNo || '').trim()) formData.append(`badges[${i}].certificateNo`, b.certificateNo!.trim());
+      if (b.validTill) formData.append(`badges[${i}].validTill`, b.validTill);
     });
 
     this.addedAssets.forEach((asset, index) => {
