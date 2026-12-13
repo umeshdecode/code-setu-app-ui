@@ -981,3 +981,8 @@
   object-fit: contain;
   border-radius: 18px;
 }
+
+.badge-options { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 8px; }
+.badge-option { display: flex; align-items: center; gap: 6px; font-weight: 400; }
+.badge-row { display: grid; grid-template-columns: 140px 1fr 160px; gap: 8px; align-items: center; margin-top: 6px; }
+.badge-name { font-size: 13px; font-weight: 600; }

@@ -73,6 +73,7 @@ export class QuotationEditorComponent implements OnInit, OnDestroy {
   }
 
   list(code: string): OptionItem[] { return this.options.list(code); }
+  get defaultTreatment(): string | null { return this.options.defaultCode(OPTION_LISTS.CHARGE_TREATMENT); }
   get L() { return OPTION_LISTS; }
 
   get isMove(): boolean { return this.q?.quoteType === 'MOVE'; }

@@ -60,7 +60,8 @@
           <tbody>
             <tr *ngFor="let l of q.lines; let i = index">
               <td>{{ i + 1 }}</td>
-              <td>{{ l.description }}<span class="q-note" *ngIf="l.reverseCharge"> · RCM</span></td>
+              <td>{{ l.description }}<span class="q-note" *ngIf="l.reverseCharge"> · RCM</span>
+                <span class="q-note" *ngIf="l.counted === false"> · {{ 'Not in total' | t }}</span></td>
               <td>{{ l.sacCode }}</td>
               <td class="q-num">{{ l.quantity }}</td>
               <td class="q-num">{{ l.rate }}</td>

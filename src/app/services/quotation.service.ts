@@ -17,6 +17,10 @@ export interface QuotationLine {
   gstRate: number;
   /** False leaves this charge out of GST. Missing means true. */
   gstApplicable?: boolean;
+  /** CHARGE_TREATMENT code; optional / at actuals / not included charges stay out of the total. */
+  chargeTreatment?: string | null;
+  /** Server: false when the treatment leaves this charge out of the total. */
+  counted?: boolean;
   amount?: number;
   discount?: number;
   taxableValue?: number;
@@ -150,6 +154,7 @@ export function toPayload(q: Quotation): any {
     sacCode: l.sacCode ?? null, rateBasis: l.rateBasis ?? null,
     quantity: Number(l.quantity) || 0, rate: Number(l.rate) || 0, gstRate: Number(l.gstRate) || 0,
     gstApplicable: l.gstApplicable !== false,
+    chargeTreatment: l.chargeTreatment ?? null,
   }));
   return out;
 }

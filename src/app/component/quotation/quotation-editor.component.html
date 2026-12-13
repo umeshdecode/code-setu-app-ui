@@ -119,7 +119,7 @@
       <div style="overflow-x:auto" *ngIf="q.lines.length">
         <table class="q-table">
           <thead><tr>
-            <th></th><th>Description</th><th>SAC</th><th>Basis</th><th>Qty</th><th>Rate</th><th>GST</th><th class="q-num">Amount</th><th></th>
+            <th></th><th>Description</th><th>SAC</th><th>Basis</th><th>Qty</th><th>Rate</th><th>GST</th><th>{{ 'In the total?' | t }}</th><th class="q-num">Amount</th><th></th>
           </tr></thead>
           <tbody>
             <tr *ngFor="let l of q.lines; let i = index">
@@ -147,7 +147,11 @@
                   <div class="q-note" *ngIf="commonGst && l.gstApplicable !== false">{{ q.commonGstRate || 0 }}%</div>
                 </ng-container>
                 <div class="q-note" *ngIf="l.reverseCharge">RCM</div></td>
-              <td class="q-num">{{ l.amount | inr }}</td>
+              <td style="min-width:150px">
+                <select class="q-select" [ngModel]="l.chargeTreatment || defaultTreatment" (ngModelChange)="l.chargeTreatment = $event; changed()">
+                  <option *ngFor="let t of list(L.CHARGE_TREATMENT)" [ngValue]="t.code">{{ t.label }}</option>
+                </select></td>
+              <td class="q-num" [style.color]="l.counted === false ? '#94a3b8' : null">{{ l.amount | inr }}</td>
               <td><button class="q-btn danger" style="padding:4px 6px" (click)="removeLine(i)" title="Remove"><span class="material-icons">delete</span></button></td>
             </tr>
           </tbody>
