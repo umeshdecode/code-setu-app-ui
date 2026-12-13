@@ -54,6 +54,9 @@ import { MatAutocompleteModule } from '@angular/material/autocomplete';
 
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
+import { LanguageService } from './i18n/language.service';
+import { TranslatePipe } from './i18n/translate.pipe';
+import { LanguageSwitchComponent } from './i18n/language-switch.component';
 import { FooterComponent } from './component/footer/footer.component';
 import { StaffuserComponent } from './component/staffuser/staffuser.component';
 import { AuthInterceptor } from './core/interceptors/auth.interceptor';
@@ -180,6 +183,8 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
     // Standalone components
     HomeComponent,
     DashboardComponent,
+    TranslatePipe,
+    LanguageSwitchComponent,
     AboutComponent,
     ContectUsComponent,
     LoaderComponent,
@@ -204,6 +209,13 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
       provide: APP_INITIALIZER,
       useFactory: (countryCodes: CountryCodeService) => () => countryCodes.load(),
       deps: [CountryCodeService],
+      multi: true
+    },
+    {
+      // Hindi phrases for the `t` pipe (assets/i18n/hi.json).
+      provide: APP_INITIALIZER,
+      useFactory: (language: LanguageService) => () => language.load(),
+      deps: [LanguageService],
       multi: true
     },
     {

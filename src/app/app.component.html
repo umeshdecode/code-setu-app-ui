@@ -36,8 +36,8 @@
               [routerLinkActiveOptions]="{ exact: item.route === '/dashboard' }"
               (click)="handleMenuClick(item)">
               <mat-icon>{{ item.icon }}</mat-icon>
-              <span>{{ item.label }}</span>
-              <small *ngIf="item.comingSoon">Soon</small>
+              <span>{{ item.label | t }}</span>
+              <small *ngIf="item.comingSoon">{{ 'Soon' | t }}</small>
             </button>
           </ng-container>
 
@@ -48,7 +48,7 @@
               [class.open]="isMenuSectionOpen(section)"
               (click)="toggleMenuSection(section)">
               <mat-icon>{{ section.icon }}</mat-icon>
-              <span>{{ section.label }}</span>
+              <span>{{ section.label | t }}</span>
               <mat-icon class="dropdown-caret">expand_more</mat-icon>
             </button>
 
@@ -61,8 +61,8 @@
                 routerLinkActive="active"
                 (click)="handleMenuClick(item)">
                 <mat-icon>{{ item.icon }}</mat-icon>
-                <span>{{ item.label }}</span>
-                <small *ngIf="item.comingSoon">Soon</small>
+                <span>{{ item.label | t }}</span>
+                <small *ngIf="item.comingSoon">{{ 'Soon' | t }}</small>
               </button>
             </div>
           </ng-template>
@@ -77,12 +77,12 @@
         </button>
         <div class="admin-search">
           <mat-icon>search</mat-icon>
-          <input type="search" placeholder="Search...">
+          <input type="search" [placeholder]="'Search...' | t">
         </div>
 
         <div class="topbar-actions">
-          <button type="button" class="icon-button" aria-label="Enable notifications"
-                  title="Enable notifications" (click)="onNotificationBellClick()">
+          <button type="button" class="icon-button" [attr.aria-label]="'Enable notifications' | t"
+                  [title]="'Enable notifications' | t" (click)="onNotificationBellClick()">
             <mat-icon>notifications</mat-icon>
           </button>
 
@@ -96,16 +96,17 @@
             <div class="profile-menu" *ngIf="showProfileMenu">
               <button type="button" (click)="goToStaffDetails()">
                 <mat-icon>badge</mat-icon>
-                <span>My Profile</span>
+                <span>{{ 'My Profile' | t }}</span>
               </button>
               <button type="button" (click)="goToEditProfile()">
                 <mat-icon>edit</mat-icon>
-                <span>Edit Profile</span>
+                <span>{{ 'Edit Profile' | t }}</span>
               </button>
+              <app-language-switch></app-language-switch>
               <app-theme-customizer></app-theme-customizer>
               <button type="button" (click)="logout()">
                 <mat-icon>logout</mat-icon>
-                <span>Logout</span>
+                <span>{{ 'Logout' | t }}</span>
               </button>
             </div>
           </div>

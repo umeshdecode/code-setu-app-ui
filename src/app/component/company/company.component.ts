@@ -8,6 +8,7 @@ import { LoginService } from 'src/app/services/login.service';
 import { MOBILE_COUNTRIES, MobileCountry, DEFAULT_MOBILE_CODE, getMobileDigits, getMobilePattern, sanitizeMobileNumber } from 'src/app/models/mobile-codes';
 import { debounceTime, distinctUntilChanged, filter, switchMap } from 'rxjs/operators';
 import { PlaceLookupService, PlaceSuggestion } from 'src/app/services/place-lookup.service';
+import { OPTION_LISTS, OptionItem, OptionListService } from 'src/app/services/option-list.service';
 
 @Component({
   selector: 'app-company',
@@ -40,6 +41,8 @@ export class CompanyComponent implements OnInit {
   /** Phone fields that carry their own country code (`<field>Code` + `<field>Number`). */
   readonly phoneFields = ['whatsapp', 'contactNo1', 'contactNo2'];
   citySuggestions: PlaceSuggestion[] = [];
+  /** PDF language choices (DOCUMENT_LANGUAGE: English, Hindi, both). */
+  documentLanguages: OptionItem[] = [];
 
   constructor(
     private fb: FormBuilder,
@@ -48,12 +51,18 @@ export class CompanyComponent implements OnInit {
     private dialog: MatDialog,
     private loginService: LoginService,
     private placeLookup: PlaceLookupService,
-    private router: Router
+    private router: Router,
+    private optionLists: OptionListService
   ) { }
 
   ngOnInit(): void {
     this.buildForm();
     this.loadCompanies();
+    this.optionLists.load([OPTION_LISTS.DOCUMENT_LANGUAGE]).subscribe(lists => {
+      this.documentLanguages = lists[OPTION_LISTS.DOCUMENT_LANGUAGE] || [];
+      const ctrl = this.companyForm.get('documentLanguage');
+      if (ctrl && !ctrl.value) ctrl.setValue(this.optionLists.defaultCode(OPTION_LISTS.DOCUMENT_LANGUAGE));
+    });
   }
 
   buildForm() {
@@ -81,6 +90,7 @@ export class CompanyComponent implements OnInit {
       state: [''],
       city: [''],
       website: [''],
+      documentLanguage: [null as string | null],
       isActive: [true],
       assetType: [this.defaultAssetType],
       assetFile: [null]
@@ -156,6 +166,7 @@ export class CompanyComponent implements OnInit {
     this.companyForm.reset();
     this.companyForm.patchValue({
       country: 'India',
+      documentLanguage: this.optionLists.defaultCode(OPTION_LISTS.DOCUMENT_LANGUAGE),
       whatsappCode: DEFAULT_MOBILE_CODE,
       contactNo1Code: DEFAULT_MOBILE_CODE,
       contactNo2Code: DEFAULT_MOBILE_CODE,

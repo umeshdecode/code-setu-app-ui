@@ -13,6 +13,7 @@ import { Router } from '@angular/router';
 import { ThemeService } from './theme.service';
 import { PushNotificationService } from './push-notification.service';
 import { getDeviceId } from './device-id';
+import { LanguageService } from '../i18n/language.service';
 
 // import { url } from 'inspector';
 
@@ -35,6 +36,7 @@ export class LoginService {
     private router: Router,
     private themeService: ThemeService,
     private pushNotificationService: PushNotificationService,
+    private language: LanguageService,
   ) { }
 
   private hasToken(): boolean {
@@ -211,6 +213,8 @@ export class LoginService {
     localStorage.removeItem('user');
 
     localStorage.setItem('token', token);
+    // The profile's language follows the user to every browser and phone.
+    this.language.syncFromProfile();
     const decoded: any = jwtDecode(token);
 
     if (decoded && decoded.sub) {
