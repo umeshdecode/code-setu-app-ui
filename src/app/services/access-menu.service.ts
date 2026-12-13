@@ -45,6 +45,7 @@ export class AccessMenuService {
       icon: 'workspaces',
       items: [
         { id: 'quotation', label: 'Quotations', subtitle: 'Create and send quotations', icon: 'request_quote', route: '/quotations', accent: 'orange', permissions: ['QUOTATION', 'QUOTATION_VIEW', 'QUOTATION_CREATE', 'MANAGE_QUOTATION'] },
+        { id: 'vouchers', label: 'Payment Vouchers', subtitle: 'Driver advance, diesel, toll and other payments', icon: 'payments', route: '/vouchers', accent: 'green', permissions: ['VOUCHER', 'VOUCHER_VIEW', 'VOUCHER_CREATE'] },
         { id: 'trips', label: 'Trips', subtitle: 'Manage trip lifecycle', icon: 'route', route: '/trips', accent: 'blue', permissions: ['TRIP', 'TRIP_VIEW', 'TRIP_CREATE', 'MANAGE_TRIP'] },
         { id: 'shipments', label: 'Shipments', subtitle: 'Post and track shipment requests', icon: 'inventory_2', route: '/shipments', accent: 'orange', permissions: ['SHIPMENT', 'SHIPMENT_READ', 'SHIPMENT_VIEW', 'MANAGE_SHIPMENT'] },
         { id: 'load-matching', label: 'Load Matching', subtitle: 'Match shipments to spare trip capacity', icon: 'sync_alt', route: '/trips/active', accent: 'blue', permissions: ['LOADMATCH', 'LOADMATCH_VIEW'] },

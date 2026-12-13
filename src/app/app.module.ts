@@ -45,6 +45,8 @@ import { QuotationEditorComponent } from './component/quotation/quotation-editor
 import { QuotationViewComponent } from './component/quotation/quotation-view.component';
 import { ChargeHeadsComponent } from './component/quotation/charge-heads.component';
 import { InrPipe } from './component/quotation/inr.pipe';
+import { VoucherListComponent } from './component/voucher/voucher-list.component';
+import { LinkedDocumentsComponent } from './component/shared/linked-documents/linked-documents.component';
 import { TemplatePreviewDialogComponent } from './component/template-preview-dialog/template-preview-dialog.component';
 import { MatStepperModule } from '@angular/material/stepper';
 import { MatNativeDateModule } from '@angular/material/core';
@@ -142,7 +144,9 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
     QuotationEditorComponent,
     QuotationViewComponent,
     ChargeHeadsComponent,
-    InrPipe
+    InrPipe,
+    VoucherListComponent,
+    LinkedDocumentsComponent
   ],
   imports: [
     BrowserModule,

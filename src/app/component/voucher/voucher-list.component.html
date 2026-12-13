@@ -1,0 +1,124 @@
+<div class="q-page">
+  <div class="q-card">
+    <div class="q-head">
+      <div>
+        <h1>{{ 'Payment vouchers' | t }}</h1>
+        <p class="q-sub">{{ '{n} vouchers' | t:{ n: totalRecords } }}</p>
+      </div>
+      <div class="q-actions">
+        <button class="q-btn" (click)="toggleCancelled()">
+          <span class="material-icons">{{ showCancelled ? 'restore_page' : 'block' }}</span>
+          {{ (showCancelled ? 'Show active' : 'Show cancelled') | t }}
+        </button>
+        <button class="q-btn primary" (click)="startNew()"><span class="material-icons">add</span>{{ 'New voucher' | t }}</button>
+      </div>
+    </div>
+
+    <input class="q-input" [placeholder]="'Search voucher no., paid to or vehicle' | t" [(ngModel)]="query" (ngModelChange)="onSearch()">
+    <div class="q-chips">
+      <button class="q-chip" [class.active]="!type" (click)="setType('')">{{ 'All' | t }}</button>
+      <button class="q-chip" *ngFor="let o of types" [class.active]="type === o.code" (click)="setType(o.code)">{{ o.label }}</button>
+    </div>
+
+    <div class="q-error" *ngIf="error">{{ error }} <button class="q-btn" (click)="load(page)">{{ 'Try again' | t }}</button></div>
+    <div class="q-empty" *ngIf="!loading && !error && !items.length">{{ 'No vouchers yet. Click New voucher for a driver advance, diesel, toll or other payment.' | t }}</div>
+    <div class="q-empty" *ngIf="loading && !items.length">{{ 'Loading…' | t }}</div>
+
+    <table class="q-table" *ngIf="items.length">
+      <thead>
+        <tr>
+          <th>{{ 'Number' | t }}</th><th>{{ 'Paid for' | t }}</th><th>{{ 'Paid to' | t }}</th>
+          <th class="q-hide-sm">{{ 'Date' | t }}</th><th class="q-hide-sm">{{ 'LR / vehicle' | t }}</th><th class="q-num">{{ 'Amount' | t }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="clickable" *ngFor="let v of items" (click)="show(v.uuid!)">
+          <td><b>{{ v.voucherNo }}</b></td>
+          <td>{{ typeLabel(v) }}</td>
+          <td>{{ v.paidTo }}<div class="q-note" *ngIf="v.paidToPhone">{{ v.paidToPhone }}</div></td>
+          <td class="q-hide-sm">{{ v.voucherDate | date:'d MMM y' }}</td>
+          <td class="q-hide-sm">{{ v.lrNo ? 'LR ' + v.lrNo : '' }}<div class="q-note">{{ v.vehicleNo }}</div></td>
+          <td class="q-num"><b [style.text-decoration]="v.status === 'CANCELLED' ? 'line-through' : null">{{ v.amount | inr }}</b></td>
+        </tr>
+      </tbody>
+      <tfoot *ngIf="!showCancelled">
+        <tr><td colspan="5"><b>{{ 'Total shown' | t }}</b></td><td class="q-num"><b>{{ total | inr }}</b></td></tr>
+      </tfoot>
+    </table>
+
+    <div class="q-pager" *ngIf="totalPages > 1">
+      <button class="q-btn" [disabled]="page === 0 || loading" (click)="load(page - 1)">{{ 'Previous' | t }}</button>
+      <span>{{ 'Page {p} of {n}' | t:{ p: page + 1, n: totalPages } }}</span>
+      <button class="q-btn" [disabled]="page + 1 >= totalPages || loading" (click)="load(page + 1)">{{ 'Next' | t }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- New voucher -->
+<div class="q-modal-backdrop" *ngIf="form" (click)="form = null">
+  <div class="q-modal" (click)="$event.stopPropagation()">
+    <h3>{{ 'New voucher' | t }}</h3>
+    <div class="q-field">
+      <label>{{ 'Paid for' | t }} *</label>
+      <div class="q-chips">
+        <button type="button" class="q-chip" *ngFor="let o of types" [class.active]="form.voucherType === o.code"
+                (click)="form.voucherType = o.code">{{ o.label }}</button>
+      </div>
+    </div>
+    <div class="q-grid">
+      <div class="q-field"><label>{{ 'Date' | t }} *</label>
+        <input class="q-input" type="date" [max]="today" [(ngModel)]="form.voucherDate"></div>
+      <div class="q-field"><label>{{ 'Amount (₹)' | t }} *</label>
+        <input class="q-input" type="number" min="0" step="0.01" [(ngModel)]="form.amount"></div>
+      <div class="q-field"><label>{{ 'Paid to' | t }} *</label>
+        <input class="q-input" [(ngModel)]="form.paidTo" maxlength="150"></div>
+      <div class="q-field"><label>{{ 'Phone' | t }}</label>
+        <input class="q-input" [(ngModel)]="form.paidToPhone" maxlength="20"></div>
+      <div class="q-field"><label>{{ 'Payment mode' | t }} *</label>
+        <select class="q-select" [(ngModel)]="form.paymentMode">
+          <option *ngFor="let m of modes" [ngValue]="m.code">{{ m.label }}</option>
+        </select></div>
+      <div class="q-field" *ngIf="needsReference"><label>{{ 'Reference / UTR no.' | t }} *</label>
+        <input class="q-input" [(ngModel)]="form.referenceNo" maxlength="60"></div>
+      <div class="q-field"><label>{{ 'Vehicle no.' | t }}</label>
+        <input class="q-input" [(ngModel)]="form.vehicleNo" maxlength="20" style="text-transform:uppercase"></div>
+    </div>
+    <div class="q-field" style="margin-top:12px"><label>{{ 'Narration' | t }}{{ needsNarration ? ' *' : '' }}</label>
+      <textarea class="q-textarea" [(ngModel)]="form.narration" maxlength="500"></textarea></div>
+    <div class="q-error" *ngIf="formError">{{ formError | t }}</div>
+    <div class="q-actions" style="justify-content:flex-end;margin-top:12px">
+      <button class="q-btn" (click)="form = null">{{ 'Cancel' | t }}</button>
+      <button class="q-btn primary" [disabled]="saving" (click)="save()">{{ 'Save voucher' | t }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Voucher detail -->
+<div class="q-modal-backdrop" *ngIf="open" (click)="open = null">
+  <div class="q-modal" (click)="$event.stopPropagation()">
+    <h3>{{ open.voucherNo }} · {{ typeLabel(open) }}
+      <span class="q-badge red" *ngIf="open.status === 'CANCELLED'">{{ 'Cancelled' | t }}</span></h3>
+    <div class="q-total-row grand"><span>{{ open.voucherDate | date:'d MMM y' }}</span><span>{{ open.amount | inr }}</span></div>
+    <table class="q-table" style="margin-top:8px">
+      <tr><td class="q-note">{{ 'Paid to' | t }}</td><td><b>{{ open.paidTo }}</b> {{ open.paidToPhone }}</td></tr>
+      <tr><td class="q-note">{{ 'Payment mode' | t }}</td><td>{{ open.paymentModeLabel || options.labelOf('PAYMENT_MODE', open.paymentMode) }}
+        <span *ngIf="open.referenceNo"> · {{ open.referenceNo }}</span></td></tr>
+      <tr *ngIf="open.lrNo"><td class="q-note">{{ 'LR no.' | t }}</td><td>{{ open.lrNo }}</td></tr>
+      <tr *ngIf="open.challanNo"><td class="q-note">{{ 'Challan' | t }}</td><td>{{ open.challanNo }}</td></tr>
+      <tr *ngIf="open.vehicleNo"><td class="q-note">{{ 'Vehicle no.' | t }}</td><td>{{ open.vehicleNo }}</td></tr>
+      <tr *ngIf="open.narration"><td class="q-note">{{ 'Narration' | t }}</td><td>{{ open.narration }}</td></tr>
+      <tr *ngIf="open.cancelNote"><td class="q-note">{{ 'Note' | t }}</td><td>{{ open.cancelNote }}</td></tr>
+    </table>
+    <app-linked-documents *ngIf="open.uuid" type="VOUCHER" [uuid]="open.uuid"></app-linked-documents>
+    <div class="q-field" *ngIf="open.status !== 'CANCELLED'" style="margin-top:12px">
+      <label>{{ 'To cancel, say why' | t }}</label>
+      <input class="q-input" [(ngModel)]="cancelNote" maxlength="300">
+    </div>
+    <div class="q-error" *ngIf="detailError">{{ detailError | t }}</div>
+    <div class="q-actions" style="justify-content:flex-end;margin-top:12px">
+      <button class="q-btn danger" *ngIf="open.status !== 'CANCELLED'" [disabled]="busy" (click)="cancel(open)">{{ 'Cancel voucher' | t }}</button>
+      <button class="q-btn" [disabled]="busy" (click)="pdf(open)"><span class="material-icons">picture_as_pdf</span>{{ 'Download PDF' | t }}</button>
+      <button class="q-btn primary" (click)="open = null">{{ 'Close' | t }}</button>
+    </div>
+  </div>
+</div>

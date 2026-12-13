@@ -1,3 +1,4 @@
+import { VoucherListComponent } from './component/voucher/voucher-list.component';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './component/home/home.component';
@@ -87,6 +88,7 @@ const routes: Routes = [
 { path: 'quotations/new', component: QuotationEditorComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'CUSTOMER', action: 'CREATE' } },
 { path: 'quotations/:uuid', component: QuotationViewComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'QUOTATION', action: 'READ' } },
 { path: 'quotations/:uuid/edit', component: QuotationEditorComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'CUSTOMER', action: 'MODIFY' } },
+{ path: 'vouchers', component: VoucherListComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'VOUCHER', action: 'READ' } },
 { path: 'trips', component: TripComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'TRIP', action: 'READ' } },
 { path: 'trips/:tripId/track', component: DriverLocationComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'TRIP', action: 'READ' } },
 { path: 'customer/:customerId/shifting/:shiftId', component: ShiftingWorkspaceComponent, canActivate: [AuthGuard, PermissionGuard], data: { module: 'SHIFTING', action: 'READ' } },
