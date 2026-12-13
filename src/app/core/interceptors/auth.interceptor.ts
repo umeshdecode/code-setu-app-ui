@@ -15,6 +15,7 @@ import { ENV } from 'src/assets/env';
 import { Router } from '@angular/router';
 import { ShowpopupService } from 'src/app/services/showpopup.service';
 import { LoginService } from 'src/app/services/login.service';
+import { LanguageService } from 'src/app/i18n/language.service';
 
 /** Marks a request already replayed after a token refresh, so it is never refreshed twice. */
 const TOKEN_RETRIED = new HttpContextToken<boolean>(() => false);
@@ -45,6 +46,12 @@ export class AuthInterceptor implements HttpInterceptor {
       req.url.includes('/generate-token') ||
       req.url.includes('/otp') ||
       req.url.includes('/public');
+
+    // Option labels and server messages come back in the user's language (EN/HI).
+    if (!req.headers.has('Accept-Language')) {
+      const lang = localStorage.getItem(LanguageService.STORAGE_KEY) === 'HI' ? 'hi' : 'en';
+      req = req.clone({ setHeaders: { 'Accept-Language': lang } });
+    }
 
     if (token && !isAuthRequest) {
       req = req.clone({

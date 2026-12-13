@@ -31,6 +31,8 @@ export const OPTION_LISTS = {
   GST_MODE: 'GST_MODE',
   TRUCK_SIZE: 'TRUCK_SIZE',
   ITEM_VOLUME: 'ITEM_VOLUME',
+  APP_LANGUAGE: 'APP_LANGUAGE',
+  DOCUMENT_LANGUAGE: 'DOCUMENT_LANGUAGE',
 };
 
 /** Every list the quotation screens use. */

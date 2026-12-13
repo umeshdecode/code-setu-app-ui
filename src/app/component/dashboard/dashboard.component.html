@@ -1,8 +1,8 @@
 <section class="dashboard-page">
     <header class="dashboard-header">
         <div>
-            <p class="eyebrow">Dashboard</p>
-            <h1>Workspace</h1>
+            <p class="eyebrow">{{ 'Dashboard' | t }}</p>
+            <h1>{{ 'Workspace' | t }}</h1>
         </div>
     </header>
 
@@ -12,7 +12,7 @@
                 <mat-icon>{{ stat.icon }}</mat-icon>
             </span>
             <div class="stat-body">
-                <span class="stat-label">{{ stat.label }}</span>
+                <span class="stat-label">{{ stat.label | t }}</span>
                 <span class="stat-value skeleton" *ngIf="stat.loading"></span>
                 <span class="stat-value unavailable" *ngIf="!stat.loading && stat.failed">&mdash;</span>
                 <span class="stat-value" *ngIf="!stat.loading && !stat.failed">{{ stat.value }}</span>
@@ -24,7 +24,7 @@
         <section class="module-section" *ngFor="let section of dashboardSections">
             <div class="section-title">
                 <mat-icon>{{ section.icon }}</mat-icon>
-                <h2>{{ section.label }}</h2>
+                <h2>{{ section.label | t }}</h2>
             </div>
 
             <div class="module-grid">
@@ -38,9 +38,9 @@
                     <span class="icon-wrapper">
                         <mat-icon>{{ item.icon }}</mat-icon>
                     </span>
-                    <span class="card-title">{{ item.label }}</span>
-                    <span class="card-subtitle">{{ item.subtitle }}</span>
-                    <span class="soon-badge" *ngIf="item.comingSoon">Coming soon</span>
+                    <span class="card-title">{{ item.label | t }}</span>
+                    <span class="card-subtitle">{{ item.subtitle | t }}</span>
+                    <span class="soon-badge" *ngIf="item.comingSoon">{{ 'Coming soon' | t }}</span>
                 </button>
             </div>
         </section>
@@ -49,8 +49,8 @@
     <ng-template #emptyDashboard>
         <div class="empty-state">
             <mat-icon>lock</mat-icon>
-            <h2>No modules assigned</h2>
-            <p>Please contact an administrator to update your role permissions.</p>
+            <h2>{{ 'No modules assigned' | t }}</h2>
+            <p>{{ 'Please contact an administrator to update your role permissions.' | t }}</p>
         </div>
     </ng-template>
 </section>
