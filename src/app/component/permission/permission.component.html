@@ -9,8 +9,8 @@
         </div>
 
         <div>
-          <h1>Permission Management</h1>
-          <p class="sub-title">Create, update and manage permissions</p>
+          <h1>{{ 'Permission Management' | t }}</h1>
+          <p class="sub-title">{{ 'Create, update and manage permissions' | t }}</p>
         </div>
       </div>
 
@@ -28,25 +28,25 @@
     </div>
 
     <div class="form-group">
-      <label>Name *</label>
-      <input type="text" formControlName="name" placeholder="Create Customer">
-      <small *ngIf="permissionForm.get('name')?.touched && permissionForm.get('name')?.invalid">Name is required</small>
+      <label>{{ 'Name *' | t }}</label>
+      <input type="text" formControlName="name" [placeholder]="'Create Customer' | t">
+      <small *ngIf="permissionForm.get('name')?.touched && permissionForm.get('name')?.invalid">{{ 'Name is required' | t }}</small>
     </div>
 
     <div class="form-group">
-      <label>Module *</label>
-      <input type="text" formControlName="module" placeholder="Customer">
-      <small *ngIf="permissionForm.get('module')?.touched && permissionForm.get('module')?.invalid">Module is required</small>
+      <label>{{ 'Module *' | t }}</label>
+      <input type="text" formControlName="module" [placeholder]="'Customer' | t">
+      <small *ngIf="permissionForm.get('module')?.touched && permissionForm.get('module')?.invalid">{{ 'Module is required' | t }}</small>
     </div>
 
     <div class="form-group">
-      <label>Code</label>
+      <label>{{ 'Code' | t }}</label>
       <input type="text" formControlName="code" placeholder="CUSTOMER_CREATE">
     </div>
 
     <div class="form-group">
-      <label>Description</label>
-      <input type="text" formControlName="description" placeholder="Allows creating customer records">
+      <label>{{ 'Description' | t }}</label>
+      <input type="text" formControlName="description" [placeholder]="'Allows creating customer records' | t">
     </div>
 
     <div class="form-actions">
@@ -56,7 +56,7 @@
       </button>
       <button type="button" class="ghost-btn" (click)="resetForm()" *ngIf="selectedId">
         <mat-icon>close</mat-icon>
-        <span>Cancel</span>
+        <span>{{ 'Cancel' | t }}</span>
       </button>
     </div>
   </form>
@@ -65,22 +65,22 @@
     <div class="gradient-line"></div>
 
     <div class="card-header">
-      <h2>Permissions List</h2>
+      <h2>{{ 'Permissions List' | t }}</h2>
 
       <div class="search-panel">
         <mat-icon>search</mat-icon>
         <input
           type="search"
           [(ngModel)]="searchText"
-          placeholder="Search permission, module, code..."
+          [placeholder]="'Search permission, module, code...' | t"
           (keyup.enter)="searchPermissions()">
         <button type="button" class="ghost-btn" (click)="searchPermissions()">
           <mat-icon>search</mat-icon>
-          <span>Search</span>
+          <span>{{ 'Search' | t }}</span>
         </button>
         <button type="button" class="ghost-btn" (click)="clearSearch()" *ngIf="searchText">
           <mat-icon>close</mat-icon>
-          <span>Clear</span>
+          <span>{{ 'Clear' | t }}</span>
         </button>
       </div>
     </div>
@@ -102,10 +102,10 @@
           <span>{{ getPermissionCode(item) }}</span>
         </div>
         <div class="card-actions">
-          <button type="button" aria-label="Edit permission" (click)="editPermission(item)">
+          <button type="button" [attr.aria-label]="'Edit permission' | t" (click)="editPermission(item)">
             <mat-icon>edit</mat-icon>
           </button>
-          <button type="button" aria-label="Delete permission" class="danger" (click)="deletePermission(item)">
+          <button type="button" [attr.aria-label]="'Delete permission' | t" class="danger" (click)="deletePermission(item)">
             <mat-icon>delete</mat-icon>
           </button>
         </div>
@@ -125,7 +125,7 @@
     </app-shared-pagination>
 
     <div class="state-box" *ngIf="!isLoading && !errorMessage && permissions.length === 0">
-      No permissions found.
+      {{ 'No permissions found.' | t }}
     </div>
   </div>
 </section>

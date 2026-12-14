@@ -1,17 +1,17 @@
 <div class="matching-page">
   <div class="page-header">
-    <h1>Matching Loads</h1>
-    <p class="page-subtitle">Shipments that fit this trip's remaining weight/volume capacity, ranked by match score.</p>
+    <h1>{{ 'Matching Loads' | t }}</h1>
+    <p class="page-subtitle">{{ 'Shipments that fit this trip\'s remaining weight/volume capacity, ranked by match score.' | t }}</p>
   </div>
 
   <div class="api-message error" *ngIf="loadError">{{ loadError }}</div>
 
   <div class="loading-state" *ngIf="isLoading">
-    <span class="material-icons spin">autorenew</span> Finding matching shipments...
+    <span class="material-icons spin">autorenew</span> {{ 'Finding matching shipments...' | t }}
   </div>
 
   <div class="empty-state" *ngIf="!isLoading && matches.length === 0 && !loadError">
-    No matching shipments found for this trip right now.
+    {{ 'No matching shipments found for this trip right now.' | t }}
   </div>
 
   <div class="match-list" *ngIf="!isLoading && matches.length > 0">
@@ -41,43 +41,43 @@
         <button type="button" class="match-btn match-btn-primary" *ngIf="canRequest(match)"
                 [disabled]="actionBusy[match.loadMatchId!]"
                 (click)="$event.stopPropagation(); requestMatch(match)">
-          Request
+          {{ 'Request' | t }}
         </button>
         <button type="button" class="match-btn match-btn-success" *ngIf="canAccept(match)"
                 [disabled]="actionBusy[match.loadMatchId!]"
                 (click)="$event.stopPropagation(); acceptMatch(match)">
-          Accept
+          {{ 'Accept' | t }}
         </button>
         <button type="button" class="match-btn match-btn-danger" *ngIf="canReject(match)"
                 [disabled]="actionBusy[match.loadMatchId!]"
                 (click)="$event.stopPropagation(); startReject(match.loadMatchId)">
-          Reject
+          {{ 'Reject' | t }}
         </button>
 
         <div class="reject-inline" *ngIf="rejectingId === match.loadMatchId" (click)="$event.stopPropagation()">
-          <input type="text" class="reject-input" placeholder="Reason (optional)" [(ngModel)]="rejectReason" name="rejectReason" />
-          <button type="button" class="match-btn match-btn-danger" (click)="confirmReject(match)">Confirm</button>
-          <button type="button" class="match-btn match-btn-secondary" (click)="cancelReject()">Cancel</button>
+          <input type="text" class="reject-input" [placeholder]="'Reason (optional)' | t" [(ngModel)]="rejectReason" name="rejectReason" />
+          <button type="button" class="match-btn match-btn-danger" (click)="confirmReject(match)">{{ 'Confirm' | t }}</button>
+          <button type="button" class="match-btn match-btn-secondary" (click)="cancelReject()">{{ 'Cancel' | t }}</button>
         </div>
       </div>
 
       <div class="api-message error match-action-message" *ngIf="match.loadMatchId != null && actionErrors[match.loadMatchId]">
         {{ actionErrors[match.loadMatchId] }}
-        <button type="button" class="match-btn match-btn-secondary refresh-btn" (click)="loadMatches()">Refresh matches</button>
+        <button type="button" class="match-btn match-btn-secondary refresh-btn" (click)="loadMatches()">{{ 'Refresh matches' | t }}</button>
       </div>
 
       <div class="api-message success match-action-message" *ngIf="match.loadMatchId != null && actionSuccess[match.loadMatchId]">
         {{ actionSuccess[match.loadMatchId] }}
-        <a class="match-btn match-btn-primary" [routerLink]="['/trips', match.tripId, 'manifest']">View Manifest</a>
+        <a class="match-btn match-btn-primary" [routerLink]="['/trips', match.tripId, 'manifest']">{{ 'View Manifest' | t }}</a>
       </div>
 
       <div class="match-breakdown" *ngIf="expandedId === match.loadMatchId">
-        <div class="breakdown-row"><span>Route</span><span>{{ scorePct(match.routeScore ? match.routeScore * 100 : 0) }}%</span></div>
-        <div class="breakdown-row"><span>Capacity (volume)</span><span>{{ scorePct(match.capacityScore ? match.capacityScore * 100 : 0) }}%</span></div>
-        <div class="breakdown-row"><span>Weight</span><span>{{ scorePct(match.weightScore ? match.weightScore * 100 : 0) }}%</span></div>
-        <div class="breakdown-row"><span>Timing</span><span>{{ scorePct(match.timingScore ? match.timingScore * 100 : 0) }}%</span></div>
-        <div class="breakdown-row"><span>Vehicle/Equipment</span><span>{{ scorePct(match.vehicleScore ? match.vehicleScore * 100 : 0) }}%</span></div>
-        <div class="breakdown-row"><span>Special Handling</span><span>{{ scorePct(match.handlingScore ? match.handlingScore * 100 : 0) }}%</span></div>
+        <div class="breakdown-row"><span>{{ 'Route' | t }}</span><span>{{ scorePct(match.routeScore ? match.routeScore * 100 : 0) }}%</span></div>
+        <div class="breakdown-row"><span>{{ 'Capacity (volume)' | t }}</span><span>{{ scorePct(match.capacityScore ? match.capacityScore * 100 : 0) }}%</span></div>
+        <div class="breakdown-row"><span>{{ 'Weight' | t }}</span><span>{{ scorePct(match.weightScore ? match.weightScore * 100 : 0) }}%</span></div>
+        <div class="breakdown-row"><span>{{ 'Timing' | t }}</span><span>{{ scorePct(match.timingScore ? match.timingScore * 100 : 0) }}%</span></div>
+        <div class="breakdown-row"><span>{{ 'Vehicle/Equipment' | t }}</span><span>{{ scorePct(match.vehicleScore ? match.vehicleScore * 100 : 0) }}%</span></div>
+        <div class="breakdown-row"><span>{{ 'Special Handling' | t }}</span><span>{{ scorePct(match.handlingScore ? match.handlingScore * 100 : 0) }}%</span></div>
       </div>
     </div>
   </div>

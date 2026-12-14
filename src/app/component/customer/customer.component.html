@@ -2,7 +2,7 @@
 <div class="postpaid-page">
   <section class="panel action-panel">
     <div class="panel-header">
-      <h1>Customer Management</h1>
+      <h1>{{ 'Customer Management' | t }}</h1>
       <button class="collapse-button" type="button">
         <i class="material-icons">remove</i>
       </button>
@@ -11,14 +11,14 @@
     <div class="quick-actions">
       <button class="quick-action" type="button" [class.active]="showCreateForm" (click)="openCreateForm()">
         <i class="material-icons">language</i>
-        <span>Create Customer</span>
+        <span>{{ 'Create Customer' | t }}</span>
         <!-- <i class="material-icons corner-icon">crop_free</i> -->
       </button>
 
       <button class="quick-action" type="button" [class.active]="!showCreateForm && !showUpdateForm"
         (click)="closeCreateForm(); closeUpdateForm()">
         <i class="material-icons">language</i>
-        <span>Search Customer</span>
+        <span>{{ 'Search Customer' | t }}</span>
         <!-- <i class="material-icons corner-icon">crop_free</i> -->
       </button>
     </div>
@@ -26,7 +26,7 @@
 
   <section class="panel create-panel" *ngIf="showUpdateForm">
     <div class="panel-header">
-      <h2>Update Customer</h2>
+      <h2>{{ 'Update Customer' | t }}</h2>
       <button class="collapse-button" type="button" (click)="closeUpdateForm()">
         <i class="material-icons">remove</i>
       </button>
@@ -57,41 +57,41 @@
       <h3 class="step-section-title">{{ isBusinessCustomer(customerToUpdate) ? 'Contact Person' : 'Customer Details' }}</h3>
       <div class="form-grid">
         <div class="form-field">
-          <label>First Name <span class="req" *ngIf="!isBusinessCustomer(customerToUpdate)">*</span></label>
-          <input name="upFirstName" placeholder="First Name" [(ngModel)]="customerToUpdate.firstName">
+          <label>{{ 'First Name' | t }} <span class="req" *ngIf="!isBusinessCustomer(customerToUpdate)">*</span></label>
+          <input name="upFirstName" [placeholder]="'First Name' | t" [(ngModel)]="customerToUpdate.firstName">
         </div>
         <div class="form-field">
-          <label>Last Name</label>
-          <input name="upLastName" placeholder="Last Name" [(ngModel)]="customerToUpdate.lastName">
+          <label>{{ 'Last Name' | t }}</label>
+          <input name="upLastName" [placeholder]="'Last Name' | t" [(ngModel)]="customerToUpdate.lastName">
         </div>
         <div class="form-field">
-          <label>Mobile Number <span class="req">*</span></label>
+          <label>{{ 'Mobile Number' | t }} <span class="req">*</span></label>
           <div class="mobile-split-container">
             <select name="upMobileCode" class="mobile-code-select" [(ngModel)]="customerToUpdate.mobileCode"
               (ngModelChange)="onMobileCodeChange(customerToUpdate, 'mobileNumber', 'mobileCode')">
               <option *ngFor="let c of countryCodes" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
             </select>
-            <input name="upMobileNo" type="tel" inputmode="numeric" placeholder="Mobile Number"
+            <input name="upMobileNo" type="tel" inputmode="numeric" [placeholder]="'Mobile Number' | t"
               [(ngModel)]="customerToUpdate.mobileNumber" [maxLength]="mobileDigits(customerToUpdate.mobileCode)"
               (input)="onMobileInput(customerToUpdate, 'mobileNumber', 'mobileCode', $event)">
           </div>
           <small class="field-error" *ngIf="isMobileInvalid(customerToUpdate, 'mobileNumber', 'mobileCode')">
-            Mobile number must be {{ mobileDigits(customerToUpdate.mobileCode) }} digits for {{ customerToUpdate.mobileCode }}
+            {{ 'Mobile number must be {mobileCode} digits for {p1}' | t:{ mobileCode: mobileDigits(customerToUpdate.mobileCode), p1: customerToUpdate.mobileCode } }}
           </small>
         </div>
         <div class="form-field">
-          <label>Alternate Mobile</label>
+          <label>{{ 'Alternate Mobile' | t }}</label>
           <div class="mobile-split-container">
             <select name="upAlternateMobileCode" class="mobile-code-select" [(ngModel)]="customerToUpdate.alternateMobileCode"
               (ngModelChange)="onMobileCodeChange(customerToUpdate, 'alternateMobileNumber', 'alternateMobileCode')">
               <option *ngFor="let c of countryCodes" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
             </select>
-            <input name="upAlternateMobileNo" type="tel" inputmode="numeric" placeholder="Alternate Mobile"
+            <input name="upAlternateMobileNo" type="tel" inputmode="numeric" [placeholder]="'Alternate Mobile' | t"
               [(ngModel)]="customerToUpdate.alternateMobileNumber" [maxLength]="mobileDigits(customerToUpdate.alternateMobileCode)"
               (input)="onMobileInput(customerToUpdate, 'alternateMobileNumber', 'alternateMobileCode', $event)">
           </div>
           <small class="field-error" *ngIf="isMobileInvalid(customerToUpdate, 'alternateMobileNumber', 'alternateMobileCode')">
-            Alternate mobile must be {{ mobileDigits(customerToUpdate.alternateMobileCode) }} digits for {{ customerToUpdate.alternateMobileCode }}
+            {{ 'Alternate mobile must be {alternateMobileCode} digits for {p1}' | t:{ alternateMobileCode: mobileDigits(customerToUpdate.alternateMobileCode), p1: customerToUpdate.alternateMobileCode } }}
           </small>
         </div>
         <div class="form-field">
@@ -99,30 +99,30 @@
           <input name="upEmail" type="email" placeholder="Email" [(ngModel)]="customerToUpdate.email">
         </div>
         <div class="form-field">
-          <label>Work Email</label>
-          <input name="upWorkEmail" type="email" placeholder="Work Email" [(ngModel)]="customerToUpdate.workEmail">
+          <label>{{ 'Work Email' | t }}</label>
+          <input name="upWorkEmail" type="email" [placeholder]="'Work Email' | t" [(ngModel)]="customerToUpdate.workEmail">
         </div>
       </div>
     </div>
 
     <!-- Step 1: Shifting details -->
     <div *ngIf="updateStep === 1" class="stepper-body">
-      <h3 class="step-section-title">Shifting Details</h3>
+      <h3 class="step-section-title">{{ 'Shifting Details' | t }}</h3>
       <div class="shifting-tabs">
         <button *ngFor="let s of customerToUpdate.shiftings; let i = index; trackBy: trackByIndex" class="shift-tab"
           type="button" [class.active]="i === activeUpdateShiftIndex" (click)="activeUpdateShiftIndex = i">
           {{ getShiftLabel(s, i) }}
         </button>
-        <button class="shift-tab add-tab" type="button" (click)="addUpdateShifting()">+ Add Shifting</button>
+        <button class="shift-tab add-tab" type="button" (click)="addUpdateShifting()">{{ '+ Add Shifting' | t }}</button>
         <button *ngIf="customerToUpdate.shiftings.length > 1" class="shift-tab remove-tab" type="button"
-          (click)="removeUpdateShifting(activeUpdateShiftIndex)">Remove</button>
+          (click)="removeUpdateShifting(activeUpdateShiftIndex)">{{ 'Remove' | t }}</button>
       </div>
 
       <ng-container *ngFor="let s of customerToUpdate.shiftings; let i = index; trackBy: trackByIndex">
         <div *ngIf="i === activeUpdateShiftIndex" class="form-grid">
           <div class="form-field">
-            <label>From City <span class="req">*</span></label>
-            <input [name]="'upShiftFromCity_'+i" placeholder="From City" [(ngModel)]="s.shiftFromCity" autocomplete="off"
+            <label>{{ 'From City' | t }} <span class="req">*</span></label>
+            <input [name]="'upShiftFromCity_'+i" [placeholder]="'From City' | t" [(ngModel)]="s.shiftFromCity" autocomplete="off"
               (input)="onCityInput(s, 'shiftFromCity')" (blur)="hideCitySuggestionsSoon()">
             <div class="autocomplete-results" *ngIf="isActiveCityField(s, 'shiftFromCity')">
               <div class="autocomplete-item" *ngFor="let place of citySuggestions" (mousedown)="selectCityForShift(place)">
@@ -133,12 +133,12 @@
             </div>
           </div>
           <div class="form-field">
-            <label>From Address</label>
-            <input [name]="'upFromAddress_'+i" placeholder="From Address" [(ngModel)]="s.fromAddress">
+            <label>{{ 'From Address' | t }}</label>
+            <input [name]="'upFromAddress_'+i" [placeholder]="'From Address' | t" [(ngModel)]="s.fromAddress">
           </div>̥
           <div class="form-field">
-            <label>To City <span class="req">*</span></label>
-            <input [name]="'upShiftToCity_'+i" placeholder="To City" [(ngModel)]="s.shiftToCity" autocomplete="off"
+            <label>{{ 'To City' | t }} <span class="req">*</span></label>
+            <input [name]="'upShiftToCity_'+i" [placeholder]="'To City' | t" [(ngModel)]="s.shiftToCity" autocomplete="off"
               (input)="onCityInput(s, 'shiftToCity')" (blur)="hideCitySuggestionsSoon()">
             <div class="autocomplete-results" *ngIf="isActiveCityField(s, 'shiftToCity')">
               <div class="autocomplete-item" *ngFor="let place of citySuggestions" (mousedown)="selectCityForShift(place)">
@@ -150,41 +150,41 @@
             </div>
 
           <div class="form-field">
-            <label>To Address</label>
-            <input [name]="'upToAddress_'+i" placeholder="To Address" [(ngModel)]="s.toAddress">
+            <label>{{ 'To Address' | t }}</label>
+            <input [name]="'upToAddress_'+i" [placeholder]="'To Address' | t" [(ngModel)]="s.toAddress">
           </div>
           <div class="form-field">
-            <label>Shifting Type</label>
+            <label>{{ 'Shifting Type' | t }}</label>
             <select class="browser-default" [name]="'upShiftingType_'+i" [(ngModel)]="s.shiftingType">
-              <option [ngValue]="null">Select Type</option>
+              <option [ngValue]="null">{{ 'Select Type' | t }}</option>
               <option *ngFor="let st of shiftingTypes" [value]="st">{{ st }}</option>
             </select>
           </div>
           <div class="form-field">
-            <label>Start Date</label>
+            <label>{{ 'Start Date' | t }}</label>
             <input [name]="'upStartDate_'+i" type="date" [(ngModel)]="s.shiftingStartDate">
           </div>
           <div class="form-field">
-            <label>Expected Reached Date</label>
+            <label>{{ 'Expected Reached Date' | t }}</label>
             <input [name]="'upReachedDate_'+i" type="date" [(ngModel)]="s.shiftReachedDate">
           </div>
           <div class="form-field">
-            <label>Completed By</label>
+            <label>{{ 'Completed By' | t }}</label>
             <select class="browser-default" [name]="'upCompletedBy_'+i" [(ngModel)]="s.shiftCompletedById"
               (ngModelChange)="setShiftCompletedBy(s, $event)">
-              <option [ngValue]="null">Select Staff</option>
+              <option [ngValue]="null">{{ 'Select Staff' | t }}</option>
               <option *ngFor="let staff of staffList" [ngValue]="staff.staffId">{{ getStaffName(staff) }}</option>
             </select>
             <small class="field-error" *ngIf="staffLoadError">{{ staffLoadError }}</small>
           </div>
           <div class="form-field">
-            <label>Token Money</label>
-            <input type="number" min="0" [name]="'upTokenMoney_'+i" placeholder="Token Money" [(ngModel)]="s.tokenMoney">
+            <label>{{ 'Token Money' | t }}</label>
+            <input type="number" min="0" [name]="'upTokenMoney_'+i" [placeholder]="'Token Money' | t" [(ngModel)]="s.tokenMoney">
           </div>
           <div class="form-field full-width">
             <label class="checkbox-label">
               <input type="checkbox" [name]="'upIsCompleted_'+i" [(ngModel)]="s.isShiftCompleted">
-              Mark shift as completed
+              {{ 'Mark shift as completed' | t }}
             </label>
           </div>
         </div>
@@ -193,7 +193,7 @@
 
     <!-- Step 2: Charges -->
     <div *ngIf="updateStep === 2" class="stepper-body">
-      <h3 class="step-section-title">Charges</h3>
+      <h3 class="step-section-title">{{ 'Charges' | t }}</h3>
       <div class="shifting-tabs">
         <button *ngFor="let s of customerToUpdate.shiftings; let i = index; trackBy: trackByIndex" class="shift-tab"
           type="button" [class.active]="i === activeUpdateShiftIndex" (click)="activeUpdateShiftIndex = i">
@@ -203,84 +203,84 @@
 
       <ng-container *ngFor="let s of customerToUpdate.shiftings; let si = index; trackBy: trackByIndex">
         <ng-container *ngIf="si === activeUpdateShiftIndex">
-          <p class="charges-subtitle">Base Charges</p>
+          <p class="charges-subtitle">{{ 'Base Charges' | t }}</p>
           <div class="charges-grid">
-            <div class="form-field"><label>Transport</label><input type="number" min="0" [name]="'upTransport_'+si"
+            <div class="form-field"><label>{{ 'Transport' | t }}</label><input type="number" min="0" [name]="'upTransport_'+si"
                 [(ngModel)]="s.charges.transportCharge" placeholder="0"></div>
-            <div class="form-field"><label>Packing</label><input type="number" min="0" [name]="'upPacking_'+si"
+            <div class="form-field"><label>{{ 'Packing' | t }}</label><input type="number" min="0" [name]="'upPacking_'+si"
                 [(ngModel)]="s.charges.packingCharge" placeholder="0"></div>
-            <div class="form-field"><label>Loading</label><input type="number" min="0" [name]="'upLoading_'+si"
+            <div class="form-field"><label>{{ 'Loading' | t }}</label><input type="number" min="0" [name]="'upLoading_'+si"
                 [(ngModel)]="s.charges.loadingCharge" placeholder="0"></div>
-            <div class="form-field"><label>Unloading</label><input type="number" min="0" [name]="'upUnloading_'+si"
+            <div class="form-field"><label>{{ 'Unloading' | t }}</label><input type="number" min="0" [name]="'upUnloading_'+si"
                 [(ngModel)]="s.charges.unloadingCharge" placeholder="0"></div>
-            <div class="form-field"><label>Unpacking</label><input type="number" min="0" [name]="'upUnpacking_'+si"
+            <div class="form-field"><label>{{ 'Unpacking' | t }}</label><input type="number" min="0" [name]="'upUnpacking_'+si"
                 [(ngModel)]="s.charges.unpackingCharge" placeholder="0"></div>
-            <div class="form-field"><label>Car Transport</label><input type="number" min="0"
+            <div class="form-field"><label>{{ 'Car Transport' | t }}</label><input type="number" min="0"
                 [name]="'upCarTransport_'+si" [(ngModel)]="s.charges.carTransportCharge" placeholder="0"></div>
-            <div class="form-field"><label>Risk / Insurance</label><input type="number" min="0" [name]="'upRisk_'+si"
+            <div class="form-field"><label>{{ 'Risk / Insurance' | t }}</label><input type="number" min="0" [name]="'upRisk_'+si"
                 [(ngModel)]="s.charges.riskInsureCharge" placeholder="0"></div>
-            <div class="form-field"><label>Storage</label><input type="number" min="0" [name]="'upStorage_'+si"
+            <div class="form-field"><label>{{ 'Storage' | t }}</label><input type="number" min="0" [name]="'upStorage_'+si"
                 [(ngModel)]="s.charges.storageCharge" placeholder="0"></div>
-            <div class="form-field"><label>Statistical</label><input type="number" min="0" [name]="'upStatistical_'+si"
+            <div class="form-field"><label>{{ 'Statistical' | t }}</label><input type="number" min="0" [name]="'upStatistical_'+si"
                 [(ngModel)]="s.charges.statisticalCharge" placeholder="0"></div>
-            <div class="form-field"><label>Service</label><input type="number" min="0" [name]="'upService_'+si"
+            <div class="form-field"><label>{{ 'Service' | t }}</label><input type="number" min="0" [name]="'upService_'+si"
                 [(ngModel)]="s.charges.serviceCharge" placeholder="0"></div>
-            <div class="form-field"><label>Service Rate (%)</label><input type="number" min="0"
+            <div class="form-field"><label>{{ 'Service Rate (%)' | t }}</label><input type="number" min="0"
                 [name]="'upServiceRate_'+si" [(ngModel)]="s.charges.serviceRate" placeholder="0"></div>
-            <div class="form-field"><label>GST Rate (%)</label><input type="number" min="0" [name]="'upGstRate_'+si"
+            <div class="form-field"><label>{{ 'GST Rate (%)' | t }}</label><input type="number" min="0" [name]="'upGstRate_'+si"
                 [(ngModel)]="s.charges.gstRate" placeholder="0"></div>
-            <div class="form-field"><label>GST Charge</label><input type="number" min="0" [name]="'upGstCharge_'+si"
+            <div class="form-field"><label>{{ 'GST Charge' | t }}</label><input type="number" min="0" [name]="'upGstCharge_'+si"
                 [(ngModel)]="s.charges.gstCharge" placeholder="0"></div>
           </div>
 
-          <p class="charges-subtitle" style="margin-top:1.25rem;">Extra Charges</p>
+          <p class="charges-subtitle" style="margin-top:1.25rem;">{{ 'Extra Charges' | t }}</p>
           <div class="extra-charges-header">
-            <span>Name</span><span>Rate</span><span>Value</span><span></span>
+            <span>{{ 'Name' | t }}</span><span>{{ 'Rate' | t }}</span><span>{{ 'Value' | t }}</span><span></span>
           </div>
           <div *ngFor="let ec of s.charges.extracharges; let ei = index; trackBy: trackByIndex"
             class="extra-charge-row">
-            <input type="text" placeholder="Charge name" [name]="'upEcName_'+si+'_'+ei" [(ngModel)]="ec.chargeName">
-            <input type="number" min="0" placeholder="Rate" [name]="'upEcRate_'+si+'_'+ei" [(ngModel)]="ec.chargeRate">
-            <input type="number" min="0" placeholder="Value" [name]="'upEcVal_'+si+'_'+ei" [(ngModel)]="ec.chargeValue">
-            <button class="del-btn" type="button" (click)="removeUpdateExtraCharge(si, ei)" title="Remove">×</button>
+            <input type="text" [placeholder]="'Charge name' | t" [name]="'upEcName_'+si+'_'+ei" [(ngModel)]="ec.chargeName">
+            <input type="number" min="0" [placeholder]="'Rate' | t" [name]="'upEcRate_'+si+'_'+ei" [(ngModel)]="ec.chargeRate">
+            <input type="number" min="0" [placeholder]="'Value' | t" [name]="'upEcVal_'+si+'_'+ei" [(ngModel)]="ec.chargeValue">
+            <button class="del-btn" type="button" (click)="removeUpdateExtraCharge(si, ei)" [title]="'Remove' | t">×</button>
           </div>
-          <button class="add-extra-btn" type="button" (click)="addUpdateExtraCharge(si)">+ Add extra charge</button>
+          <button class="add-extra-btn" type="button" (click)="addUpdateExtraCharge(si)">{{ '+ Add extra charge' | t }}</button>
         </ng-container>
       </ng-container>
     </div>
 
     <!-- Step 3: Review -->
     <div *ngIf="updateStep === 3" class="stepper-body">
-      <h3 class="step-section-title">Review & Update</h3>
-      <p class="charges-subtitle" style="margin-top:0">Customer Information</p>
+      <h3 class="step-section-title">{{ 'Review & Update' | t }}</h3>
+      <p class="charges-subtitle" style="margin-top:0">{{ 'Customer Information' | t }}</p>
       <div class="review-grid">
-        <div class="review-row"><span class="review-label">Customer Type</span><span class="review-val">{{
+        <div class="review-row"><span class="review-label">{{ 'Customer Type' | t }}</span><span class="review-val">{{
             customerTypeLabel(customerToUpdate.customerType) || '—' }}<span *ngIf="customerToUpdate.customerCode"> · {{ customerToUpdate.customerCode }}</span></span></div>
-        <div class="review-row" *ngIf="isBusinessCustomer(customerToUpdate)"><span class="review-label">Business Name</span><span class="review-val">{{
+        <div class="review-row" *ngIf="isBusinessCustomer(customerToUpdate)"><span class="review-label">{{ 'Business Name' | t }}</span><span class="review-val">{{
             customerToUpdate.legalName || '—' }}</span></div>
         <div class="review-row" *ngIf="customerToUpdate.gstin"><span class="review-label">GSTIN</span><span class="review-val">{{
             customerToUpdate.gstin }}</span></div>
-        <div class="review-row" *ngIf="customerToUpdate.addresses?.length"><span class="review-label">Branch Addresses</span><span class="review-val">{{
+        <div class="review-row" *ngIf="customerToUpdate.addresses?.length"><span class="review-label">{{ 'Branch Addresses' | t }}</span><span class="review-val">{{
             customerToUpdate.addresses.length }}</span></div>
         <div class="review-row"><span class="review-label">{{ isBusinessCustomer(customerToUpdate) ? 'Contact Person' : 'Full Name' }}</span><span class="review-val">{{
             customerToUpdate.firstName }} {{ customerToUpdate.lastName }}</span></div>
-        <div class="review-row"><span class="review-label">Mobile</span><span class="review-val">{{ customerToUpdate.mobileNumber ? customerToUpdate.mobileCode + ' ' + customerToUpdate.mobileNumber : '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Alternate Mobile</span><span class="review-val">{{ customerToUpdate.alternateMobileNumber ? customerToUpdate.alternateMobileCode + ' ' + customerToUpdate.alternateMobileNumber : '—' }}</span></div>
+        <div class="review-row"><span class="review-label">{{ 'Mobile' | t }}</span><span class="review-val">{{ customerToUpdate.mobileNumber ? customerToUpdate.mobileCode + ' ' + customerToUpdate.mobileNumber : '—' }}</span></div>
+        <div class="review-row"><span class="review-label">{{ 'Alternate Mobile' | t }}</span><span class="review-val">{{ customerToUpdate.alternateMobileNumber ? customerToUpdate.alternateMobileCode + ' ' + customerToUpdate.alternateMobileNumber : '—' }}</span></div>
         <div class="review-row"><span class="review-label">Email</span><span class="review-val">{{
             customerToUpdate.email || '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Work Email</span><span class="review-val">{{
+        <div class="review-row"><span class="review-label">{{ 'Work Email' | t }}</span><span class="review-val">{{
             customerToUpdate.workEmail || '—' }}</span></div>
       </div>
 
-      <p class="charges-subtitle">Shiftings ({{ customerToUpdate.shiftings.length }})</p>
+      <p class="charges-subtitle">{{ 'Shiftings ({shiftingsCount})' | t:{ shiftingsCount: customerToUpdate.shiftings.length } }}</p>
       <div *ngFor="let s of customerToUpdate.shiftings; let i = index; trackBy: trackByIndex" class="shift-review-card">
-        <strong>Shifting {{ i + 1 }}: {{ s.shiftFromCity || '—' }} → {{ s.shiftToCity || '—' }}</strong>
+        <strong>{{ 'Shifting {i}: {shiftFromCity} → {shiftToCity}' | t:{ i: i + 1, shiftFromCity: (s.shiftFromCity || '—'), shiftToCity: (s.shiftToCity || '—') } }}</strong>
         <div class="shift-review-meta">
-          <span>Type: {{ s.shiftingType || '—' }}</span>
-          <span>Start: {{ s.shiftingStartDate || '—' }}</span>
-          <span>Transport: ₹{{ s.charges.transportCharge || 0 }}</span>
-          <span>GST: {{ s.charges.gstRate }}%</span>
-          <span>Status: {{ s.isShiftCompleted ? 'Completed' : 'Pending' }}</span>
+          <span>{{ 'Type: {shiftingType}' | t:{ shiftingType: (s.shiftingType || '—') } }}</span>
+          <span>{{ 'Start: {shiftingStartDate}' | t:{ shiftingStartDate: (s.shiftingStartDate || '—') } }}</span>
+          <span>{{ 'Transport: ₹{transportCharge}' | t:{ transportCharge: (s.charges.transportCharge || 0) } }}</span>
+          <span>{{ 'GST: {gstRate}%' | t:{ gstRate: s.charges.gstRate } }}</span>
+          <span>{{ 'Status: {isShiftCompleted}' | t:{ isShiftCompleted: (s.isShiftCompleted ? 'Completed' : 'Pending') } }}</span>
         </div>
       </div>
 
@@ -290,9 +290,9 @@
 
     <!-- Nav buttons -->
     <div class="stepper-nav">
-      <button class="clear-button" type="button" *ngIf="!isFirstUpdateStep" (click)="prevUpdateStep()">← Back</button>
-      <button class="clear-button" type="button" *ngIf="isFirstUpdateStep" (click)="resetUpdateForm()">Reset</button>
-      <button class="export-button" type="button" *ngIf="!isLastUpdateStep" (click)="nextUpdateStep()">Next →</button>
+      <button class="clear-button" type="button" *ngIf="!isFirstUpdateStep" (click)="prevUpdateStep()">{{ '← Back' | t }}</button>
+      <button class="clear-button" type="button" *ngIf="isFirstUpdateStep" (click)="resetUpdateForm()">{{ 'Reset' | t }}</button>
+      <button class="export-button" type="button" *ngIf="!isLastUpdateStep" (click)="nextUpdateStep()">{{ 'Next →' | t }}</button>
       <button class="export-button" type="button" *ngIf="isLastUpdateStep" [disabled]="isUpdating"
         (click)="updateCustomer()">
         {{ isUpdating ? 'Updating...' : 'Update Customer' }}
@@ -309,7 +309,7 @@
   <!-- Create Customer Form (Multi-step) -->
   <section class="panel create-panel" *ngIf="showCreateForm">
     <div class="panel-header">
-      <h2>Create Customer</h2>
+      <h2>{{ 'Create Customer' | t }}</h2>
       <button class="collapse-button" type="button" (click)="closeCreateForm()">
         <i class="material-icons">remove</i>
       </button>
@@ -336,41 +336,41 @@
       <h3 class="step-section-title">{{ isBusinessCustomer(newCustomer) ? 'Contact Person' : 'Customer Details' }}</h3>
       <div class="form-grid">
         <div class="form-field">
-          <label>First Name <span class="req" *ngIf="!isBusinessCustomer(newCustomer)">*</span></label>
-          <input name="firstName" placeholder="First Name" [(ngModel)]="newCustomer.firstName">
+          <label>{{ 'First Name' | t }} <span class="req" *ngIf="!isBusinessCustomer(newCustomer)">*</span></label>
+          <input name="firstName" [placeholder]="'First Name' | t" [(ngModel)]="newCustomer.firstName">
         </div>
         <div class="form-field">
-          <label>Last Name</label>
-          <input name="lastName" placeholder="Last Name" [(ngModel)]="newCustomer.lastName">
+          <label>{{ 'Last Name' | t }}</label>
+          <input name="lastName" [placeholder]="'Last Name' | t" [(ngModel)]="newCustomer.lastName">
         </div>
         <div class="form-field">
-          <label>Mobile Number <span class="req">*</span></label>
+          <label>{{ 'Mobile Number' | t }} <span class="req">*</span></label>
           <div class="mobile-split-container">
             <select name="mobileCode" class="mobile-code-select" [(ngModel)]="newCustomer.mobileCode"
               (ngModelChange)="onMobileCodeChange(newCustomer, 'mobileNumber', 'mobileCode')">
               <option *ngFor="let c of countryCodes" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
             </select>
-            <input name="mobileNo" type="tel" inputmode="numeric" placeholder="Mobile Number"
+            <input name="mobileNo" type="tel" inputmode="numeric" [placeholder]="'Mobile Number' | t"
               [(ngModel)]="newCustomer.mobileNumber" [maxLength]="mobileDigits(newCustomer.mobileCode)"
               (input)="onMobileInput(newCustomer, 'mobileNumber', 'mobileCode', $event)">
           </div>
           <small class="field-error" *ngIf="isMobileInvalid(newCustomer, 'mobileNumber', 'mobileCode')">
-            Mobile number must be {{ mobileDigits(newCustomer.mobileCode) }} digits for {{ newCustomer.mobileCode }}
+            {{ 'Mobile number must be {mobileCode} digits for {p1}' | t:{ mobileCode: mobileDigits(newCustomer.mobileCode), p1: newCustomer.mobileCode } }}
           </small>
         </div>
         <div class="form-field">
-          <label>Alternate Mobile</label>
+          <label>{{ 'Alternate Mobile' | t }}</label>
           <div class="mobile-split-container">
             <select name="alternateMobileCode" class="mobile-code-select" [(ngModel)]="newCustomer.alternateMobileCode"
               (ngModelChange)="onMobileCodeChange(newCustomer, 'alternateMobileNumber', 'alternateMobileCode')">
               <option *ngFor="let c of countryCodes" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
             </select>
-            <input name="alternateMobileNo" type="tel" inputmode="numeric" placeholder="Alternate Mobile"
+            <input name="alternateMobileNo" type="tel" inputmode="numeric" [placeholder]="'Alternate Mobile' | t"
               [(ngModel)]="newCustomer.alternateMobileNumber" [maxLength]="mobileDigits(newCustomer.alternateMobileCode)"
               (input)="onMobileInput(newCustomer, 'alternateMobileNumber', 'alternateMobileCode', $event)">
           </div>
           <small class="field-error" *ngIf="isMobileInvalid(newCustomer, 'alternateMobileNumber', 'alternateMobileCode')">
-            Alternate mobile must be {{ mobileDigits(newCustomer.alternateMobileCode) }} digits for {{ newCustomer.alternateMobileCode }}
+            {{ 'Alternate mobile must be {alternateMobileCode} digits for {p1}' | t:{ alternateMobileCode: mobileDigits(newCustomer.alternateMobileCode), p1: newCustomer.alternateMobileCode } }}
           </small>
         </div>
         <div class="form-field">
@@ -378,30 +378,30 @@
           <input name="email" type="email" placeholder="Email" [(ngModel)]="newCustomer.email">
         </div>
         <div class="form-field">
-          <label>Work Email</label>
-          <input name="workEmail" type="email" placeholder="Work Email" [(ngModel)]="newCustomer.workEmail">
+          <label>{{ 'Work Email' | t }}</label>
+          <input name="workEmail" type="email" [placeholder]="'Work Email' | t" [(ngModel)]="newCustomer.workEmail">
         </div>
       </div>
     </div>
 
     <!-- Step 1: Shifting details -->
     <div *ngIf="createStep === 1" class="stepper-body">
-      <h3 class="step-section-title">Shifting Details</h3>
+      <h3 class="step-section-title">{{ 'Shifting Details' | t }}</h3>
       <div class="shifting-tabs">
         <button *ngFor="let s of newCustomer.shiftings; let i = index; trackBy: trackByIndex" class="shift-tab"
           type="button" [class.active]="i === activeShiftIndex" (click)="activeShiftIndex = i">
           {{ getShiftLabel(s, i) }}
         </button>
-        <button class="shift-tab add-tab" type="button" (click)="addShifting()">+ Add Shifting</button>
+        <button class="shift-tab add-tab" type="button" (click)="addShifting()">{{ '+ Add Shifting' | t }}</button>
         <button *ngIf="newCustomer.shiftings.length > 1" class="shift-tab remove-tab" type="button"
-          (click)="removeShifting(activeShiftIndex)">Remove</button>
+          (click)="removeShifting(activeShiftIndex)">{{ 'Remove' | t }}</button>
       </div>
 
       <ng-container *ngFor="let s of newCustomer.shiftings; let i = index; trackBy: trackByIndex">
         <div *ngIf="i === activeShiftIndex" class="form-grid">
           <div class="form-field">
-            <label>From City <span class="req">*</span></label>
-            <input [name]="'shiftFromCity_'+i" placeholder="From City" [(ngModel)]="s.shiftFromCity" autocomplete="off"
+            <label>{{ 'From City' | t }} <span class="req">*</span></label>
+            <input [name]="'shiftFromCity_'+i" [placeholder]="'From City' | t" [(ngModel)]="s.shiftFromCity" autocomplete="off"
               (input)="onCityInput(s, 'shiftFromCity')" (blur)="hideCitySuggestionsSoon()">
             <div class="autocomplete-results" *ngIf="isActiveCityField(s, 'shiftFromCity')">
               <div class="autocomplete-item" *ngFor="let place of citySuggestions" (mousedown)="selectCityForShift(place)">
@@ -412,8 +412,8 @@
             </div>
           </div>
           <div class="form-field">
-            <label>To City <span class="req">*</span></label>
-            <input [name]="'shiftToCity_'+i" placeholder="To City" [(ngModel)]="s.shiftToCity" autocomplete="off"
+            <label>{{ 'To City' | t }} <span class="req">*</span></label>
+            <input [name]="'shiftToCity_'+i" [placeholder]="'To City' | t" [(ngModel)]="s.shiftToCity" autocomplete="off"
               (input)="onCityInput(s, 'shiftToCity')" (blur)="hideCitySuggestionsSoon()">
             <div class="autocomplete-results" *ngIf="isActiveCityField(s, 'shiftToCity')">
               <div class="autocomplete-item" *ngFor="let place of citySuggestions" (mousedown)="selectCityForShift(place)">
@@ -424,45 +424,45 @@
             </div>
           </div>
           <div class="form-field">
-            <label>From Address</label>
-            <input [name]="'fromAddress_'+i" placeholder="From Address" [(ngModel)]="s.fromAddress">
+            <label>{{ 'From Address' | t }}</label>
+            <input [name]="'fromAddress_'+i" [placeholder]="'From Address' | t" [(ngModel)]="s.fromAddress">
           </div>
           <div class="form-field">
-            <label>To Address</label>
-            <input [name]="'toAddress_'+i" placeholder="To Address" [(ngModel)]="s.toAddress">
+            <label>{{ 'To Address' | t }}</label>
+            <input [name]="'toAddress_'+i" [placeholder]="'To Address' | t" [(ngModel)]="s.toAddress">
           </div>
           <div class="form-field">
-            <label>Shifting Type</label>
+            <label>{{ 'Shifting Type' | t }}</label>
             <select class="browser-default" [name]="'shiftingType_'+i" [(ngModel)]="s.shiftingType">
-              <option [ngValue]="null">Select Type</option>
+              <option [ngValue]="null">{{ 'Select Type' | t }}</option>
               <option *ngFor="let st of shiftingTypes" [value]="st">{{ st }}</option>
             </select>
           </div>
           <div class="form-field">
-            <label>Start Date</label>
+            <label>{{ 'Start Date' | t }}</label>
             <input [name]="'startDate_'+i" type="date" [(ngModel)]="s.shiftingStartDate">
           </div>
           <div class="form-field">
-            <label>Expected Reached Date</label>
+            <label>{{ 'Expected Reached Date' | t }}</label>
             <input [name]="'reachedDate_'+i" type="date" [(ngModel)]="s.shiftReachedDate">
           </div>
           <div class="form-field">
-            <label>Completed By</label>
+            <label>{{ 'Completed By' | t }}</label>
             <select class="browser-default" [name]="'completedBy_'+i" [(ngModel)]="s.shiftCompletedById"
               (ngModelChange)="setShiftCompletedBy(s, $event)">
-              <option [ngValue]="null">Select Staff</option>
+              <option [ngValue]="null">{{ 'Select Staff' | t }}</option>
               <option *ngFor="let staff of staffList" [ngValue]="staff.staffId">{{ getStaffName(staff) }}</option>
             </select>
             <small class="field-error" *ngIf="staffLoadError">{{ staffLoadError }}</small>
           </div>
           <div class="form-field">
-            <label>Token Money</label>
-            <input type="number" min="0" [name]="'tokenMoney_'+i" placeholder="Token Money" [(ngModel)]="s.tokenMoney">
+            <label>{{ 'Token Money' | t }}</label>
+            <input type="number" min="0" [name]="'tokenMoney_'+i" [placeholder]="'Token Money' | t" [(ngModel)]="s.tokenMoney">
           </div>
           <div class="form-field full-width">
             <label class="checkbox-label">
               <input type="checkbox" [name]="'isCompleted_'+i" [(ngModel)]="s.isShiftCompleted">
-              Mark shift as completed
+              {{ 'Mark shift as completed' | t }}
             </label>
           </div>
         </div>
@@ -471,7 +471,7 @@
 
     <!-- Step 2: Charges -->
     <div *ngIf="createStep === 2" class="stepper-body">
-      <h3 class="step-section-title">Charges</h3>
+      <h3 class="step-section-title">{{ 'Charges' | t }}</h3>
       <div class="shifting-tabs">
         <button *ngFor="let s of newCustomer.shiftings; let i = index; trackBy: trackByIndex" class="shift-tab"
           type="button" [class.active]="i === activeShiftIndex" (click)="activeShiftIndex = i">
@@ -481,84 +481,84 @@
 
       <ng-container *ngFor="let s of newCustomer.shiftings; let si = index; trackBy: trackByIndex">
         <ng-container *ngIf="si === activeShiftIndex">
-          <p class="charges-subtitle">Base Charges</p>
+          <p class="charges-subtitle">{{ 'Base Charges' | t }}</p>
           <div class="charges-grid">
-            <div class="form-field"><label>Transport</label><input type="number" min="0" [name]="'transport_'+si"
+            <div class="form-field"><label>{{ 'Transport' | t }}</label><input type="number" min="0" [name]="'transport_'+si"
                 [(ngModel)]="s.charges.transportCharge" placeholder="0"></div>
-            <div class="form-field"><label>Packing</label><input type="number" min="0" [name]="'packing_'+si"
+            <div class="form-field"><label>{{ 'Packing' | t }}</label><input type="number" min="0" [name]="'packing_'+si"
                 [(ngModel)]="s.charges.packingCharge" placeholder="0"></div>
-            <div class="form-field"><label>Loading</label><input type="number" min="0" [name]="'loading_'+si"
+            <div class="form-field"><label>{{ 'Loading' | t }}</label><input type="number" min="0" [name]="'loading_'+si"
                 [(ngModel)]="s.charges.loadingCharge" placeholder="0"></div>
-            <div class="form-field"><label>Unloading</label><input type="number" min="0" [name]="'unloading_'+si"
+            <div class="form-field"><label>{{ 'Unloading' | t }}</label><input type="number" min="0" [name]="'unloading_'+si"
                 [(ngModel)]="s.charges.unloadingCharge" placeholder="0"></div>
-            <div class="form-field"><label>Unpacking</label><input type="number" min="0" [name]="'unpacking_'+si"
+            <div class="form-field"><label>{{ 'Unpacking' | t }}</label><input type="number" min="0" [name]="'unpacking_'+si"
                 [(ngModel)]="s.charges.unpackingCharge" placeholder="0"></div>
-            <div class="form-field"><label>Car Transport</label><input type="number" min="0" [name]="'carTransport_'+si"
+            <div class="form-field"><label>{{ 'Car Transport' | t }}</label><input type="number" min="0" [name]="'carTransport_'+si"
                 [(ngModel)]="s.charges.carTransportCharge" placeholder="0"></div>
-            <div class="form-field"><label>Risk / Insurance</label><input type="number" min="0" [name]="'risk_'+si"
+            <div class="form-field"><label>{{ 'Risk / Insurance' | t }}</label><input type="number" min="0" [name]="'risk_'+si"
                 [(ngModel)]="s.charges.riskInsureCharge" placeholder="0"></div>
-            <div class="form-field"><label>Storage</label><input type="number" min="0" [name]="'storage_'+si"
+            <div class="form-field"><label>{{ 'Storage' | t }}</label><input type="number" min="0" [name]="'storage_'+si"
                 [(ngModel)]="s.charges.storageCharge" placeholder="0"></div>
-            <div class="form-field"><label>Statistical</label><input type="number" min="0" [name]="'statistical_'+si"
+            <div class="form-field"><label>{{ 'Statistical' | t }}</label><input type="number" min="0" [name]="'statistical_'+si"
                 [(ngModel)]="s.charges.statisticalCharge" placeholder="0"></div>
-            <div class="form-field"><label>Service</label><input type="number" min="0" [name]="'service_'+si"
+            <div class="form-field"><label>{{ 'Service' | t }}</label><input type="number" min="0" [name]="'service_'+si"
                 [(ngModel)]="s.charges.serviceCharge" placeholder="0"></div>
-            <div class="form-field"><label>Service Rate (%)</label><input type="number" min="0"
+            <div class="form-field"><label>{{ 'Service Rate (%)' | t }}</label><input type="number" min="0"
                 [name]="'serviceRate_'+si" [(ngModel)]="s.charges.serviceRate" placeholder="0"></div>
-            <div class="form-field"><label>GST Rate (%)</label><input type="number" min="0" [name]="'gstRate_'+si"
+            <div class="form-field"><label>{{ 'GST Rate (%)' | t }}</label><input type="number" min="0" [name]="'gstRate_'+si"
                 [(ngModel)]="s.charges.gstRate" placeholder="0"></div>
-            <div class="form-field"><label>GST Charge</label><input type="number" min="0" [name]="'gstCharge_'+si"
+            <div class="form-field"><label>{{ 'GST Charge' | t }}</label><input type="number" min="0" [name]="'gstCharge_'+si"
                 [(ngModel)]="s.charges.gstCharge" placeholder="0"></div>
           </div>
 
-          <p class="charges-subtitle" style="margin-top:1.25rem;">Extra Charges</p>
+          <p class="charges-subtitle" style="margin-top:1.25rem;">{{ 'Extra Charges' | t }}</p>
           <div class="extra-charges-header">
-            <span>Name</span><span>Rate</span><span>Value</span><span></span>
+            <span>{{ 'Name' | t }}</span><span>{{ 'Rate' | t }}</span><span>{{ 'Value' | t }}</span><span></span>
           </div>
           <div *ngFor="let ec of s.charges.extracharges; let ei = index; trackBy: trackByIndex"
             class="extra-charge-row">
-            <input type="text" placeholder="Charge name" [name]="'ecName_'+si+'_'+ei" [(ngModel)]="ec.chargeName">
-            <input type="number" min="0" placeholder="Rate" [name]="'ecRate_'+si+'_'+ei" [(ngModel)]="ec.chargeRate">
-            <input type="number" min="0" placeholder="Value" [name]="'ecVal_'+si+'_'+ei" [(ngModel)]="ec.chargeValue">
-            <button class="del-btn" type="button" (click)="removeExtraCharge(si, ei)" title="Remove">×</button>
+            <input type="text" [placeholder]="'Charge name' | t" [name]="'ecName_'+si+'_'+ei" [(ngModel)]="ec.chargeName">
+            <input type="number" min="0" [placeholder]="'Rate' | t" [name]="'ecRate_'+si+'_'+ei" [(ngModel)]="ec.chargeRate">
+            <input type="number" min="0" [placeholder]="'Value' | t" [name]="'ecVal_'+si+'_'+ei" [(ngModel)]="ec.chargeValue">
+            <button class="del-btn" type="button" (click)="removeExtraCharge(si, ei)" [title]="'Remove' | t">×</button>
           </div>
-          <button class="add-extra-btn" type="button" (click)="addExtraCharge(si)">+ Add extra charge</button>
+          <button class="add-extra-btn" type="button" (click)="addExtraCharge(si)">{{ '+ Add extra charge' | t }}</button>
         </ng-container>
       </ng-container>
     </div>
 
     <!-- Step 3: Review -->
     <div *ngIf="createStep === 3" class="stepper-body">
-      <h3 class="step-section-title">Review & Create</h3>
-      <p class="charges-subtitle" style="margin-top:0">Customer Information</p>
+      <h3 class="step-section-title">{{ 'Review & Create' | t }}</h3>
+      <p class="charges-subtitle" style="margin-top:0">{{ 'Customer Information' | t }}</p>
       <div class="review-grid">
-        <div class="review-row"><span class="review-label">Customer Type</span><span class="review-val">{{
+        <div class="review-row"><span class="review-label">{{ 'Customer Type' | t }}</span><span class="review-val">{{
             customerTypeLabel(newCustomer.customerType) || '—' }}<span *ngIf="newCustomer.customerCode"> · {{ newCustomer.customerCode }}</span></span></div>
-        <div class="review-row" *ngIf="isBusinessCustomer(newCustomer)"><span class="review-label">Business Name</span><span class="review-val">{{
+        <div class="review-row" *ngIf="isBusinessCustomer(newCustomer)"><span class="review-label">{{ 'Business Name' | t }}</span><span class="review-val">{{
             newCustomer.legalName || '—' }}</span></div>
         <div class="review-row" *ngIf="newCustomer.gstin"><span class="review-label">GSTIN</span><span class="review-val">{{
             newCustomer.gstin }}</span></div>
-        <div class="review-row" *ngIf="newCustomer.addresses?.length"><span class="review-label">Branch Addresses</span><span class="review-val">{{
+        <div class="review-row" *ngIf="newCustomer.addresses?.length"><span class="review-label">{{ 'Branch Addresses' | t }}</span><span class="review-val">{{
             newCustomer.addresses.length }}</span></div>
         <div class="review-row"><span class="review-label">{{ isBusinessCustomer(newCustomer) ? 'Contact Person' : 'Full Name' }}</span><span class="review-val">{{
             newCustomer.firstName }} {{ newCustomer.lastName }}</span></div>
-        <div class="review-row"><span class="review-label">Mobile</span><span class="review-val">{{ newCustomer.mobileNumber ? newCustomer.mobileCode + ' ' + newCustomer.mobileNumber : '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Alternate Mobile</span><span class="review-val">{{ newCustomer.alternateMobileNumber ? newCustomer.alternateMobileCode + ' ' + newCustomer.alternateMobileNumber : '—' }}</span></div>
+        <div class="review-row"><span class="review-label">{{ 'Mobile' | t }}</span><span class="review-val">{{ newCustomer.mobileNumber ? newCustomer.mobileCode + ' ' + newCustomer.mobileNumber : '—' }}</span></div>
+        <div class="review-row"><span class="review-label">{{ 'Alternate Mobile' | t }}</span><span class="review-val">{{ newCustomer.alternateMobileNumber ? newCustomer.alternateMobileCode + ' ' + newCustomer.alternateMobileNumber : '—' }}</span></div>
         <div class="review-row"><span class="review-label">Email</span><span class="review-val">{{ newCustomer.email ||
             '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Work Email</span><span class="review-val">{{
+        <div class="review-row"><span class="review-label">{{ 'Work Email' | t }}</span><span class="review-val">{{
             newCustomer.workEmail || '—' }}</span></div>
       </div>
 
-      <p class="charges-subtitle">Shiftings ({{ newCustomer.shiftings.length }})</p>
+      <p class="charges-subtitle">{{ 'Shiftings ({shiftingsCount})' | t:{ shiftingsCount: newCustomer.shiftings.length } }}</p>
       <div *ngFor="let s of newCustomer.shiftings; let i = index; trackBy: trackByIndex" class="shift-review-card">
-        <strong>Shifting {{ i + 1 }}: {{ s.shiftFromCity || '—' }} → {{ s.shiftToCity || '—' }}</strong>
+        <strong>{{ 'Shifting {i}: {shiftFromCity} → {shiftToCity}' | t:{ i: i + 1, shiftFromCity: (s.shiftFromCity || '—'), shiftToCity: (s.shiftToCity || '—') } }}</strong>
         <div class="shift-review-meta">
-          <span>Type: {{ s.shiftingType || '—' }}</span>
-          <span>Start: {{ s.shiftingStartDate || '—' }}</span>
-          <span>Transport: ₹{{ s.charges.transportCharge || 0 }}</span>
-          <span>GST: {{ s.charges.gstRate }}%</span>
-          <span>Status: {{ s.isShiftCompleted ? 'Completed' : 'Pending' }}</span>
+          <span>{{ 'Type: {shiftingType}' | t:{ shiftingType: (s.shiftingType || '—') } }}</span>
+          <span>{{ 'Start: {shiftingStartDate}' | t:{ shiftingStartDate: (s.shiftingStartDate || '—') } }}</span>
+          <span>{{ 'Transport: ₹{transportCharge}' | t:{ transportCharge: (s.charges.transportCharge || 0) } }}</span>
+          <span>{{ 'GST: {gstRate}%' | t:{ gstRate: s.charges.gstRate } }}</span>
+          <span>{{ 'Status: {isShiftCompleted}' | t:{ isShiftCompleted: (s.isShiftCompleted ? 'Completed' : 'Pending') } }}</span>
         </div>
       </div>
 
@@ -568,9 +568,9 @@
 
     <!-- Nav buttons -->
     <div class="stepper-nav">
-      <button class="clear-button" type="button" *ngIf="!isFirstCreateStep" (click)="prevCreateStep()">← Back</button>
-      <button class="clear-button" type="button" *ngIf="isFirstCreateStep" (click)="resetCreateForm()">Reset</button>
-      <button class="export-button" type="button" *ngIf="!isLastCreateStep" (click)="nextCreateStep()">Next →</button>
+      <button class="clear-button" type="button" *ngIf="!isFirstCreateStep" (click)="prevCreateStep()">{{ '← Back' | t }}</button>
+      <button class="clear-button" type="button" *ngIf="isFirstCreateStep" (click)="resetCreateForm()">{{ 'Reset' | t }}</button>
+      <button class="export-button" type="button" *ngIf="!isLastCreateStep" (click)="nextCreateStep()">{{ 'Next →' | t }}</button>
       <button class="export-button" type="button" *ngIf="isLastCreateStep" [disabled]="isCreating"
         (click)="createCustomer()">
         {{ isCreating ? 'Saving...' : 'Create Customer' }}
@@ -633,10 +633,10 @@
 
   <section class="panel list-panel">
     <div class="panel-header">
-      <h2>Customer List</h2>
+      <h2>{{ 'Customer List' | t }}</h2>
       <select class="type-filter" name="typeFilter" [(ngModel)]="selectedType" (ngModelChange)="onTypeFilterChange()"
-        *ngIf="optionLists.list(OPTION_LISTS.CUSTOMER_TYPE).length" title="Filter by customer type">
-        <option value="">All types</option>
+        *ngIf="optionLists.list(OPTION_LISTS.CUSTOMER_TYPE).length" [title]="'Filter by customer type' | t">
+        <option value="">{{ 'All types' | t }}</option>
         <option *ngFor="let t of optionLists.list(OPTION_LISTS.CUSTOMER_TYPE)" [value]="t.code">{{ t.label }}</option>
       </select>
       <button class="collapse-button" type="button">
@@ -645,21 +645,21 @@
     </div>
 
     <div class="table-wrap">
-      <p class="api-message" *ngIf="isDeleting">Deleting customer...</p>
+      <p class="api-message" *ngIf="isDeleting">{{ 'Deleting customer...' | t }}</p>
       <p class="api-message" *ngIf="deleteMessage">{{ deleteMessage }}</p>
       <p class="api-message error" *ngIf="deleteError">{{ deleteError }}</p>
 
       <table>
         <thead>
           <tr>
-            <th>S.No.</th>
-            <th>Name</th>
-            <th>Customer Code</th>
+            <th>{{ 'S.No.' | t }}</th>
+            <th>{{ 'Name' | t }}</th>
+            <th>{{ 'Customer Code' | t }}</th>
             <th>Email</th>
-            <th>Work Email</th>
-            <th>Mobile Number</th>
+            <th>{{ 'Work Email' | t }}</th>
+            <th>{{ 'Mobile Number' | t }}</th>
 
-            <th>Action</th>
+            <th>{{ 'Action' | t }}</th>
           </tr>
         </thead>
         <tbody>
@@ -668,7 +668,7 @@
             <td class="name-cell">
               {{ getCustomerName(customer) }}
               <span class="type-badge" *ngIf="customer.customerType">{{ customerTypeLabel(customer.customerType) }}</span>
-              <div class="gstin-line" *ngIf="customer.gstin">GST {{ customer.gstin }}</div>
+              <div class="gstin-line" *ngIf="customer.gstin">{{ 'GST {gstin}' | t:{ gstin: customer.gstin } }}</div>
             </td>
             <td>{{ customer.customerCode || customer.uuid }}</td>
             <td>{{ customer.email }}</td>
@@ -677,41 +677,41 @@
             <td>
               <div class="action-cell">
                 <!-- <button type="button" title="Billing"><i class="material-icons">receipt</i></button> -->
-                <button type="button" title="Edit" (click)="openUpdateForm(customer)"><i
+                <button type="button" [title]="'Edit' | t" (click)="openUpdateForm(customer)"><i
                     class="material-icons">edit</i></button>
-                <button type="button" title="Documents" [matMenuTriggerFor]="docMenu">
+                <button type="button" [title]="'Documents' | t" [matMenuTriggerFor]="docMenu">
                   <i class="material-icons">apps</i>
                 </button>
                 <mat-menu #docMenu="matMenu" panelClass="doc-actions-panel" [overlapTrigger]="false">
                   <div class="doc-panel-header" (click)="$event.stopPropagation()">
                     <mat-icon>folder_open</mat-icon>
-                    <span>Documents</span>
+                    <span>{{ 'Documents' | t }}</span>
                   </div>
                   <mat-divider></mat-divider>
                   <button mat-menu-item (click)="generateQuotation(customer)">
                     <mat-icon>receipt_long</mat-icon>
-                    <span>Quotations</span>
+                    <span>{{ 'Quotations' | t }}</span>
                   </button>
                   <button mat-menu-item (click)="generateInvoice(customer)">
                     <mat-icon>request_quote</mat-icon>
-                    <span>Generate Invoice</span>
+                    <span>{{ 'Generate Invoice' | t }}</span>
                   </button>
                   <button mat-menu-item (click)="generateLRCopy(customer)">
                     <mat-icon>local_shipping</mat-icon>
-                    <span>LR Copy</span>
+                    <span>{{ 'LR Copy' | t }}</span>
                   </button>
                   <button mat-menu-item (click)="generateItemList(customer)">
                     <mat-icon>list_alt</mat-icon>
-                    <span>Item List</span>
+                    <span>{{ 'Item List' | t }}</span>
                   </button>
                   <mat-divider></mat-divider>
                   <button mat-menu-item (click)="openWorkspace(customer)">
                     <mat-icon>open_in_new</mat-icon>
-                    <span>Open Workspace</span>
+                    <span>{{ 'Open Workspace' | t }}</span>
                   </button>
                 </mat-menu>
-                <button type="button" title="Location"><i class="material-icons">hub</i></button>
-                <button type="button" title="Delete" (click)="deleteCustomer(customer)" [disabled]="isDeleting">
+                <button type="button" [title]="'Location' | t"><i class="material-icons">hub</i></button>
+                <button type="button" [title]="'Delete' | t" (click)="deleteCustomer(customer)" [disabled]="isDeleting">
                   <i class="material-icons">delete</i>
                 </button>
                 <!-- <button type="button" title="Refresh">
@@ -722,7 +722,7 @@
           </tr>
 
           <tr *ngIf="filteredCustomers.length === 0">
-            <td colspan="9" class="empty-state">No customers match your filters.</td>
+            <td colspan="9" class="empty-state">{{ 'No customers match your filters.' | t }}</td>
           </tr>
         </tbody>
       </table>
@@ -730,8 +730,7 @@
 
     <div class="pagination-row" *ngIf="getDisplayTotalPages() > 0">
       <span class="pagination-summary">
-        Page {{ getDisplayCurrentPage() }} of {{ getDisplayTotalPages() }}
-        | {{ pageRecords || filteredCustomers.length }} of {{ getDisplayTotalRecords() }} records
+        {{ 'Page {getDisplayCurrentPage} of {getDisplayTotalPages} | {pageRecordsCount} of {getDisplayTotalRecords} records' | t:{ getDisplayCurrentPage: getDisplayCurrentPage(), getDisplayTotalPages: getDisplayTotalPages(), pageRecordsCount: (pageRecords || filteredCustomers.length), getDisplayTotalRecords: getDisplayTotalRecords() } }}
       </span>
 
       <button type="button" [disabled]="currentPageNumber === 0" (click)="goToPage(currentPageNumber - 1)">

@@ -4,18 +4,18 @@
   <!-- Header Section -->
   <header class="page-header">
     <div class="header-titles">
-      <h1>Driver Assignment</h1>
-      <p class="subtitle">Assign an available driver to an available vehicle.</p>
+      <h1>{{ 'Driver Assignment' | t }}</h1>
+      <p class="subtitle">{{ 'Assign an available driver to an available vehicle.' | t }}</p>
     </div>
     <button class="history-btn" routerLink="/vehicle-management">
       <span class="material-icons">history</span>
-      Assignment History
+      {{ 'Assignment History' | t }}
     </button>
   </header>
 
   <!-- Selected Assignment Card -->
   <section class="selected-card">
-    <h3 class="card-title">Selected Assignment</h3>
+    <h3 class="card-title">{{ 'Selected Assignment' | t }}</h3>
     <div class="selected-content">
       
       <!-- Driver Block -->
@@ -24,7 +24,7 @@
           {{ selectedDriver ? getInitials(getDriverName(selectedDriver)) : '?' }}
         </span>
         <div class="person-info">
-          <span class="person-label">Driver</span>
+          <span class="person-label">{{ 'Driver' | t }}</span>
           <strong class="person-name">{{ selectedDriver ? getDriverName(selectedDriver) : 'Select a driver' }}</strong>
           <small class="person-sub">{{ selectedDriver ? getDriverCode(selectedDriver) : 'No driver selected' }}</small>
         </div>
@@ -41,7 +41,7 @@
           {{ selectedVehicle ? getVehicleInitials(selectedVehicle) : '?' }}
         </span>
         <div class="person-info">
-          <span class="person-label">Vehicle</span>
+          <span class="person-label">{{ 'Vehicle' | t }}</span>
           <strong class="person-name">{{ selectedVehicle ? getVehicleName(selectedVehicle) : 'Select a vehicle' }}</strong>
           <small class="person-sub">{{ selectedVehicle ? getVehicleMeta(selectedVehicle) : 'No vehicle selected' }}</small>
         </div>
@@ -49,7 +49,7 @@
 
       <!-- Action Button -->
       <button class="assign-btn" type="button" (click)="assignSelected()" [disabled]="!canAssign">
-        <span>Assign Driver to Vehicle</span>
+        <span>{{ 'Assign Driver to Vehicle' | t }}</span>
         <span class="material-icons">chevron_right</span>
       </button>
 
@@ -75,7 +75,7 @@
     <section class="list-card">
       <div class="list-header">
         <h2>
-          Available Drivers
+          {{ 'Available Drivers' | t }}
           <span class="count-badge">{{ filteredDrivers.length }}</span>
         </h2>
       </div>
@@ -84,7 +84,7 @@
         <input
           [(ngModel)]="driverSearch"
           (ngModelChange)="onDriverFilterChange()"
-          placeholder="Search driver by name, code or phone...">
+          [placeholder]="'Search driver by name, code or phone...' | t">
         <span class="material-icons">search</span>
       </div>
 
@@ -109,18 +109,18 @@
               <span>{{ getDriverLocation(driver) }}</span>
             </small>
           </span>
-          <span class="status-pill available">Available</span>
+          <span class="status-pill available">{{ 'Available' | t }}</span>
         </button>
 
         <div class="empty-state" *ngIf="!isLoading && filteredDrivers.length === 0">
           <span class="material-icons">person_off</span>
-          <p>No drivers found.</p>
+          <p>{{ 'No drivers found.' | t }}</p>
         </div>
       </div>
 
       <!-- Driver Pagination -->
       <footer class="list-footer" *ngIf="filteredDrivers.length > 0">
-        <span>Showing {{ driverStartRecord }} to {{ driverEndRecord }} of {{ filteredDrivers.length }} drivers</span>
+        <span>{{ 'Showing {driverStartRecord} to {driverEndRecord} of {filteredDriversCount} drivers' | t:{ driverStartRecord: driverStartRecord, driverEndRecord: driverEndRecord, filteredDriversCount: filteredDrivers.length } }}</span>
         <div class="pager">
           <button type="button" [disabled]="driverPage === 0" (click)="goToDriverPage(0)">
             <span class="material-icons">first_page</span>
@@ -151,7 +151,7 @@
     <section class="list-card">
       <div class="list-header">
         <h2>
-          Available Vehicles
+          {{ 'Available Vehicles' | t }}
           <span class="count-badge">{{ filteredVehicles.length }}</span>
         </h2>
       </div>
@@ -160,7 +160,7 @@
         <input
           [(ngModel)]="vehicleSearch"
           (ngModelChange)="onVehicleFilterChange()"
-          placeholder="Search vehicle by number or type...">
+          [placeholder]="'Search vehicle by number or type...' | t">
         <span class="material-icons">search</span>
       </div>
 
@@ -185,18 +185,18 @@
               <span>{{ getVehiclePayload(vehicle) }}</span>
             </small>
           </span>
-          <span class="status-pill available">Available</span>
+          <span class="status-pill available">{{ 'Available' | t }}</span>
         </button>
 
         <div class="empty-state" *ngIf="!isLoading && filteredVehicles.length === 0">
           <span class="material-icons">no_transfer</span>
-          <p>No vehicles found.</p>
+          <p>{{ 'No vehicles found.' | t }}</p>
         </div>
       </div>
 
       <!-- Vehicle Pagination -->
       <footer class="list-footer" *ngIf="filteredVehicles.length > 0">
-        <span>Showing {{ vehicleStartRecord }} to {{ vehicleEndRecord }} of {{ filteredVehicles.length }} vehicles</span>
+        <span>{{ 'Showing {vehicleStartRecord} to {vehicleEndRecord} of {filteredVehiclesCount} vehicles' | t:{ vehicleStartRecord: vehicleStartRecord, vehicleEndRecord: vehicleEndRecord, filteredVehiclesCount: filteredVehicles.length } }}</span>
         <div class="pager">
           <button type="button" [disabled]="vehiclePage === 0" (click)="goToVehiclePage(0)">
             <span class="material-icons">first_page</span>
@@ -228,6 +228,6 @@
   <!-- Info Strip -->
   <div class="info-strip" *ngIf="!selectedDriver || !selectedVehicle">
     <span class="material-icons">info</span>
-    <span>Please select a driver and a vehicle to assign.</span>
+    <span>{{ 'Please select a driver and a vehicle to assign.' | t }}</span>
   </div>
 </div>

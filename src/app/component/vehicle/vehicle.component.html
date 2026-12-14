@@ -6,14 +6,14 @@
 
     <div class="card-header">
       <div>
-        <h1>Manage Vehicles</h1>
-        <p class="sub-title">Create, search, update, and maintain fleet records</p>
+        <h1>{{ 'Manage Vehicles' | t }}</h1>
+        <p class="sub-title">{{ 'Create, search, update, and maintain fleet records' | t }}</p>
       </div>
 
       <div class="header-actions">
         <a class="back-btn" routerLink="/vehicle-management">
           <span class="material-icons">arrow_back</span>
-          Back
+          {{ 'Back' | t }}
         </a>
         <button class="circle-btn" type="button" (click)="toggleForm()">
           <span class="material-icons">{{ showForm ? 'close' : 'add' }}</span>
@@ -56,119 +56,119 @@
     <form [formGroup]="vehicleForm" (ngSubmit)="submit()">
       <div class="form-grid">
         <div class="form-group">
-          <label>Registration No *</label>
-          <input formControlName="registrationNumber" placeholder="MH-12-AB-1234">
+          <label>{{ 'Registration No *' | t }}</label>
+          <input formControlName="registrationNumber" [placeholder]="'MH-12-AB-1234' | t">
         </div>
         <div class="form-group form-group-full">
-          <label>Vehicle Type *</label>
+          <label>{{ 'Vehicle Type *' | t }}</label>
           <app-vehicle-type-picker
             [selected]="vehicleForm.get('vehicleType')?.value"
             (selectionChange)="vehicleForm.get('vehicleType')?.setValue($event)">
           </app-vehicle-type-picker>
         </div>
         <div class="form-group">
-          <label>Chassis Number *</label>
-          <input formControlName="chassisNumber" placeholder="Chassis number">
+          <label>{{ 'Chassis Number *' | t }}</label>
+          <input formControlName="chassisNumber" [placeholder]="'Chassis number' | t">
         </div>
         <div class="form-group">
-          <label>Engine Number *</label>
-          <input formControlName="engineNumber" placeholder="Engine number">
+          <label>{{ 'Engine Number *' | t }}</label>
+          <input formControlName="engineNumber" [placeholder]="'Engine number' | t">
         </div>
         <div class="form-group">
-          <label>Manufacturer *</label>
+          <label>{{ 'Manufacturer *' | t }}</label>
           <select formControlName="manufacturer">
-            <option value="" disabled>-- Select Manufacturer --</option>
+            <option value="" disabled>{{ '-- Select Manufacturer --' | t }}</option>
             <option *ngFor="let m of manufacturers" [value]="m">{{ m }}</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Model *</label>
+          <label>{{ 'Model *' | t }}</label>
           <select formControlName="model">
             <option value="" disabled>{{ modelPlaceholder }}</option>
             <option *ngFor="let m of models" [value]="m.name">{{ m.name }}</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Mileage *</label>
+          <label>{{ 'Mileage *' | t }}</label>
           <input type="number" formControlName="mileage" placeholder="5.5">
         </div>
         <div class="form-group">
-          <label>Capacity *</label>
+          <label>{{ 'Capacity *' | t }}</label>
           <div class="capacity-split-group">
             <input type="number" formControlName="capacity" placeholder="15000">
             <select formControlName="weightUnit">
-              <option value="Kg">Kg</option>
-              <option value="Ton">Ton</option>
+              <option value="Kg">{{ 'Kg' | t }}</option>
+              <option value="Ton">{{ 'Ton' | t }}</option>
             </select>
           </div>
         </div>
         <div class="form-group">
-          <label>Capacity (cbm)</label>
+          <label>{{ 'Capacity (cbm)' | t }}</label>
           <input type="number" formControlName="capacityCbm" placeholder="12.5">
         </div>
         <div class="form-group">
-          <label>Length (cm)</label>
+          <label>{{ 'Length (cm)' | t }}</label>
           <input type="number" formControlName="lengthCm" placeholder="600">
         </div>
         <div class="form-group">
-          <label>Width (cm)</label>
+          <label>{{ 'Width (cm)' | t }}</label>
           <input type="number" formControlName="widthCm" placeholder="240">
         </div>
         <div class="form-group">
-          <label>Height (cm)</label>
+          <label>{{ 'Height (cm)' | t }}</label>
           <input type="number" formControlName="heightCm" placeholder="240">
         </div>
         <div class="form-group">
-          <label>Body Type</label>
+          <label>{{ 'Body Type' | t }}</label>
           <select formControlName="bodyType">
-            <option value="OPEN">Open</option>
-            <option value="CLOSED">Closed</option>
-            <option value="REEFER">Reefer</option>
-            <option value="FLATBED">Flatbed</option>
+            <option value="OPEN">{{ 'Open' | t }}</option>
+            <option value="CLOSED">{{ 'Closed' | t }}</option>
+            <option value="REEFER">{{ 'Reefer' | t }}</option>
+            <option value="FLATBED">{{ 'Flatbed' | t }}</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Equipment Tags</label>
-          <input formControlName="equipmentTags" placeholder="Tail-lift, GPS, Straps">
+          <label>{{ 'Equipment Tags' | t }}</label>
+          <input formControlName="equipmentTags" [placeholder]="'Tail-lift, GPS, Straps' | t">
         </div>
         <div class="form-group">
-          <label>Status *</label>
+          <label>{{ 'Status *' | t }}</label>
           <select formControlName="status">
-            <option value="AVAILABLE">Available</option>
-            <option value="ASSIGNED">Assigned</option>
-            <option value="MAINTENANCE">Maintenance</option>
-            <option value="INACTIVE">Inactive</option>
+            <option value="AVAILABLE">{{ 'Available' | t }}</option>
+            <option value="ASSIGNED">{{ 'Assigned' | t }}</option>
+            <option value="MAINTENANCE">{{ 'Maintenance' | t }}</option>
+            <option value="INACTIVE">{{ 'Inactive' | t }}</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Fuel Type *</label>
+          <label>{{ 'Fuel Type *' | t }}</label>
           <select formControlName="fuelType">
-            <option value="DIESEL">Diesel</option>
-            <option value="PETROL">Petrol</option>
+            <option value="DIESEL">{{ 'Diesel' | t }}</option>
+            <option value="PETROL">{{ 'Petrol' | t }}</option>
             <option value="CNG">CNG</option>
             <option value="EV">EV</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Registration Date *</label>
+          <label>{{ 'Registration Date *' | t }}</label>
           <input type="date" formControlName="registrationDate">
         </div>
         <div class="form-group">
-          <label>Insurance Expiry *</label>
+          <label>{{ 'Insurance Expiry *' | t }}</label>
           <input type="date" formControlName="insuranceExpiryDate">
         </div>
         <div class="form-group">
-          <label>Pollution Expiry *</label>
+          <label>{{ 'Pollution Expiry *' | t }}</label>
           <input type="date" formControlName="pollutionExpiryDate">
         </div>
         <div class="form-group">
-          <label>Current Location *</label>
-          <input formControlName="currentLocation" placeholder="Mumbai Warehouse">
+          <label>{{ 'Current Location *' | t }}</label>
+          <input formControlName="currentLocation" [placeholder]="'Mumbai Warehouse' | t">
         </div>
       </div>
 
       <div class="form-action">
-        <button class="cancel-btn" type="button" (click)="reset()">Reset</button>
+        <button class="cancel-btn" type="button" (click)="reset()">{{ 'Reset' | t }}</button>
         <button class="save-btn" type="submit" [disabled]="vehicleForm.invalid || isSaving">
           {{ isSaving ? 'Saving...' : (isEditMode ? 'Update Vehicle' : 'Create Vehicle') }}
         </button>
@@ -180,24 +180,24 @@
     <div class="gradient-line"></div>
 
     <div class="card-header">
-      <h2>Vehicle List</h2>
+      <h2>{{ 'Vehicle List' | t }}</h2>
 
       <div class="search-tools">
         <div class="search-box">
           <span class="material-icons">search</span>
-          <input [(ngModel)]="searchText" placeholder="Search vehicle..." [ngModelOptions]="{standalone: true}">
+          <input [(ngModel)]="searchText" [placeholder]="'Search vehicle...' | t" [ngModelOptions]="{standalone: true}">
         </div>
         <select [(ngModel)]="statusFilter" [ngModelOptions]="{standalone: true}">
-          <option value="ALL">All Status</option>
-          <option value="AVAILABLE">Available</option>
-          <option value="ASSIGNED">Assigned</option>
-          <option value="MAINTENANCE">Maintenance</option>
-          <option value="INACTIVE">Inactive</option>
+          <option value="ALL">{{ 'All Status' | t }}</option>
+          <option value="AVAILABLE">{{ 'Available' | t }}</option>
+          <option value="ASSIGNED">{{ 'Assigned' | t }}</option>
+          <option value="MAINTENANCE">{{ 'Maintenance' | t }}</option>
+          <option value="INACTIVE">{{ 'Inactive' | t }}</option>
         </select>
       </div>
     </div>
 
-    <p class="api-message" *ngIf="isLoading">Loading vehicles...</p>
+    <p class="api-message" *ngIf="isLoading">{{ 'Loading vehicles...' | t }}</p>
     <p class="api-message" *ngIf="message">{{ message }}</p>
     <p class="api-message error" *ngIf="error">{{ error }}</p>
 
@@ -205,13 +205,13 @@
       <table>
         <thead>
           <tr>
-            <th>Vehicle</th>
-            <th>Type</th>
-            <th>Capacity</th>
-            <th>Fuel</th>
-            <th>Status</th>
-            <th>Location</th>
-            <th>Action</th>
+            <th>{{ 'Vehicle' | t }}</th>
+            <th>{{ 'Type' | t }}</th>
+            <th>{{ 'Capacity' | t }}</th>
+            <th>{{ 'Fuel' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th>{{ 'Location' | t }}</th>
+            <th>{{ 'Action' | t }}</th>
           </tr>
         </thead>
         <tbody>
@@ -221,7 +221,7 @@
               <span>{{ v.manufacturer }} {{ v.model }}</span>
             </td>
             <td>{{ v.vehicleType }}</td>
-            <td>{{ v.capacityKg }} kg</td>
+            <td>{{ '{capacityKg} kg' | t:{ capacityKg: v.capacityKg } }}</td>
             <td>{{ v.fuelType }}</td>
             <td>
               <span class="status-badge" [ngClass]="v.status?.toLowerCase()">{{ v.status }}</span>
@@ -237,7 +237,7 @@
             </td>
           </tr>
           <tr *ngIf="!isLoading && filteredVehicles.length === 0">
-            <td colspan="7" class="empty-row">No vehicles found. Create one to get started!</td>
+            <td colspan="7" class="empty-row">{{ 'No vehicles found. Create one to get started!' | t }}</td>
           </tr>
         </tbody>
       </table>

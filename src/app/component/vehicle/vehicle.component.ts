@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -11,7 +12,7 @@ import { VehicleTypePickerComponent } from '../shared/vehicle-type-picker/vehicl
 @Component({
   selector: 'app-vehicle',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule, LoaderComponent, MatDialogModule, VehicleTypePickerComponent],
+  imports: [TranslatePipe, CommonModule, FormsModule, ReactiveFormsModule, RouterModule, LoaderComponent, MatDialogModule, VehicleTypePickerComponent],
   templateUrl: './vehicle.component.html',
   styleUrls: ['./vehicle.component.css']
 })

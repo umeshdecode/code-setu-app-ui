@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -8,7 +9,7 @@ import { MatListModule } from '@angular/material/list';
   selector: 'app-about',
   templateUrl: './about.component.html',
   standalone:true,
-  imports:[
+  imports:[TranslatePipe, 
     CommonModule,MatCardModule,MatButtonModule,MatIconModule,MatListModule
   ],
   styleUrls: ['./about.component.css']

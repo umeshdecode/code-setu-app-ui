@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -29,7 +30,7 @@ interface SelectablePlan {
 @Component({
   selector: 'app-plan-selection',
   standalone: true,
-  imports: [CommonModule, MatCardModule, MatIconModule, MatButtonModule],
+  imports: [TranslatePipe, CommonModule, MatCardModule, MatIconModule, MatButtonModule],
   templateUrl: './plan-selection.component.html',
   styleUrls: ['./plan-selection.component.css']
 })

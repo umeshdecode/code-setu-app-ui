@@ -5,16 +5,15 @@
       <div class="col image-card-wrapper">
         <mat-card class="image-card">
           <div class="card-image">
-            <img src="assets/images/logo-with-name.png" alt="About Us - Our Mission">
+            <img src="assets/images/logo-with-name.png" [alt]="'About Us - Our Mission' | t">
           </div>
           <mat-card-content>
-            <mat-card-title>Our Mission</mat-card-title>
+            <mat-card-title>{{ 'Our Mission' | t }}</mat-card-title>
             <p class="mission-text">
-              We are committed to delivering exceptional service and innovative solutions to our clients, 
-              leveraging a team of highly experienced professionals.
+              {{ 'We are committed to delivering exceptional service and innovative solutions to our clients, leveraging a team of highly experienced professionals.' | t }}
             </p>
             <a href="#!" class="learn-more-link">
-              Learn more about our team
+              {{ 'Learn more about our team' | t }}
               <mat-icon>arrow_forward</mat-icon>
             </a>
           </mat-card-content>
@@ -23,32 +22,29 @@
 
       <!-- Right Column: Text Content -->
       <div class="col text-content-wrapper">
-        <h1 class="header">Our Story</h1>
+        <h1 class="header">{{ 'Our Story' | t }}</h1>
         <p class="description-text">
-          We specialize in building elegant and consistent user interfaces for modern web applications. 
-          By leveraging the principles of Material Design, we provide a unified user experience across 
-          all platforms. Our approach focuses on speed of development without compromising on quality 
-          or accessibility.
+          {{ 'We specialize in building elegant and consistent user interfaces for modern web applications. By leveraging the principles of Material Design, we provide a unified user experience across all platforms. Our approach focuses on speed of development without compromising on quality or accessibility.' | t }}
         </p>
 
         <div class="principles-section">
-          <h5>Key Principles</h5>
+          <h5>{{ 'Key Principles' | t }}</h5>
           <mat-list>
             <mat-list-item>
               <div class="principle-content">
-                <span class="principle-text">User Experience Focused</span>
+                <span class="principle-text">{{ 'User Experience Focused' | t }}</span>
                 <mat-icon>group</mat-icon>
               </div>
             </mat-list-item>
             <mat-list-item>
               <div class="principle-content">
-                <span class="principle-text">Speeds up Development</span>
+                <span class="principle-text">{{ 'Speeds up Development' | t }}</span>
                 <mat-icon>flash_on</mat-icon>
               </div>
             </mat-list-item>
             <mat-list-item>
               <div class="principle-content">
-                <span class="principle-text">Easy to Work With</span>
+                <span class="principle-text">{{ 'Easy to Work With' | t }}</span>
                 <mat-icon>settings</mat-icon>
               </div>
             </mat-list-item>
@@ -57,7 +53,7 @@
 
         <button mat-raised-button class="get-started-btn">
           <mat-icon>cloud</mat-icon>
-          Get Started
+          {{ 'Get Started' | t }}
         </button>
       </div>
     </div>

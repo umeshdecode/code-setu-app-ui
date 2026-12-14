@@ -5,61 +5,61 @@
 
 <!-- Filters -->
 <div class="filter-bar">
-  <input class="filter-input" placeholder="Search item or package…" [(ngModel)]="filterSearch" />
+  <input class="filter-input" [placeholder]="'Search item or package…' | t" [(ngModel)]="filterSearch" />
   <select class="filter-select" [(ngModel)]="filterRoom">
-    <option value="">All Rooms</option>
+    <option value="">{{ 'All Rooms' | t }}</option>
     <option *ngFor="let r of uniqueRooms" [value]="r">{{ r }}</option>
   </select>
   <select class="filter-select" [(ngModel)]="filterCategory">
-    <option value="">All Categories</option>
+    <option value="">{{ 'All Categories' | t }}</option>
     <option *ngFor="let c of uniqueCategories" [value]="c">{{ c }}</option>
   </select>
   <select class="filter-select" [(ngModel)]="filterStatus">
-    <option value="">All Statuses</option>
-    <option value="PACKED">Packed</option>
-    <option value="LOADED">Loaded</option>
-    <option value="UNLOADED">Unloaded</option>
-    <option value="DELIVERED">Delivered</option>
+    <option value="">{{ 'All Statuses' | t }}</option>
+    <option value="PACKED">{{ 'Packed' | t }}</option>
+    <option value="LOADED">{{ 'Loaded' | t }}</option>
+    <option value="UNLOADED">{{ 'Unloaded' | t }}</option>
+    <option value="DELIVERED">{{ 'Delivered' | t }}</option>
   </select>
   <button class="add-btn" (click)="openAddForm()">
-    <i class="material-icons">add</i> Add Item
+    <i class="material-icons">add</i> {{ 'Add Item' | t }}
   </button>
 </div>
 
 <!-- Add form -->
 <div class="add-form-panel" *ngIf="showAddForm">
-  <div class="add-form-title">Add Inventory Item</div>
+  <div class="add-form-title">{{ 'Add Inventory Item' | t }}</div>
   <div class="add-form-grid">
     <div class="field-group">
-      <label>Room</label>
-      <input [(ngModel)]="newItem.roomName" placeholder="e.g. Living Room" />
+      <label>{{ 'Room' | t }}</label>
+      <input [(ngModel)]="newItem.roomName" [placeholder]="'e.g. Living Room' | t" />
     </div>
     <div class="field-group">
-      <label>Item Name</label>
-      <input [(ngModel)]="newItem.itemName" placeholder="e.g. Television" />
+      <label>{{ 'Item Name' | t }}</label>
+      <input [(ngModel)]="newItem.itemName" [placeholder]="'e.g. Television' | t" />
     </div>
     <div class="field-group">
-      <label>Category</label>
-      <input [(ngModel)]="newItem.category" placeholder="e.g. Electronics" />
+      <label>{{ 'Category' | t }}</label>
+      <input [(ngModel)]="newItem.category" [placeholder]="'e.g. Electronics' | t" />
     </div>
     <div class="field-group">
-      <label>Package Number</label>
-      <input [(ngModel)]="newItem.packageNumber" placeholder="Unique package no." />
-      <span class="field-error" *ngIf="isPackageNumberDuplicate()">Package number already exists.</span>
+      <label>{{ 'Package Number' | t }}</label>
+      <input [(ngModel)]="newItem.packageNumber" [placeholder]="'Unique package no.' | t" />
+      <span class="field-error" *ngIf="isPackageNumberDuplicate()">{{ 'Package number already exists.' | t }}</span>
     </div>
     <div class="field-group">
-      <label>Condition</label>
+      <label>{{ 'Condition' | t }}</label>
       <select [(ngModel)]="newItem.conditionStatus">
         <option *ngFor="let c of CONDITIONS" [value]="c">{{ c }}</option>
       </select>
     </div>
     <div class="field-group full-width">
-      <label>Remarks</label>
-      <textarea [(ngModel)]="newItem.remarks" rows="2" placeholder="Optional remarks…"></textarea>
+      <label>{{ 'Remarks' | t }}</label>
+      <textarea [(ngModel)]="newItem.remarks" rows="2" [placeholder]="'Optional remarks…' | t"></textarea>
     </div>
   </div>
   <div class="add-form-actions">
-    <button class="cancel-btn" (click)="cancelAdd()">Cancel</button>
+    <button class="cancel-btn" (click)="cancelAdd()">{{ 'Cancel' | t }}</button>
     <button class="save-btn" (click)="saveNewItem()" [disabled]="isSaving || isPackageNumberDuplicate()">
       {{ isSaving ? 'Saving…' : 'Save Item' }}
     </button>
@@ -80,14 +80,14 @@
       <span><i class="material-icons">category</i> {{ item.category || '—' }}</span>
       <span><i class="material-icons">qr_code</i> #{{ item.packageNumber || '—' }}</span>
     </div>
-    <div class="inv-condition">Condition: <strong>{{ item.conditionStatus || item.condition || '—' }}</strong></div>
-    <button class="delete-inv-btn" (click)="$event.stopPropagation(); deleteItem(item)" title="Delete">
+    <div class="inv-condition">{{ 'Condition:' | t }} <strong>{{ item.conditionStatus || item.condition || '—' }}</strong></div>
+    <button class="delete-inv-btn" (click)="$event.stopPropagation(); deleteItem(item)" [title]="'Delete' | t">
       <i class="material-icons">delete</i>
     </button>
   </div>
 
   <div class="empty-state" *ngIf="filteredItems.length === 0">
-    No inventory items found.
+    {{ 'No inventory items found.' | t }}
   </div>
 </div>
 

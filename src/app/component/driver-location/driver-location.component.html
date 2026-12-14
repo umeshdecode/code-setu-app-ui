@@ -1,8 +1,8 @@
 <section class="vehicle-map-page">
   <header class="vehicle-map-header">
     <div>
-      <h1>Vehicle Tracking</h1>
-      <p *ngIf="vehicleId">Live location for vehicle #{{ vehicleId }}</p>
+      <h1>{{ 'Vehicle Tracking' | t }}</h1>
+      <p *ngIf="vehicleId">{{ 'Live location for vehicle #{vehicleId}' | t:{ vehicleId: vehicleId } }}</p>
     </div>
   </header>
 
@@ -27,7 +27,7 @@
   <ng-template #mapsUnavailable>
     <div class="map-unavailable">
       <mat-icon>map</mat-icon>
-      <h2>Map unavailable</h2>
+      <h2>{{ 'Map unavailable' | t }}</h2>
       <p>{{ mapsLoadError || 'Loading Google Maps...' }}</p>
     </div>
   </ng-template>

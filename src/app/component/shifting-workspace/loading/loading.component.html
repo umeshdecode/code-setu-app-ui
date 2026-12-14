@@ -6,23 +6,23 @@
   <!-- Progress bar -->
   <div class="progress-bar-wrap">
     <div class="progress-stats">
-      <span class="stat-label">Loaded</span>
+      <span class="stat-label">{{ 'Loaded' | t }}</span>
       <span class="stat-val">{{ loadedCount }} / {{ totalCount }}</span>
     </div>
     <div class="progress-track">
       <div class="progress-fill" [style.width.%]="totalCount ? (loadedCount / totalCount) * 100 : 0"></div>
     </div>
-    <span class="remaining-label">{{ remainingCount }} remaining</span>
+    <span class="remaining-label">{{ '{remainingCount} remaining' | t:{ remainingCount: remainingCount } }}</span>
   </div>
 
   <!-- Bulk actions -->
   <div class="bulk-bar">
-    <button class="select-all-btn" (click)="selectAll()">Select All</button>
-    <button class="clear-sel-btn" (click)="clearSelection()" [disabled]="selected.size === 0">Clear</button>
-    <span class="sel-count" *ngIf="selected.size > 0">{{ selected.size }} selected</span>
+    <button class="select-all-btn" (click)="selectAll()">{{ 'Select All' | t }}</button>
+    <button class="clear-sel-btn" (click)="clearSelection()" [disabled]="selected.size === 0">{{ 'Clear' | t }}</button>
+    <span class="sel-count" *ngIf="selected.size > 0">{{ '{size} selected' | t:{ size: selected.size } }}</span>
     <div class="bulk-actions" *ngIf="selected.size > 0">
-      <button class="bulk-btn loaded-btn" (click)="markBulk('LOADED')">Mark Loaded</button>
-      <button class="bulk-btn unloaded-btn" (click)="markBulk('UNLOADED')">Mark Unloaded</button>
+      <button class="bulk-btn loaded-btn" (click)="markBulk('LOADED')">{{ 'Mark Loaded' | t }}</button>
+      <button class="bulk-btn unloaded-btn" (click)="markBulk('UNLOADED')">{{ 'Mark Unloaded' | t }}</button>
     </div>
   </div>
 
@@ -31,11 +31,11 @@
     <thead>
       <tr>
         <th class="check-col"></th>
-        <th>Item</th>
-        <th>Room</th>
-        <th>Package #</th>
-        <th>Condition</th>
-        <th>Status</th>
+        <th>{{ 'Item' | t }}</th>
+        <th>{{ 'Room' | t }}</th>
+        <th>{{ 'Package #' | t }}</th>
+        <th>{{ 'Condition' | t }}</th>
+        <th>{{ 'Status' | t }}</th>
       </tr>
     </thead>
     <tbody>
@@ -56,7 +56,7 @@
         </td>
       </tr>
       <tr *ngIf="items.length === 0">
-        <td colspan="6" class="empty-state">No items found.</td>
+        <td colspan="6" class="empty-state">{{ 'No items found.' | t }}</td>
       </tr>
     </tbody>
   </table>

@@ -1,7 +1,6 @@
 <div class="pagination-row" *ngIf="totalPages > 0">
   <span class="pagination-summary">
-    Page {{ currentPage + 1 }} of {{ totalPages }}
-    | {{ pageRecords }} of {{ totalRecords }} records
+    {{ 'Page {currentPage} of {totalPages} | {pageRecords} of {totalRecords} records' | t:{ currentPage: currentPage + 1, totalPages: totalPages, pageRecords: pageRecords, totalRecords: totalRecords } }}
   </span>
 
   <div class="pagination-controls">

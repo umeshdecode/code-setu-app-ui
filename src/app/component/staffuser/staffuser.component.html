@@ -4,12 +4,12 @@
     <div class="header-actions">
       <div>
         <h2>{{ isEditMode ? 'Edit Staff' : 'Create Staff' }}</h2>
-        <p>Manage staff profile and permissions</p>
+        <p>{{ 'Manage staff profile and permissions' | t }}</p>
       </div>
 
       <button mat-button color="primary" type="button" class="back-button" (click)="goBackToStaffDetails()">
         <i class="material-icons">arrow_back</i>
-        <span>Back</span>
+        <span>{{ 'Back' | t }}</span>
       </button>
     </div>
      </mat-card>  
@@ -18,39 +18,39 @@
     <form [formGroup]="staffForm">
 
       <div class="form-section">
-        <h3>Personal Details</h3>
+        <h3>{{ 'Personal Details' | t }}</h3>
         <div class="grid">
           <mat-form-field appearance="outline">
-            <mat-label>Username</mat-label>
+            <mat-label>{{ 'Username' | t }}</mat-label>
             <input matInput formControlName="userName">
-            <mat-error *ngIf="staffForm.get('userName')?.hasError('required')">Username is required</mat-error>
+            <mat-error *ngIf="staffForm.get('userName')?.hasError('required')">{{ 'Username is required' | t }}</mat-error>
           </mat-form-field>
           <mat-form-field appearance="outline">
-            <mat-label>First Name</mat-label>
+            <mat-label>{{ 'First Name' | t }}</mat-label>
             <input matInput formControlName="firstName">
-            <mat-error *ngIf="staffForm.get('firstName')?.hasError('required')">First Name is required</mat-error>
+            <mat-error *ngIf="staffForm.get('firstName')?.hasError('required')">{{ 'First Name is required' | t }}</mat-error>
           </mat-form-field>
           <mat-form-field appearance="outline">
-            <mat-label>Last Name</mat-label>
+            <mat-label>{{ 'Last Name' | t }}</mat-label>
             <input matInput formControlName="lastName">
-            <mat-error *ngIf="staffForm.get('lastName')?.hasError('required')">Last Name is required</mat-error>
+            <mat-error *ngIf="staffForm.get('lastName')?.hasError('required')">{{ 'Last Name is required' | t }}</mat-error>
           </mat-form-field>
         </div>
       </div>
 
       <div class="form-section">
-        <h3>Contact Details</h3>
+        <h3>{{ 'Contact Details' | t }}</h3>
         <div class="grid">
           <mat-form-field appearance="outline">
             <mat-label>Email</mat-label>
             <input matInput formControlName="email">
-            <mat-error *ngIf="staffForm.get('email')?.hasError('required')">Email is required</mat-error>
-            <mat-error *ngIf="staffForm.get('email')?.hasError('email')">Enter a valid email address</mat-error>
+            <mat-error *ngIf="staffForm.get('email')?.hasError('required')">{{ 'Email is required' | t }}</mat-error>
+            <mat-error *ngIf="staffForm.get('email')?.hasError('email')">{{ 'Enter a valid email address' | t }}</mat-error>
           </mat-form-field>
 
           <div class="mobile-field-container">
             <mat-form-field appearance="outline" class="mobile-code-field">
-              <mat-label>Code</mat-label>
+              <mat-label>{{ 'Code' | t }}</mat-label>
               <mat-select formControlName="mobileCode">
                 <mat-option *ngFor="let country of mobileCountries" [value]="country.code">
                   {{ getCountryFlag(country.code) }} {{ country.code }}
@@ -59,30 +59,30 @@
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="mobile-number-field">
-              <mat-label>Mobile Number</mat-label>
+              <mat-label>{{ 'Mobile Number' | t }}</mat-label>
               <input matInput type="tel" inputmode="numeric" formControlName="mobileNumber"
                      [placeholder]="mobilePlaceholder" (input)="onMobileInput($event)" [maxLength]="mobileDigits">
-              <mat-error *ngIf="staffForm.get('mobileNumber')?.hasError('required')">Mobile number is required</mat-error>
-              <mat-error *ngIf="staffForm.get('mobileNumber')?.hasError('pattern')">Mobile number must be {{ mobileDigits }} digits</mat-error>
+              <mat-error *ngIf="staffForm.get('mobileNumber')?.hasError('required')">{{ 'Mobile number is required' | t }}</mat-error>
+              <mat-error *ngIf="staffForm.get('mobileNumber')?.hasError('pattern')">{{ 'Mobile number must be {mobileDigits} digits' | t:{ mobileDigits: mobileDigits } }}</mat-error>
             </mat-form-field>
           </div>
 
           <mat-form-field appearance="outline" *ngIf="!isEditMode">
-            <mat-label>Password</mat-label>
+            <mat-label>{{ 'Password' | t }}</mat-label>
             <input matInput type="password" formControlName="password">
           </mat-form-field>
         </div>
       </div>
 
       <div class="form-section">
-        <h3>Address Details</h3>
+        <h3>{{ 'Address Details' | t }}</h3>
         <div class="grid">
           <mat-form-field appearance="outline">
-            <mat-label>Address</mat-label>
+            <mat-label>{{ 'Address' | t }}</mat-label>
             <input matInput formControlName="address">
           </mat-form-field>
           <mat-form-field appearance="outline">
-            <mat-label>City</mat-label>
+            <mat-label>{{ 'City' | t }}</mat-label>
             <input matInput formControlName="city" [matAutocomplete]="cityAuto" autocomplete="off">
             <mat-autocomplete #cityAuto="matAutocomplete" (optionSelected)="selectCity($event.option.value)">
               <mat-option *ngFor="let place of citySuggestions" [value]="place.name">
@@ -91,67 +91,67 @@
             </mat-autocomplete>
           </mat-form-field>
           <mat-form-field appearance="outline">
-            <mat-label>State</mat-label>
+            <mat-label>{{ 'State' | t }}</mat-label>
             <input matInput formControlName="state">
           </mat-form-field>
           <mat-form-field appearance="outline">
-            <mat-label>Pincode</mat-label>
+            <mat-label>{{ 'Pincode' | t }}</mat-label>
             <input matInput formControlName="pincode">
           </mat-form-field>
         </div>
       </div>
 
       <div class="form-section">
-        <h3>Employment & Licensing</h3>
+        <h3>{{ 'Employment & Licensing' | t }}</h3>
         <div class="grid">
           <mat-form-field appearance="outline">
-            <mat-label>Role</mat-label>
+            <mat-label>{{ 'Role' | t }}</mat-label>
             <mat-select formControlName="roleId">
               <mat-option *ngFor="let role of roles" [value]="role.roleId">
                 {{role.roleName}}
               </mat-option>
             </mat-select>
-            <mat-error *ngIf="staffForm.get('roleId')?.hasError('required')">Role is required</mat-error>
+            <mat-error *ngIf="staffForm.get('roleId')?.hasError('required')">{{ 'Role is required' | t }}</mat-error>
           </mat-form-field>
           
           <mat-form-field appearance="outline">
-            <mat-label>Department</mat-label>
+            <mat-label>{{ 'Department' | t }}</mat-label>
             <mat-select formControlName="departmentId">
               <mat-option *ngFor="let dept of departments" [value]="dept.departmentId">
                 {{dept.departmentName}}
               </mat-option>
             </mat-select>
-            <mat-error *ngIf="staffForm.get('departmentId')?.hasError('required')">Department is required</mat-error>
+            <mat-error *ngIf="staffForm.get('departmentId')?.hasError('required')">{{ 'Department is required' | t }}</mat-error>
           </mat-form-field>
 
           <mat-form-field appearance="outline">
-            <mat-label>Staff Type</mat-label>
+            <mat-label>{{ 'Staff Type' | t }}</mat-label>
             <mat-select formControlName="staffType">
               <mat-option *ngFor="let type of staffTypeOptions" [value]="type.value">
                 {{ type.label }}
               </mat-option>
             </mat-select>
-            <mat-error *ngIf="staffForm.get('staffType')?.hasError('required')">Staff type is required</mat-error>
+            <mat-error *ngIf="staffForm.get('staffType')?.hasError('required')">{{ 'Staff type is required' | t }}</mat-error>
           </mat-form-field>
 
           <mat-form-field appearance="outline">
-            <mat-label>License Number</mat-label>
+            <mat-label>{{ 'License Number' | t }}</mat-label>
             <input matInput formControlName="licenseNumber">
           </mat-form-field>
 
           <mat-form-field appearance="outline">
-            <mat-label>License Expiry Date</mat-label>
+            <mat-label>{{ 'License Expiry Date' | t }}</mat-label>
             <input matInput type="date" formControlName="licenseExpiryDate">
           </mat-form-field>
 
           <mat-slide-toggle formControlName="isActive" style="align-self: center; margin-top: 10px;">
-            Active Staff
+            {{ 'Active Staff' | t }}
           </mat-slide-toggle>
         </div>
       </div>
 
       <div class="form-action" style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 30px;">
-        <button mat-button type="button" (click)="goBackToStaffDetails()">Cancel</button>
+        <button mat-button type="button" (click)="goBackToStaffDetails()">{{ 'Cancel' | t }}</button>
         <button mat-raised-button color="primary" type="button" (click)="submit()" [disabled]="isLoading || staffForm.invalid">
           {{ isLoading ? 'Saving...' : (isEditMode ? 'Update Staff' : 'Create Staff') }}
         </button>

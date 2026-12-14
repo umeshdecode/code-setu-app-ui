@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { LanguageService } from '../i18n/language.service';
 
 export type PopupType = 'success' | 'error' | 'warning' | 'info' | 'permission';
 
@@ -16,10 +17,11 @@ const DEFAULT_PERMISSION_DENIED_MESSAGE = "You don't have permission to perform 
 })
 export class ShowpopupService {
 
-  constructor(private snackBar: MatSnackBar) { }
+  constructor(private snackBar: MatSnackBar, private language: LanguageService) { }
 
+  /** Every popup goes through here, so fixed English texts show in Hindi; server messages already arrive translated. */
   private display(message: string, type: PopupType) {
-    this.snackBar.open(message, 'Close', {
+    this.snackBar.open(this.language.t(message), this.language.t('Close'), {
       duration: 4000,
       horizontalPosition: 'right',
       verticalPosition: 'top',

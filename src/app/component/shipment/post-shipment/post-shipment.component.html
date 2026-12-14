@@ -2,11 +2,11 @@
   <div class="page-header">
     <div>
       <h1>{{ isEditMode ? 'Edit Shipment' : 'Post Shipment' }}</h1>
-      <p class="sub-title">Create a shipment request with route, cargo and schedule details</p>
+      <p class="sub-title">{{ 'Create a shipment request with route, cargo and schedule details' | t }}</p>
     </div>
     <a class="back-btn" routerLink="/shipments">
       <span class="material-icons">arrow_back</span>
-      Back to list
+      {{ 'Back to list' | t }}
     </a>
   </div>
 
@@ -18,24 +18,24 @@
 
         <div class="step" [ngClass]="getStepClass(1)">
           <div class="step-circle">1</div>
-          <div class="step-label">Customer &amp; Route</div>
+          <div class="step-label">{{ 'Customer & Route' | t }}</div>
         </div>
         <div class="step" [ngClass]="getStepClass(2)">
           <div class="step-circle">2</div>
-          <div class="step-label">Cargo</div>
+          <div class="step-label">{{ 'Cargo' | t }}</div>
         </div>
         <div class="step" [ngClass]="getStepClass(3)">
           <div class="step-circle">3</div>
-          <div class="step-label">Schedule</div>
+          <div class="step-label">{{ 'Schedule' | t }}</div>
         </div>
         <div class="step" [ngClass]="getStepClass(4)">
           <div class="step-circle">4</div>
-          <div class="step-label">Review</div>
+          <div class="step-label">{{ 'Review' | t }}</div>
         </div>
       </div>
     </div>
 
-    <p class="api-message" *ngIf="isLoadingDetail">Loading shipment...</p>
+    <p class="api-message" *ngIf="isLoadingDetail">{{ 'Loading shipment...' | t }}</p>
     <p class="api-message error" *ngIf="submitError">{{ submitError }}</p>
     <p class="api-message" *ngIf="submitMessage">{{ submitMessage }}</p>
     <p class="api-message error" *ngIf="customerLoadError">{{ customerLoadError }}</p>
@@ -44,35 +44,35 @@
       <!-- STEP 1: Customer & Route -->
       <div class="form-step" [class.active]="currentStep === 1" formGroupName="customerInfo">
         <div class="form-group">
-          <label>Customer <span class="required">*</span></label>
+          <label>{{ 'Customer' | t }} <span class="required">*</span></label>
           <select class="form-input" formControlName="customerId" (change)="onCustomerChange()">
-            <option [ngValue]="null">Select a customer</option>
+            <option [ngValue]="null">{{ 'Select a customer' | t }}</option>
             <option *ngFor="let c of customerList" [ngValue]="c.customerId || c.id">{{ getCustomerName(c) }}</option>
           </select>
-          <small class="error-msg" *ngIf="isInvalid('customerInfo', 'customerId')">Please select a customer</small>
+          <small class="error-msg" *ngIf="isInvalid('customerInfo', 'customerId')">{{ 'Please select a customer' | t }}</small>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label>Source City <span class="required">*</span></label>
-            <input type="text" class="form-input" formControlName="sourceCity" placeholder="Mumbai">
-            <small class="error-msg" *ngIf="isInvalid('customerInfo', 'sourceCity')">Source city is required</small>
+            <label>{{ 'Source City' | t }} <span class="required">*</span></label>
+            <input type="text" class="form-input" formControlName="sourceCity" [placeholder]="'Mumbai' | t">
+            <small class="error-msg" *ngIf="isInvalid('customerInfo', 'sourceCity')">{{ 'Source city is required' | t }}</small>
           </div>
           <div class="form-group">
-            <label>Destination City <span class="required">*</span></label>
-            <input type="text" class="form-input" formControlName="destinationCity" placeholder="Pune">
-            <small class="error-msg" *ngIf="isInvalid('customerInfo', 'destinationCity')">Destination city is required</small>
+            <label>{{ 'Destination City' | t }} <span class="required">*</span></label>
+            <input type="text" class="form-input" formControlName="destinationCity" [placeholder]="'Pune' | t">
+            <small class="error-msg" *ngIf="isInvalid('customerInfo', 'destinationCity')">{{ 'Destination city is required' | t }}</small>
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label>Pickup Address</label>
-            <input type="text" class="form-input" formControlName="pickupAddress" placeholder="Pickup address">
+            <label>{{ 'Pickup Address' | t }}</label>
+            <input type="text" class="form-input" formControlName="pickupAddress" [placeholder]="'Pickup address' | t">
           </div>
           <div class="form-group">
-            <label>Drop Address</label>
-            <input type="text" class="form-input" formControlName="dropAddress" placeholder="Drop address">
+            <label>{{ 'Drop Address' | t }}</label>
+            <input type="text" class="form-input" formControlName="dropAddress" [placeholder]="'Drop address' | t">
           </div>
         </div>
       </div>
@@ -81,96 +81,96 @@
       <div class="form-step" [class.active]="currentStep === 2" formGroupName="cargoInfo">
         <div class="form-row">
           <div class="form-group">
-            <label>Cargo Type</label>
-            <input type="text" class="form-input" formControlName="cargoType" placeholder="General / Electronics / FMCG">
+            <label>{{ 'Cargo Type' | t }}</label>
+            <input type="text" class="form-input" formControlName="cargoType" [placeholder]="'General / Electronics / FMCG' | t">
           </div>
           <div class="form-group">
-            <label>Total Weight (kg) <span class="required">*</span></label>
+            <label>{{ 'Total Weight (kg)' | t }} <span class="required">*</span></label>
             <input type="number" class="form-input" formControlName="totalWeightKg" placeholder="1500">
-            <small class="error-msg" *ngIf="isInvalid('cargoInfo', 'totalWeightKg')">Enter a valid weight</small>
+            <small class="error-msg" *ngIf="isInvalid('cargoInfo', 'totalWeightKg')">{{ 'Enter a valid weight' | t }}</small>
           </div>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label>Total Volume (cbm) <span class="required">*</span></label>
+            <label>{{ 'Total Volume (cbm)' | t }} <span class="required">*</span></label>
             <input type="number" class="form-input" formControlName="totalVolumeCbm" placeholder="5.5">
-            <small class="error-msg" *ngIf="isInvalid('cargoInfo', 'totalVolumeCbm')">Enter a valid volume</small>
+            <small class="error-msg" *ngIf="isInvalid('cargoInfo', 'totalVolumeCbm')">{{ 'Enter a valid volume' | t }}</small>
           </div>
         </div>
 
         <div class="form-row three-col">
           <div class="form-group">
-            <label>Length (cm)</label>
+            <label>{{ 'Length (cm)' | t }}</label>
             <input type="number" class="form-input" formControlName="lengthCm">
           </div>
           <div class="form-group">
-            <label>Width (cm)</label>
+            <label>{{ 'Width (cm)' | t }}</label>
             <input type="number" class="form-input" formControlName="widthCm">
           </div>
           <div class="form-group">
-            <label>Height (cm)</label>
+            <label>{{ 'Height (cm)' | t }}</label>
             <input type="number" class="form-input" formControlName="heightCm">
           </div>
         </div>
 
         <div class="items-section" formArrayName="items">
           <div class="items-header">
-            <h3>Shipment Items</h3>
+            <h3>{{ 'Shipment Items' | t }}</h3>
             <button type="button" class="btn btn-secondary btn-small" (click)="addItemRow()">
-              <span class="material-icons">add</span> Add Item
+              <span class="material-icons">add</span> {{ 'Add Item' | t }}
             </button>
           </div>
 
-          <p class="empty-hint" *ngIf="itemsArray.length === 0">No items added yet. Add one or more cargo items.</p>
+          <p class="empty-hint" *ngIf="itemsArray.length === 0">{{ 'No items added yet. Add one or more cargo items.' | t }}</p>
 
           <div class="item-row" *ngFor="let item of itemsArray.controls; let i = index" [formGroupName]="i">
             <div class="item-row-header">
-              <span>Item {{ i + 1 }}</span>
+              <span>{{ 'Item {i}' | t:{ i: i + 1 } }}</span>
               <button type="button" class="icon-btn danger" (click)="removeItemRow(i)">
                 <span class="material-icons">delete</span>
               </button>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label>Item Name <span class="required">*</span></label>
-                <input type="text" class="form-input" formControlName="itemName" placeholder="Carton box">
+                <label>{{ 'Item Name' | t }} <span class="required">*</span></label>
+                <input type="text" class="form-input" formControlName="itemName" [placeholder]="'Carton box' | t">
               </div>
               <div class="form-group">
-                <label>Quantity <span class="required">*</span></label>
+                <label>{{ 'Quantity' | t }} <span class="required">*</span></label>
                 <input type="number" class="form-input" formControlName="quantity" min="1">
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <label>Weight (kg) <span class="required">*</span></label>
+                <label>{{ 'Weight (kg)' | t }} <span class="required">*</span></label>
                 <input type="number" class="form-input" formControlName="weightKg">
               </div>
               <div class="form-group">
-                <label>Volume (cbm) <span class="required">*</span></label>
+                <label>{{ 'Volume (cbm)' | t }} <span class="required">*</span></label>
                 <input type="number" class="form-input" formControlName="volumeCbm">
               </div>
             </div>
             <div class="form-row three-col">
               <div class="form-group">
-                <label>Length (cm)</label>
+                <label>{{ 'Length (cm)' | t }}</label>
                 <input type="number" class="form-input" formControlName="lengthCm">
               </div>
               <div class="form-group">
-                <label>Width (cm)</label>
+                <label>{{ 'Width (cm)' | t }}</label>
                 <input type="number" class="form-input" formControlName="widthCm">
               </div>
               <div class="form-group">
-                <label>Height (cm)</label>
+                <label>{{ 'Height (cm)' | t }}</label>
                 <input type="number" class="form-input" formControlName="heightCm">
               </div>
             </div>
             <div class="form-row checkbox-row">
               <label class="checkbox-label">
-                <input type="checkbox" formControlName="fragile"> Fragile
+                <input type="checkbox" formControlName="fragile"> {{ 'Fragile' | t }}
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" formControlName="stackable"> Stackable
+                <input type="checkbox" formControlName="stackable"> {{ 'Stackable' | t }}
               </label>
             </div>
           </div>
@@ -181,19 +181,19 @@
       <div class="form-step" [class.active]="currentStep === 3" formGroupName="scheduleInfo">
         <div class="form-row">
           <div class="form-group">
-            <label>Required Pickup Date <span class="required">*</span></label>
+            <label>{{ 'Required Pickup Date' | t }} <span class="required">*</span></label>
             <input type="date" class="form-input" formControlName="requiredPickupDate">
-            <small class="error-msg" *ngIf="isInvalid('scheduleInfo', 'requiredPickupDate')">Pickup date is required</small>
+            <small class="error-msg" *ngIf="isInvalid('scheduleInfo', 'requiredPickupDate')">{{ 'Pickup date is required' | t }}</small>
           </div>
           <div class="form-group">
-            <label>Required Delivery Date <span class="required">*</span></label>
+            <label>{{ 'Required Delivery Date' | t }} <span class="required">*</span></label>
             <input type="date" class="form-input" formControlName="requiredDeliveryDate">
-            <small class="error-msg" *ngIf="isInvalid('scheduleInfo', 'requiredDeliveryDate')">Delivery date is required</small>
+            <small class="error-msg" *ngIf="isInvalid('scheduleInfo', 'requiredDeliveryDate')">{{ 'Delivery date is required' | t }}</small>
           </div>
         </div>
 
         <div class="form-group">
-          <label>Vehicle Type Required</label>
+          <label>{{ 'Vehicle Type Required' | t }}</label>
           <app-vehicle-type-picker
             [allowClear]="true"
             [selected]="shipmentForm.get('scheduleInfo.vehicleTypeRequired')?.value"
@@ -202,14 +202,14 @@
         </div>
 
         <div class="form-group">
-          <label>Special Handling</label>
+          <label>{{ 'Special Handling' | t }}</label>
           <div class="checkbox-grid">
-            <label class="checkbox-label"><input type="checkbox" formControlName="fragile"> Fragile</label>
-            <label class="checkbox-label"><input type="checkbox" formControlName="keepUpright"> Keep Upright</label>
-            <label class="checkbox-label"><input type="checkbox" formControlName="temperatureControlled"> Temperature Controlled</label>
-            <label class="checkbox-label"><input type="checkbox" formControlName="hazardous"> Hazardous</label>
-            <label class="checkbox-label"><input type="checkbox" formControlName="highValue"> High Value</label>
-            <label class="checkbox-label"><input type="checkbox" formControlName="stackableHandling"> Stackable</label>
+            <label class="checkbox-label"><input type="checkbox" formControlName="fragile"> {{ 'Fragile' | t }}</label>
+            <label class="checkbox-label"><input type="checkbox" formControlName="keepUpright"> {{ 'Keep Upright' | t }}</label>
+            <label class="checkbox-label"><input type="checkbox" formControlName="temperatureControlled"> {{ 'Temperature Controlled' | t }}</label>
+            <label class="checkbox-label"><input type="checkbox" formControlName="hazardous"> {{ 'Hazardous' | t }}</label>
+            <label class="checkbox-label"><input type="checkbox" formControlName="highValue"> {{ 'High Value' | t }}</label>
+            <label class="checkbox-label"><input type="checkbox" formControlName="stackableHandling"> {{ 'Stackable' | t }}</label>
           </div>
         </div>
       </div>
@@ -217,39 +217,39 @@
       <!-- STEP 4: Review -->
       <div class="form-step" [class.active]="currentStep === 4" formGroupName="reviewInfo">
         <div class="review-section">
-          <h3>Customer &amp; Route</h3>
+          <h3>{{ 'Customer & Route' | t }}</h3>
           <div class="review-grid">
-            <div><span class="review-label">Customer</span><span>{{ selectedCustomerName }}</span></div>
-            <div><span class="review-label">Route</span><span>{{ shipmentForm.value.customerInfo.sourceCity }} → {{ shipmentForm.value.customerInfo.destinationCity }}</span></div>
-            <div><span class="review-label">Pickup Address</span><span>{{ shipmentForm.value.customerInfo.pickupAddress || '—' }}</span></div>
-            <div><span class="review-label">Drop Address</span><span>{{ shipmentForm.value.customerInfo.dropAddress || '—' }}</span></div>
+            <div><span class="review-label">{{ 'Customer' | t }}</span><span>{{ selectedCustomerName }}</span></div>
+            <div><span class="review-label">{{ 'Route' | t }}</span><span>{{ shipmentForm.value.customerInfo.sourceCity }} → {{ shipmentForm.value.customerInfo.destinationCity }}</span></div>
+            <div><span class="review-label">{{ 'Pickup Address' | t }}</span><span>{{ shipmentForm.value.customerInfo.pickupAddress || '—' }}</span></div>
+            <div><span class="review-label">{{ 'Drop Address' | t }}</span><span>{{ shipmentForm.value.customerInfo.dropAddress || '—' }}</span></div>
           </div>
         </div>
 
         <div class="review-section">
-          <h3>Cargo</h3>
+          <h3>{{ 'Cargo' | t }}</h3>
           <div class="review-grid">
-            <div><span class="review-label">Cargo Type</span><span>{{ shipmentForm.value.cargoInfo.cargoType || '—' }}</span></div>
-            <div><span class="review-label">Total Weight</span><span>{{ shipmentForm.value.cargoInfo.totalWeightKg }} kg</span></div>
-            <div><span class="review-label">Total Volume</span><span>{{ shipmentForm.value.cargoInfo.totalVolumeCbm }} cbm</span></div>
-            <div><span class="review-label">Items</span><span>{{ itemsArray.length }}</span></div>
+            <div><span class="review-label">{{ 'Cargo Type' | t }}</span><span>{{ shipmentForm.value.cargoInfo.cargoType || '—' }}</span></div>
+            <div><span class="review-label">{{ 'Total Weight' | t }}</span><span>{{ '{totalWeightKg} kg' | t:{ totalWeightKg: shipmentForm.value.cargoInfo.totalWeightKg } }}</span></div>
+            <div><span class="review-label">{{ 'Total Volume' | t }}</span><span>{{ '{totalVolumeCbm} cbm' | t:{ totalVolumeCbm: shipmentForm.value.cargoInfo.totalVolumeCbm } }}</span></div>
+            <div><span class="review-label">{{ 'Items' | t }}</span><span>{{ itemsArray.length }}</span></div>
           </div>
         </div>
 
         <div class="review-section">
-          <h3>Schedule</h3>
+          <h3>{{ 'Schedule' | t }}</h3>
           <div class="review-grid">
-            <div><span class="review-label">Pickup Date</span><span>{{ shipmentForm.value.scheduleInfo.requiredPickupDate || '—' }}</span></div>
-            <div><span class="review-label">Delivery Date</span><span>{{ shipmentForm.value.scheduleInfo.requiredDeliveryDate || '—' }}</span></div>
-            <div><span class="review-label">Vehicle Type</span><span>{{ shipmentForm.value.scheduleInfo.vehicleTypeRequired || '—' }}</span></div>
-            <div><span class="review-label">Special Handling</span><span>{{ selectedSpecialHandling }}</span></div>
+            <div><span class="review-label">{{ 'Pickup Date' | t }}</span><span>{{ shipmentForm.value.scheduleInfo.requiredPickupDate || '—' }}</span></div>
+            <div><span class="review-label">{{ 'Delivery Date' | t }}</span><span>{{ shipmentForm.value.scheduleInfo.requiredDeliveryDate || '—' }}</span></div>
+            <div><span class="review-label">{{ 'Vehicle Type' | t }}</span><span>{{ shipmentForm.value.scheduleInfo.vehicleTypeRequired || '—' }}</span></div>
+            <div><span class="review-label">{{ 'Special Handling' | t }}</span><span>{{ selectedSpecialHandling }}</span></div>
           </div>
         </div>
       </div>
 
       <div class="form-actions">
-        <button type="button" class="btn btn-secondary" (click)="prevStep()" *ngIf="currentStep > 1">Back</button>
-        <button type="button" class="btn btn-secondary" (click)="cancel()" *ngIf="currentStep === 1">Cancel</button>
+        <button type="button" class="btn btn-secondary" (click)="prevStep()" *ngIf="currentStep > 1">{{ 'Back' | t }}</button>
+        <button type="button" class="btn btn-secondary" (click)="cancel()" *ngIf="currentStep === 1">{{ 'Cancel' | t }}</button>
         <button type="button" class="btn btn-primary" (click)="nextStep()" [disabled]="isSubmitting">
           {{ currentStep === 4 ? (isSubmitting ? 'Saving...' : (isEditMode ? 'Update Shipment' : 'Post Shipment')) : 'Next' }}
           <span class="material-icons" *ngIf="currentStep < 4">arrow_forward</span>

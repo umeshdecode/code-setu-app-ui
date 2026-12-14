@@ -7,11 +7,11 @@
     <div class="header-top">
       <div class="header-main">
         <div class="header-row">
-          <span class="header-label">Customer</span>
+          <span class="header-label">{{ 'Customer' | t }}</span>
           <span class="header-value">{{ customerName }}</span>
         </div>
         <div class="header-row">
-          <span class="header-label">Shift No</span>
+          <span class="header-label">{{ 'Shift No' | t }}</span>
           <span class="header-value mono">{{ shiftNumber }}</span>
         </div>
       </div>
@@ -19,25 +19,25 @@
       <!-- Quick Actions -->
       <div class="ws-quick-actions">
         <app-loader [isLoading]="isQuickActionLoading"></app-loader>
-        <button class="qa-btn" title="Edit Shifting" (click)="goToTab(1)">
+        <button class="qa-btn" [title]="'Edit Shifting' | t" (click)="goToTab(1)">
           <i class="material-icons">edit</i>
         </button>
-        <button class="qa-btn" title="Create Trip" (click)="goToTab(6)">
+        <button class="qa-btn" [title]="'Create Trip' | t" (click)="goToTab(6)">
           <i class="material-icons">add_road</i>
         </button>
-        <button class="qa-btn" title="Assign Driver" (click)="goToTab(6)">
+        <button class="qa-btn" [title]="'Assign Driver' | t" (click)="goToTab(6)">
           <i class="material-icons">person_pin</i>
         </button>
-        <button class="qa-btn" title="Assign Vehicle" (click)="goToTab(6)">
+        <button class="qa-btn" [title]="'Assign Vehicle' | t" (click)="goToTab(6)">
           <i class="material-icons">local_shipping</i>
         </button>
-        <button class="qa-btn" title="Generate Invoice" (click)="quickGenerateInvoice()">
+        <button class="qa-btn" [title]="'Generate Invoice' | t" (click)="quickGenerateInvoice()">
           <i class="material-icons">receipt_long</i>
         </button>
-        <button class="qa-btn" title="Print Inventory" (click)="quickPrintInventory()">
+        <button class="qa-btn" [title]="'Print Inventory' | t" (click)="quickPrintInventory()">
           <i class="material-icons">list_alt</i>
         </button>
-        <button class="qa-btn" title="Upload Document" (click)="goToTab(7)">
+        <button class="qa-btn" [title]="'Upload Document' | t" (click)="goToTab(7)">
           <i class="material-icons">upload_file</i>
         </button>
       </div>

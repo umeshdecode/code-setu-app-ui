@@ -4,13 +4,13 @@
 
 <div *ngIf="!isLoading">
   <div class="charges-header">
-    <div class="charges-title">Charges Breakdown</div>
+    <div class="charges-title">{{ 'Charges Breakdown' | t }}</div>
     <button class="edit-btn" *ngIf="!editMode" (click)="editMode = true">
-      <i class="material-icons">edit</i> Edit
+      <i class="material-icons">edit</i> {{ 'Edit' | t }}
     </button>
     <div class="edit-actions" *ngIf="editMode">
-      <button class="cancel-btn" (click)="cancel()">Cancel</button>
-      <button class="save-btn" (click)="save()" [disabled]="isSaving">Save</button>
+      <button class="cancel-btn" (click)="cancel()">{{ 'Cancel' | t }}</button>
+      <button class="save-btn" (click)="save()" [disabled]="isSaving">{{ 'Save' | t }}</button>
     </div>
   </div>
 
@@ -23,7 +23,7 @@
     </div>
 
     <div class="charge-row total-row">
-      <span class="charge-label">Grand Total</span>
+      <span class="charge-label">{{ 'Grand Total' | t }}</span>
       <span class="charge-val total">₹ {{ grandTotal }}</span>
     </div>
   </div>

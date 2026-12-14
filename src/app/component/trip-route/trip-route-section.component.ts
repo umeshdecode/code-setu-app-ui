@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, Input, OnChanges, OnDestroy, OnInit, SimpleChanges } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -32,7 +33,7 @@ interface PendingPoint extends LatLngPoint {
 @Component({
   selector: 'app-trip-route-section',
   standalone: true,
-  imports: [CommonModule, FormsModule, TripRouteMapComponent],
+  imports: [TranslatePipe, CommonModule, FormsModule, TripRouteMapComponent],
   templateUrl: './trip-route-section.component.html',
   styleUrls: ['./trip-route-section.component.css'],
 })
