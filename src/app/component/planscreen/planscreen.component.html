@@ -26,8 +26,8 @@
 
 <div class="pricing-wrapper">
   <div class="pricing-header">
-    <h1>Choose Your Perfect Plan</h1>
-    <p>Select the subscription that fits your needs</p>
+    <h1>{{ 'Choose Your Perfect Plan' | t }}</h1>
+    <p>{{ 'Select the subscription that fits your needs' | t }}</p>
   </div>
 
   <div class="container">
@@ -68,26 +68,26 @@
     <span class="close" (click)="closePaymentModal()">&times;</span>
 
     <h2>
-      Confirm Plan
+      {{ 'Confirm Plan' | t }}
       <span class="plan-badge">{{ selectedPlan.name }}</span>
     </h2>
 
     <div class="payment-breakdown">
       <!-- Plan Price -->
       <div class="detail-row">
-        <span>Plan Price (Taxable Value)</span>
+        <span>{{ 'Plan Price (Taxable Value)' | t }}</span>
         <span class="amount">{{ selectedPlan.price }}</span>
       </div>
 
       <!-- CGST -->
       <div class="detail-row tax-row">
-        <span>CGST @ 9%</span>
+        <span>{{ 'CGST @ 9%' | t }}</span>
         <span class="amount">{{ payment.cgst | currency:'INR' }}</span>
       </div>
 
       <!-- SGST -->
       <div class="detail-row tax-row">
-        <span>SGST @ 9%</span>
+        <span>{{ 'SGST @ 9%' | t }}</span>
         <span class="amount">{{ payment.sgst | currency:'INR' }}</span>
       </div>
 
@@ -95,7 +95,7 @@
 
       <!-- Total -->
       <div class="detail-row total-row">
-        <strong>Total Amount Payable</strong>
+        <strong>{{ 'Total Amount Payable' | t }}</strong>
         <strong class="amount">
           {{ payment.totalPayable | currency:'INR' }}
         </strong>
@@ -103,11 +103,11 @@
     </div>
 
     <p class="info-text">
-      You will be redirected to a secure payment gateway to complete your transaction.
+      {{ 'You will be redirected to a secure payment gateway to complete your transaction.' | t }}
     </p>
 
     <button mat-raised-button class="next-button">
-      Proceed to Payment
+      {{ 'Proceed to Payment' | t }}
     </button>
   </div>
 </div>

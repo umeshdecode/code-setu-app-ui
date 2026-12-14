@@ -3,12 +3,12 @@
 
 <div *ngIf="!isLoading">
   <!-- Warehouse Summary -->
-  <div class="section-title">Warehouse Summary</div>
+  <div class="section-title">{{ 'Warehouse Summary' | t }}</div>
   <table class="summary-table">
     <thead>
       <tr>
-        <th>Material</th>
-        <th>Quantity Used</th>
+        <th>{{ 'Material' | t }}</th>
+        <th>{{ 'Quantity Used' | t }}</th>
       </tr>
     </thead>
     <tbody>
@@ -20,7 +20,7 @@
   </table>
 
   <!-- Per-item packaging -->
-  <div class="section-title" style="margin-top: 28px;">Per-Item Packaging</div>
+  <div class="section-title" style="margin-top: 28px;">{{ 'Per-Item Packaging' | t }}</div>
   <div class="packing-list">
     <div class="packing-card" *ngFor="let item of items">
       <div class="packing-item-name">{{ item.itemName || item.item || '—' }}</div>
@@ -32,6 +32,6 @@
         </div>
       </div>
     </div>
-    <div class="empty-state" *ngIf="items.length === 0">No inventory items found.</div>
+    <div class="empty-state" *ngIf="items.length === 0">{{ 'No inventory items found.' | t }}</div>
   </div>
 </div>

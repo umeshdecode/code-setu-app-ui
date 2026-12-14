@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges } from '@angular/core';
 import { Trip } from 'src/app/models/trip';
@@ -8,7 +9,7 @@ import { VehicleTypePickerComponent } from '../../shared/vehicle-type-picker/veh
 @Component({
   selector: 'app-trip-capacity-card',
   standalone: true,
-  imports: [CommonModule, VehicleTypePickerComponent],
+  imports: [TranslatePipe, CommonModule, VehicleTypePickerComponent],
   templateUrl: './trip-capacity-card.component.html',
   styleUrls: ['./trip-capacity-card.component.css']
 })

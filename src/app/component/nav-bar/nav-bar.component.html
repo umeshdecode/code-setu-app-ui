@@ -2,34 +2,34 @@
     <!-- Logo -->
     <a mat-button routerLink="/" class="logo-container">
         <h1>
-            <img src="assets/images/logo-with-name.png" alt="Cargo-Setu Logo" class="navbar-logo" />
+            <img src="assets/images/logo-with-name.png" [alt]="'Cargo-Setu Logo' | t" class="navbar-logo" />
         </h1>
     </a>
 
     <!-- Desktop Navigation Links -->
     <div class="nav-links">
-        <a mat-button routerLink="/">Home</a>
+        <a mat-button routerLink="/">{{ 'Home' | t }}</a>
 
         <a mat-button routerLink="/services" #servicesTrigger="matMenuTrigger" [matMenuTriggerFor]="servicesMenu"
             (mouseenter)="servicesTrigger.openMenu()">
-            Services
+            {{ 'Services' | t }}
         </a>
         <mat-menu #servicesMenu="matMenu" [overlapTrigger]="false">
             <div (mouseleave)="servicesTrigger.closeMenu()">
-                <button mat-menu-item routerLink="#">Generate Bilty</button>
-                <button mat-menu-item routerLink="/quotations">Create Quotation</button>
-                <button mat-menu-item routerLink="#">Invoicing</button>
-                <button mat-menu-item routerLink="#">Manage Staff</button>
-                <button mat-menu-item routerLink="#">Manage Vehicles</button>
-                <button mat-menu-item routerLink="#">Ops Documents</button>
-                <button mat-menu-item routerLink="#">Create Customer</button>
-                <button mat-menu-item routerLink="#">Pending Approvals</button>
+                <button mat-menu-item routerLink="#">{{ 'Generate Bilty' | t }}</button>
+                <button mat-menu-item routerLink="/quotations">{{ 'Create Quotation' | t }}</button>
+                <button mat-menu-item routerLink="#">{{ 'Invoicing' | t }}</button>
+                <button mat-menu-item routerLink="#">{{ 'Manage Staff' | t }}</button>
+                <button mat-menu-item routerLink="#">{{ 'Manage Vehicles' | t }}</button>
+                <button mat-menu-item routerLink="#">{{ 'Ops Documents' | t }}</button>
+                <button mat-menu-item routerLink="#">{{ 'Create Customer' | t }}</button>
+                <button mat-menu-item routerLink="#">{{ 'Pending Approvals' | t }}</button>
             </div>
         </mat-menu>
 
-        <a mat-button routerLink="/" fragment="app-featurescreen">Features</a>
-        <a mat-button routerLink="/" fragment="app-about">About</a>
-        <a mat-button routerLink="/" fragment="contact-section">Contact Us</a>
+        <a mat-button routerLink="/" fragment="app-featurescreen">{{ 'Features' | t }}</a>
+        <a mat-button routerLink="/" fragment="app-about">{{ 'About' | t }}</a>
+        <a mat-button routerLink="/" fragment="contact-section">{{ 'Contact Us' | t }}</a>
     </div>
 
     <span class="example-spacer"></span>
@@ -37,10 +37,10 @@
     <!-- Desktop Auth Links -->
     <div class="auth-links">
         <a *ngIf="!loggedIn" mat-button routerLink="/signup">
-            <mat-icon>person_add</mat-icon> Sign Up
+            <mat-icon>person_add</mat-icon> {{ 'Sign Up' | t }}
         </a>
         <a *ngIf="!loggedIn" mat-button routerLink="/login">
-            <mat-icon>login</mat-icon> Login
+            <mat-icon>login</mat-icon> {{ 'Login' | t }}
         </a>
 
         <!-- Profile Menu Button for Desktop - REMOVED EXTRA LOGOUT BUTTON -->
@@ -75,13 +75,13 @@
     <!-- Profile -->
     <button mat-menu-item (click)="goToProfile()">
         <mat-icon>person</mat-icon>
-        <span>My Profile</span>
+        <span>{{ 'My Profile' | t }}</span>
     </button>
 
     <!-- Edit Profile -->
     <button mat-menu-item (click)="goToEditProfile()">
         <mat-icon>edit</mat-icon>
-        <span>Edit Profile</span>
+        <span>{{ 'Edit Profile' | t }}</span>
     </button>
 
     <mat-divider></mat-divider>
@@ -90,19 +90,19 @@
 
     <button mat-menu-item (click)="goToSettings()">
         <mat-icon>settings</mat-icon>
-        <span>Settings</span>
+        <span>{{ 'Settings' | t }}</span>
     </button>
 
     <!-- Security -->
     <button mat-menu-item (click)="goToSecurity()">
         <mat-icon>shield</mat-icon>
-        <span>Security</span>
+        <span>{{ 'Security' | t }}</span>
     </button>
 
     <!-- Privacy -->
     <button mat-menu-item (click)="goToPrivacy()">
         <mat-icon>lock</mat-icon>
-        <span>Privacy</span>
+        <span>{{ 'Privacy' | t }}</span>
     </button>
 
     <mat-divider></mat-divider>
@@ -110,48 +110,48 @@
     <!-- Logout -->
     <button mat-menu-item (click)="logoutUser()" class="logout-button">
         <mat-icon>logout</mat-icon>
-        <span>Logout</span>
+        <span>{{ 'Logout' | t }}</span>
     </button>
 </mat-menu>
 
 <!-- Mobile Menu -->
 <div class="mobile-menu" [class.active]="mobileMenuOpen">
     <a mat-button routerLink="/" (click)="closeMobileMenu()">
-        <mat-icon>home</mat-icon> Home
+        <mat-icon>home</mat-icon> {{ 'Home' | t }}
     </a>
 
     <!-- Services in mobile menu -->
     <a mat-button (click)="toggleServicesSubmenu()">
-        <mat-icon>{{ servicesSubmenuOpen ? 'expand_less' : 'expand_more' }}</mat-icon> Services
+        <mat-icon>{{ servicesSubmenuOpen ? 'expand_less' : 'expand_more' }}</mat-icon> {{ 'Services' | t }}
     </a>
     <div *ngIf="servicesSubmenuOpen" style="background: rgba(0,0,0,0.1);">
-        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">Generate Bilty</a>
-        <a mat-button routerLink="/quotations" (click)="closeMobileMenu()" style="padding-left: 60px !important;">Create Quotation</a>
-        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">Invoicing</a>
-        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">Manage Staff</a>
-        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">Manage Vehicles</a>
-        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">Ops Documents</a>
-        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">Create Customer</a>
-        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">Pending Approvals</a>
+        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">{{ 'Generate Bilty' | t }}</a>
+        <a mat-button routerLink="/quotations" (click)="closeMobileMenu()" style="padding-left: 60px !important;">{{ 'Create Quotation' | t }}</a>
+        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">{{ 'Invoicing' | t }}</a>
+        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">{{ 'Manage Staff' | t }}</a>
+        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">{{ 'Manage Vehicles' | t }}</a>
+        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">{{ 'Ops Documents' | t }}</a>
+        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">{{ 'Create Customer' | t }}</a>
+        <a mat-button routerLink="#" (click)="closeMobileMenu()" style="padding-left: 60px !important;">{{ 'Pending Approvals' | t }}</a>
     </div>
 
     <a mat-button routerLink="/" fragment="app-featurescreen" (click)="closeMobileMenu()">
-        <mat-icon>star</mat-icon> Features
+        <mat-icon>star</mat-icon> {{ 'Features' | t }}
     </a>
     <a mat-button routerLink="/" fragment="app-about" (click)="closeMobileMenu()">
-        <mat-icon>info</mat-icon> About
+        <mat-icon>info</mat-icon> {{ 'About' | t }}
     </a>
     <a mat-button routerLink="/" fragment="contact-section" (click)="closeMobileMenu()">
-        <mat-icon>contact_mail</mat-icon> Contact Us
+        <mat-icon>contact_mail</mat-icon> {{ 'Contact Us' | t }}
     </a>
 
     <!-- Auth links in mobile menu -->
     <div style="border-top: 2px solid rgba(255,255,255,0.2); margin-top: 10px; padding-top: 10px;">
         <a *ngIf="!loggedIn" mat-button routerLink="/signup" (click)="closeMobileMenu()">
-            <mat-icon>person_add</mat-icon> Sign Up
+            <mat-icon>person_add</mat-icon> {{ 'Sign Up' | t }}
         </a>
         <a *ngIf="!loggedIn" mat-button routerLink="/login" (click)="closeMobileMenu()">
-            <mat-icon>login</mat-icon> Login
+            <mat-icon>login</mat-icon> {{ 'Login' | t }}
         </a>
 
         <!-- Profile Menu for Mobile -->
@@ -172,7 +172,7 @@
         </div>
         <div class="user-info">
             <div class="user-name-header">{{ displayName }}</div>
-            <div class="user-id">ID: {{ userId }}</div>
+            <div class="user-id">{{ 'ID: {userId}' | t:{ userId: userId } }}</div>
         </div>
     </div>
 
@@ -181,13 +181,13 @@
     <!-- Profile -->
     <button mat-menu-item (click)="goToProfile(); closeMobileMenu()">
         <mat-icon>person</mat-icon>
-        <span>My Profile</span>
+        <span>{{ 'My Profile' | t }}</span>
     </button>
 
     <!-- Edit Profile -->
     <button mat-menu-item (click)="goToEditProfile(); closeMobileMenu()">
         <mat-icon>edit</mat-icon>
-        <span>Edit Profile</span>
+        <span>{{ 'Edit Profile' | t }}</span>
     </button>
 
     <mat-divider></mat-divider>
@@ -196,19 +196,19 @@
 
     <button mat-menu-item (click)="goToSettings(); closeMobileMenu()">
         <mat-icon>settings</mat-icon>
-        <span>Settings</span>
+        <span>{{ 'Settings' | t }}</span>
     </button>
 
     <!-- Security -->
     <button mat-menu-item (click)="goToSecurity(); closeMobileMenu()">
         <mat-icon>shield</mat-icon>
-        <span>Security</span>
+        <span>{{ 'Security' | t }}</span>
     </button>
 
     <!-- Privacy -->
     <button mat-menu-item (click)="goToPrivacy(); closeMobileMenu()">
         <mat-icon>lock</mat-icon>
-        <span>Privacy</span>
+        <span>{{ 'Privacy' | t }}</span>
     </button>
 
     <mat-divider></mat-divider>
@@ -216,6 +216,6 @@
     <!-- Logout -->
     <button mat-menu-item (click)="logoutUser(); closeMobileMenu()" class="logout-button">
         <mat-icon>logout</mat-icon>
-        <span>Logout</span>
+        <span>{{ 'Logout' | t }}</span>
     </button>
 </mat-menu>

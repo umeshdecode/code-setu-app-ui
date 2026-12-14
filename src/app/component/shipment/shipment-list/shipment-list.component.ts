@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -10,7 +11,7 @@ import { DialogboxComponent } from '../../dialogbox/dialogbox.component';
 @Component({
   selector: 'app-shipment-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, MatDialogModule],
+  imports: [TranslatePipe, CommonModule, FormsModule, RouterModule, MatDialogModule],
   templateUrl: './shipment-list.component.html',
   styleUrls: ['./shipment-list.component.css']
 })

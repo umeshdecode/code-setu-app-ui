@@ -1,15 +1,15 @@
 <section class="vehicle-management-page">
   <header class="vehicle-management-header">
     <div>
-      <p class="eyebrow">Manage Vehicles</p>
-      <h1>Logistics Control</h1>
+      <p class="eyebrow">{{ 'Manage Vehicles' | t }}</p>
+      <h1>{{ 'Logistics Control' | t }}</h1>
     </div>
   </header>
 
   <section class="module-section">
     <div class="section-title">
       <mat-icon>apps</mat-icon>
-      <h2>Modules</h2>
+      <h2>{{ 'Modules' | t }}</h2>
     </div>
 
     <div class="module-grid">
@@ -19,7 +19,7 @@
         </span>
         <span class="card-title">{{ card.title }}</span>
         <span class="card-subtitle">{{ card.description }}</span>
-        <span class="open-link">Open</span>
+        <span class="open-link">{{ 'Open' | t }}</span>
       </a>
     </div>
   </section>
@@ -28,10 +28,10 @@
 
   <!-- Table Section -->
   <div class="flex justify-between items-center mb-6">
-    <h1 class="text-2xl font-bold text-gray-800">Vehicle Assignments</h1>
+    <h1 class="text-2xl font-bold text-gray-800">{{ 'Vehicle Assignments' | t }}</h1>
     <button (click)="addAssigne()"
       class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 shadow-sm transition">
-      Assign Driver
+      {{ 'Assign Driver' | t }}
     </button>
   </div>
 
@@ -39,11 +39,11 @@
     <table class="w-full text-left">
       <thead class="bg-gray-50 text-gray-600 uppercase text-xs font-bold border-b">
         <tr>
-          <th class="px-6 py-4">Status</th>
-          <th class="px-6 py-4">Driver Details</th>
-          <th class="px-6 py-4">Vehicle Info</th>
-          <th class="px-6 py-4">Assigned At</th>
-          <th class="px-6 py-4 text-right">Actions</th>
+          <th class="px-6 py-4">{{ 'Status' | t }}</th>
+          <th class="px-6 py-4">{{ 'Driver Details' | t }}</th>
+          <th class="px-6 py-4">{{ 'Vehicle Info' | t }}</th>
+          <th class="px-6 py-4">{{ 'Assigned At' | t }}</th>
+          <th class="px-6 py-4 text-right">{{ 'Actions' | t }}</th>
         </tr>
       </thead>
       <tbody class="divide-y divide-gray-100">
@@ -56,17 +56,17 @@
           </td>
           <td class="px-6 py-4">
             <div class="font-bold text-gray-900">{{ item.driverName }}</div>
-            <div class="text-xs text-gray-400">ID: {{ item.driverId }}</div>
+            <div class="text-xs text-gray-400">{{ 'ID: {driverId}' | t:{ driverId: item.driverId } }}</div>
           </td>
           <td class="px-6 py-4">
             <div class="font-medium text-gray-800">{{ item.registrationNumber | uppercase }}</div>
-            <div class="text-xs text-gray-400">ID: {{ item.vehicleId }}</div>
+            <div class="text-xs text-gray-400">{{ 'ID: {vehicleId}' | t:{ vehicleId: item.vehicleId } }}</div>
           </td>
           <td class="px-6 py-4 text-sm text-gray-500">
             {{ item.assignedAt | date:'medium' }}
           </td>
           <td class="px-6 py-4 text-right">
-            <button (click)="openManageDialog(item)" class="text-blue-600 hover:text-blue-800 text-sm font-bold">Manage</button>
+            <button (click)="openManageDialog(item)" class="text-blue-600 hover:text-blue-800 text-sm font-bold">{{ 'Manage' | t }}</button>
           </td>
         </tr>
       </tbody>

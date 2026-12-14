@@ -1,29 +1,29 @@
 <div class="contact-page-wrapper">
     <div class="welcome-quote">
-        <span class="quote-accent">Let's Connect</span>
-        <h1>Thanks for connecting!</h1>
-        <h3>How can we help?</h3>
+        <span class="quote-accent">{{ 'Let\'s Connect' | t }}</span>
+        <h1>{{ 'Thanks for connecting!' | t }}</h1>
+        <h3>{{ 'How can we help?' | t }}</h3>
     </div>
     <div class="contact-page-container">
 
         <!-- Left Column: Contact Form -->
         <mat-card class="contact-card form-section">
             <mat-card-header>
-                <mat-card-title>Get in Touch</mat-card-title>
-                <mat-card-subtitle>We'd love to hear from you.</mat-card-subtitle>
+                <mat-card-title>{{ 'Get in Touch' | t }}</mat-card-title>
+                <mat-card-subtitle>{{ 'We\'d love to hear from you.' | t }}</mat-card-subtitle>
             </mat-card-header>
             <mat-card-content>
                 <form class="contact-form" (ngSubmit)="sendMessage()" #contactForm="ngForm">
                     <!-- Row 1: Name + Email -->
                     <div class="form-row">
                         <mat-form-field appearance="outline">
-                            <mat-label>Full Name</mat-label>
-                            <input matInput name="fullName" placeholder="John Doe" [(ngModel)]="contact.fullName" required>
+                            <mat-label>{{ 'Full Name' | t }}</mat-label>
+                            <input matInput name="fullName" [placeholder]="'John Doe' | t" [(ngModel)]="contact.fullName" required>
                             <mat-icon matSuffix>person</mat-icon>
                         </mat-form-field>
 
                         <mat-form-field appearance="outline">
-                            <mat-label>Email Address</mat-label>
+                            <mat-label>{{ 'Email Address' | t }}</mat-label>
                             <input matInput name="email" type="email" placeholder="you@example.com" [(ngModel)]="contact.email" required>
                             <mat-icon matSuffix>email</mat-icon>
                         </mat-form-field>
@@ -32,7 +32,7 @@
                     <!-- Row 2: Mobile Number (split) -->
                     <div class="mobile-field-container">
                         <mat-form-field appearance="outline" class="mobile-code-field">
-                            <mat-label>Code</mat-label>
+                            <mat-label>{{ 'Code' | t }}</mat-label>
                             <mat-select [(ngModel)]="contact.mobileCode" name="mobileCode" required
                                 (selectionChange)="onMobileCodeChange()">
                                 <mat-option *ngFor="let c of countryCodes" [value]="c.code">
@@ -42,23 +42,23 @@
                         </mat-form-field>
 
                         <mat-form-field appearance="outline" class="mobile-number-field">
-                            <mat-label>Mobile Number</mat-label>
+                            <mat-label>{{ 'Mobile Number' | t }}</mat-label>
                             <input matInput type="tel" name="mobilenumber" [placeholder]="mobilePlaceholder"
                                 [(ngModel)]="contact.mobilenumber" (input)="onMobileInput($event)"
                                 [maxLength]="mobileDigits" inputmode="numeric" required>
                             <mat-icon matSuffix>phone</mat-icon>
-                            <mat-hint *ngIf="contact.mobilenumber && !isMobileValid">Mobile number must be {{ mobileDigits }} digits</mat-hint>
+                            <mat-hint *ngIf="contact.mobilenumber && !isMobileValid">{{ 'Mobile number must be {mobileDigits} digits' | t:{ mobileDigits: mobileDigits } }}</mat-hint>
                         </mat-form-field>
                     </div>
 
                     <!-- Row 3: Message -->
                     <mat-form-field appearance="outline">
-                        <mat-label>Message</mat-label>
+                        <mat-label>{{ 'Message' | t }}</mat-label>
                         <textarea matInput name="message" rows="3" [(ngModel)]="contact.message" required></textarea>
                     </mat-form-field>
 
                     <button mat-raised-button color="primary" class="submit-btn btn" type="submit" [disabled]="contactForm.invalid">
-                        Send Message
+                        {{ 'Send Message' | t }}
                     </button>
                 </form>
             </mat-card-content>
@@ -73,8 +73,8 @@
                     <mat-icon>location_on</mat-icon>
                 </div>
                 <mat-card-content>
-                    <h3>Our Location</h3>
-                    <p>1016, New Colony, Jewali Road, Badhra, Charkhi Dadri, Haryana - 127308</p>
+                    <h3>{{ 'Our Location' | t }}</h3>
+                    <p>{{ '1016, New Colony, Jewali Road, Badhra, Charkhi Dadri, Haryana - 127308' | t }}</p>
                 </mat-card-content>
             </mat-card>
 
@@ -84,7 +84,7 @@
                     <mat-icon>phone</mat-icon>
                 </div>
                 <mat-card-content>
-                    <h3>Call Us</h3>
+                    <h3>{{ 'Call Us' | t }}</h3>
                     <p>+91 8278279578</p>
                     <p>+91 8518813437</p>
                 </mat-card-content>
@@ -96,7 +96,7 @@
                     <mat-icon>mail</mat-icon>
                 </div>
                 <mat-card-content>
-                    <h3>Email & Support</h3>
+                    <h3>{{ 'Email & Support' | t }}</h3>
                     <p><a href="mailto:info@cargosetu.com">info@cargosetu.com</a></p>
                     <p><a href="mailto:support@cargosetu.com">support@cargosetu.com</a></p>
                 </mat-card-content>

@@ -1,66 +1,66 @@
 <div class="col-md-6 offset-md-3">
-    <h3>Create Role</h3>
+    <h3>{{ 'Create Role' | t }}</h3>
 
     <form [formGroup]="roleForm" (ngSubmit)="onSubmit()">
 
         <!-- Role Name -->
         <div class="form-group mb-3">
-            <label for="roleName">Role Name</label>
+            <label for="roleName">{{ 'Role Name' | t }}</label>
             <input type="text" id="roleName" class="form-control" formControlName="roleName"
-                placeholder="e.g. Administrator">
+                [placeholder]="'e.g. Administrator' | t">
 
-            <small class="text-muted">Display name for the role</small>
+            <small class="text-muted">{{ 'Display name for the role' | t }}</small>
 
             <div class="text-danger"
                 *ngIf="roleForm.get('roleName')?.touched && roleForm.get('roleName')?.hasError('required')">
-                Role name is required
+                {{ 'Role name is required' | t }}
             </div>
         </div>
 
         <!-- Role Code -->
         <div class="form-group mb-3">
-            <label for="code">Role Code</label>
-            <input type="text" id="code" class="form-control" formControlName="code" placeholder="e.g. ADMIN_01">
+            <label for="code">{{ 'Role Code' | t }}</label>
+            <input type="text" id="code" class="form-control" formControlName="code" [placeholder]="'e.g. ADMIN_01' | t">
 
-            <small class="text-muted">Unique role identifier</small>
+            <small class="text-muted">{{ 'Unique role identifier' | t }}</small>
 
             <div class="text-danger"
                 *ngIf="roleForm.get('code')?.touched && roleForm.get('code')?.hasError('required')">
-                Role code is required
+                {{ 'Role code is required' | t }}
             </div>
         </div>
 
         <!-- Description -->
         <div class="form-group mb-3">
-            <label for="description">Description</label>
+            <label for="description">{{ 'Description' | t }}</label>
             <textarea id="description" class="form-control" rows="3" formControlName="discription"
-                placeholder="Describe the role"></textarea>
+                [placeholder]="'Describe the role' | t"></textarea>
 
-            <small class="text-muted">Optional</small>
+            <small class="text-muted">{{ 'Optional' | t }}</small>
         </div>
 
         <!-- Scope -->
         <div class="form-group mb-3">
-            <label for="scope">Scope</label>
+            <label for="scope">{{ 'Scope' | t }}</label>
             <input type="text" id="scope" class="form-control" formControlName="scope"
-                placeholder="GLOBAL / PROJECT / USER">
+                [placeholder]="'GLOBAL / PROJECT / USER' | t">
 
-            <small class="text-muted">Defines role access scope</small>
+            <small class="text-muted">{{ 'Defines role access scope' | t }}</small>
 
             <div class="text-danger"
                 *ngIf="roleForm.get('scope')?.touched && roleForm.get('scope')?.hasError('required')">
-                Scope is required
+                {{ 'Scope is required' | t }}
             </div>
         </div>
 
         <!-- Permissions -->
         <div formGroupName="permissions" class="mb-3">
-            <label class="form-label fw-semibold">Permissions</label>
+            <label class="form-label fw-semibold">{{ 'Permissions' | t }}</label>
 
             <div class="dropdown w-100">
                 <button class="btn btn-secondary dropdown-toggle w-100 text-start" type="button"
                     data-bs-toggle="dropdown">
-                    Select Permissions
+                    {{ 'Select Permissions' | t }}
                 </button>
 
                 <div class="dropdown-menu w-100 p-3 permissions-dropdown" (click)="$event.stopPropagation()">
@@ -81,7 +81,7 @@
 
         <!-- Submit -->
         <button type="submit" class="btn btn-primary mt-2" [disabled]="roleForm.invalid">
-            Save Role
+            {{ 'Save Role' | t }}
         </button>
 
     </form>

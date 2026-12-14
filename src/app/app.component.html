@@ -2,7 +2,7 @@
   <app-nav-bar></app-nav-bar>
 
   <button mat-fab class="scroll-to-top" [class.show]="showScrollButton" (click)="scrollToTop()"
-    aria-label="Scroll to top">
+    [attr.aria-label]="'Scroll to top' | t">
     <mat-icon>arrow_upward</mat-icon>
   </button>
 
@@ -21,7 +21,7 @@
 
     <aside class="admin-sidebar" [class.collapsed]="isSidebarCollapsed">
       <div class="sidebar-brand">
-        <img [src]="companyLogo || 'assets/images/APP_Icon.png'" alt="Logo" class="sidebar-logo">
+        <img [src]="companyLogo || 'assets/images/APP_Icon.png'" [alt]="'Logo' | t" class="sidebar-logo">
         <span class="sidebar-brand-name" *ngIf="!isSidebarCollapsed">{{ companyLogo ? (companyName || 'CargoSetu Pvt.') : 'CargoSetu Pvt.' }}</span>
       </div>
 

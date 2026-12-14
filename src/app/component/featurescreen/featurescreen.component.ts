@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -14,7 +15,7 @@ interface Feature {
 @Component({
   selector: 'app-featurescreen',
   standalone:true,
-  imports:[CommonModule,
+  imports:[TranslatePipe, CommonModule,
     MatButtonModule,
     MatFormFieldModule,
   ],

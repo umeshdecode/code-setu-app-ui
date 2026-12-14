@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
@@ -10,7 +11,7 @@ import { VehicleLocationService } from 'src/app/services/vehicle-location.servic
 @Component({
   selector: 'app-driver-location',
   standalone: true,
-  imports: [GoogleMapsModule, CommonModule, MatIconModule],
+  imports: [TranslatePipe, GoogleMapsModule, CommonModule, MatIconModule],
   templateUrl: './driver-location.component.html',
   styleUrls: ['./driver-location.component.css']
 })

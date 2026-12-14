@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -19,7 +20,7 @@ const NEXT_STATUSES: { [key: string]: ManifestStatus[] } = {
 @Component({
   selector: 'app-trip-manifest',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TripCapacityCardComponent],
+  imports: [TranslatePipe, CommonModule, FormsModule, RouterModule, TripCapacityCardComponent],
   templateUrl: './trip-manifest.component.html',
   styleUrls: ['./trip-manifest.component.css']
 })

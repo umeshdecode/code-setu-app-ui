@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy, Component, ElementRef, EventEmitter, Input, OnChanges, OnDestroy, OnInit, Output
@@ -20,7 +21,7 @@ export interface RouteMapMarker {
 @Component({
   selector: 'app-trip-route-map',
   standalone: true,
-  imports: [CommonModule, GoogleMapsModule],
+  imports: [TranslatePipe, CommonModule, GoogleMapsModule],
   templateUrl: './trip-route-map.component.html',
   styleUrls: ['./trip-route-map.component.css'],
   changeDetection: ChangeDetectionStrategy.OnPush,

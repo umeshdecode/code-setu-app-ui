@@ -19,14 +19,14 @@
       [selected]="trip?.vehicleTypeCategory"
       (selectionChange)="setVehicleType($event)">
     </app-vehicle-type-picker>
-    <p class="updating-hint" *ngIf="isUpdatingVehicleType">Updating...</p>
+    <p class="updating-hint" *ngIf="isUpdatingVehicleType">{{ 'Updating...' | t }}</p>
   </div>
 
   <ng-container *ngIf="capacityKnown; else notInitialized">
     <div class="capacity-bar-row">
       <div class="capacity-bar-label">
-        <span>Weight</span>
-        <span>{{ weightUsedKg }} / {{ trip?.totalWeightKg }} kg ({{ weightUsedPct }}%)</span>
+        <span>{{ 'Weight' | t }}</span>
+        <span>{{ '{weightUsedKg} / {totalWeightKg} kg ({weightUsedPct}%)' | t:{ weightUsedKg: weightUsedKg, totalWeightKg: (trip?.totalWeightKg), weightUsedPct: weightUsedPct } }}</span>
       </div>
       <div class="capacity-bar-track">
         <div class="capacity-bar-fill" [style.width.%]="weightUsedPct"></div>
@@ -35,8 +35,8 @@
 
     <div class="capacity-bar-row">
       <div class="capacity-bar-label">
-        <span>Volume</span>
-        <span>{{ volumeUsedCbm }} / {{ trip?.totalVolumeCbm }} cbm ({{ volumeUsedPct }}%)</span>
+        <span>{{ 'Volume' | t }}</span>
+        <span>{{ '{volumeUsedCbm} / {totalVolumeCbm} cbm ({volumeUsedPct}%)' | t:{ volumeUsedCbm: volumeUsedCbm, totalVolumeCbm: (trip?.totalVolumeCbm), volumeUsedPct: volumeUsedPct } }}</span>
       </div>
       <div class="capacity-bar-track">
         <div class="capacity-bar-fill" [style.width.%]="volumeUsedPct"></div>
@@ -50,7 +50,7 @@
   </ng-container>
 
   <ng-template #notInitialized>
-    <p class="no-capacity-msg">Capacity has not been initialized for this trip yet.</p>
+    <p class="no-capacity-msg">{{ 'Capacity has not been initialized for this trip yet.' | t }}</p>
     <p class="api-message error" *ngIf="initError">{{ initError }}</p>
     <button type="button" class="init-btn" [disabled]="isInitializing" (click)="initializeCapacity()">
       <span class="material-icons">tune</span>

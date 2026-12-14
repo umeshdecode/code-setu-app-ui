@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -15,7 +16,7 @@ const ACTIVE_STATUSES = new Set([
 @Component({
   selector: 'app-active-trips',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, TripCapacityCardComponent],
+  imports: [TranslatePipe, CommonModule, FormsModule, RouterModule, TripCapacityCardComponent],
   templateUrl: './active-trips.component.html',
   styleUrls: ['./active-trips.component.css']
 })

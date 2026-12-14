@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -11,7 +12,7 @@ import { LoaderComponent } from '../loader/loader.component';
 @Component({
   selector: 'app-assignment',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, LoaderComponent],
+  imports: [TranslatePipe, CommonModule, FormsModule, RouterModule, LoaderComponent],
   templateUrl: './assignment.component.html',
   styleUrls: ['./assignment.component.css']
 })

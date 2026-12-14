@@ -1,7 +1,7 @@
 <div class="manifest-page">
   <div class="page-header">
     <div>
-      <h1>Trip Manifest</h1>
+      <h1>{{ 'Trip Manifest' | t }}</h1>
       <p class="page-subtitle" *ngIf="trip">
         {{ trip.tripNumber || ('Trip #' + trip.tripId) }}
         <span *ngIf="trip.sourceCity || trip.destinationCity">
@@ -10,7 +10,7 @@
       </p>
     </div>
     <a class="back-link" [routerLink]="['/trips', tripId, 'matching-loads']">
-      <span class="material-icons">search</span> View Matching Loads
+      <span class="material-icons">search</span> {{ 'View Matching Loads' | t }}
     </a>
   </div>
 
@@ -19,11 +19,11 @@
   <div class="api-message error" *ngIf="loadError">{{ loadError }}</div>
 
   <div class="loading-state" *ngIf="isLoading">
-    <span class="material-icons spin">autorenew</span> Loading manifest...
+    <span class="material-icons spin">autorenew</span> {{ 'Loading manifest...' | t }}
   </div>
 
   <div class="empty-state" *ngIf="!isLoading && entries.length === 0 && !loadError">
-    No shipments have been added to this trip's manifest yet.
+    {{ 'No shipments have been added to this trip\'s manifest yet.' | t }}
   </div>
 
   <div class="table-wrapper" *ngIf="!isLoading && entries.length > 0">
@@ -31,12 +31,12 @@
       <thead>
         <tr>
           <th>#</th>
-          <th>Route</th>
-          <th>Cargo Type</th>
-          <th>Allocated Weight</th>
-          <th>Allocated Volume</th>
-          <th>Status</th>
-          <th>Actions</th>
+          <th>{{ 'Route' | t }}</th>
+          <th>{{ 'Cargo Type' | t }}</th>
+          <th>{{ 'Allocated Weight' | t }}</th>
+          <th>{{ 'Allocated Volume' | t }}</th>
+          <th>{{ 'Status' | t }}</th>
+          <th>{{ 'Actions' | t }}</th>
         </tr>
       </thead>
       <tbody>
@@ -67,7 +67,7 @@
               <button type="button" class="manifest-btn manifest-btn-danger"
                       [disabled]="entry.tripShipmentId == null || rowBusy[entry.tripShipmentId!] || entry.manifestStatus === 'CANCELLED' || entry.manifestStatus === 'DELIVERED'"
                       (click)="cancelEntry(entry)">
-                Cancel
+                {{ 'Cancel' | t }}
               </button>
             </div>
           </td>

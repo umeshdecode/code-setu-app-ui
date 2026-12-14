@@ -8,9 +8,9 @@
         <span class="material-icons">business</span>
       </div>
       <div class="header-titles">
-        <h1>Company</h1>
-        <p *ngIf="hasCompany && !showForm">Manage your organisation profile</p>
-        <p *ngIf="!hasCompany && !showForm">Set up your organisation to get started</p>
+        <h1>{{ 'Company' | t }}</h1>
+        <p *ngIf="hasCompany && !showForm">{{ 'Manage your organisation profile' | t }}</p>
+        <p *ngIf="!hasCompany && !showForm">{{ 'Set up your organisation to get started' | t }}</p>
         <p *ngIf="showForm">{{ isEditMode ? 'Update your organisation details' : 'Tell us about your organisation' }}</p>
       </div>
     </div>
@@ -18,14 +18,14 @@
     <div class="header-right">
       <div class="banner-actions" *ngIf="hasCompany && !showForm && !isLoading">
         <button class="btn-outline" (click)="editCompany(currentCompany)">
-          <span class="material-icons">edit</span> Edit Company
+          <span class="material-icons">edit</span> {{ 'Edit Company' | t }}
         </button>
         <button class="btn-danger-outline" (click)="deleteCompany(currentCompany.companyId)">
-          <span class="material-icons">delete_outline</span> Request to Delete
+          <span class="material-icons">delete_outline</span> {{ 'Request to Delete' | t }}
         </button>
       </div>
       <a routerLink="/" class="back-home-link">
-        <i class="fas fa-arrow-left"></i> Back to Home
+        <i class="fas fa-arrow-left"></i> {{ 'Back to Home' | t }}
       </a>
     </div>
   </div>
@@ -35,11 +35,11 @@
   <div class="deletion-notice" *ngIf="deletionNotice">
     <span class="material-icons">schedule</span>
     <div class="deletion-notice-text">
-      <strong>Company Deletion Pending</strong>
+      <strong>{{ 'Company Deletion Pending' | t }}</strong>
       <p>{{ deletionNotice }}</p>
-      <p class="deletion-notice-window">Deletion request successful. This company profile and its entire data history will be permanently erased in  <strong>3 days</strong>.</p>
+      <p class="deletion-notice-window">{{ 'Deletion request successful. This company profile and its entire data history will be permanently erased in' | t }}  <strong>{{ '3 days' | t }}</strong>.</p>
     </div>
-    <button type="button" class="deletion-notice-close" (click)="dismissDeletionNotice()" title="Dismiss">
+    <button type="button" class="deletion-notice-close" (click)="dismissDeletionNotice()" [title]="'Dismiss' | t">
       <span class="material-icons">close</span>
     </button>
   </div>
@@ -50,18 +50,18 @@
     <div class="empty-icon">
       <span class="material-icons">domain_add</span>
     </div>
-    <h2>Create Your Company</h2>
-    <p>Your company isn't set up yet. Create your company profile to start managing shipments, customers and operations.</p>
+    <h2>{{ 'Create Your Company' | t }}</h2>
+    <p>{{ 'Your company isn\'t set up yet. Create your company profile to start managing shipments, customers and operations.' | t }}</p>
     <button class="btn-primary btn-lg" (click)="openCreateForm()">
       <span class="material-icons">add_business</span>
-      Create Your Company
+      {{ 'Create Your Company' | t }}
     </button>
   </div>
 
   <!-- Loading state -->
   <div class="loading-state" *ngIf="isLoading">
     <div class="spinner"></div>
-    <p>Loading company details...</p>
+    <p>{{ 'Loading company details...' | t }}</p>
   </div>
 
   <!-- ============================================================
@@ -72,7 +72,7 @@
     <div class="profile-card">
       <div class="profile-head">
         <div class="company-logo">
-          <img *ngIf="getCompanyLogoUrl(currentCompany); else noLogo" [src]="getCompanyLogoUrl(currentCompany)" alt="Company Logo" class="profile-logo-img">
+          <img *ngIf="getCompanyLogoUrl(currentCompany); else noLogo" [src]="getCompanyLogoUrl(currentCompany)" [alt]="'Company Logo' | t" class="profile-logo-img">
           <ng-template #noLogo>
             <span>{{ (currentCompany.companyName || 'C') | slice:0:1 }}</span>
           </ng-template>
@@ -111,47 +111,47 @@
       <!-- Details Grid -->
       <div class="details-grid">
         <div class="detail-item" *ngIf="currentCompany.companyEmail">
-          <span class="detail-label">Company Email</span>
+          <span class="detail-label">{{ 'Company Email' | t }}</span>
           <span class="detail-value">{{ currentCompany.companyEmail }}</span>
         </div>
         <div class="detail-item" *ngIf="currentCompany.contactNo2">
-          <span class="detail-label">Alternate Contact</span>
+          <span class="detail-label">{{ 'Alternate Contact' | t }}</span>
           <span class="detail-value">{{ currentCompany.contactNo2 }}</span>
         </div>
         <div class="detail-item" *ngIf="currentCompany.landlineNo">
-          <span class="detail-label">Landline</span>
+          <span class="detail-label">{{ 'Landline' | t }}</span>
           <span class="detail-value">{{ currentCompany.landlineNo }}</span>
         </div>
         <div class="detail-item" *ngIf="currentCompany.tollFreeNumber">
-          <span class="detail-label">Toll Free</span>
+          <span class="detail-label">{{ 'Toll Free' | t }}</span>
           <span class="detail-value">{{ currentCompany.tollFreeNumber }}</span>
         </div>
         <div class="detail-item" *ngIf="currentCompany.address">
-          <span class="detail-label">Address</span>
+          <span class="detail-label">{{ 'Address' | t }}</span>
           <span class="detail-value">{{ currentCompany.address }}</span>
         </div>
         <div class="detail-item" *ngIf="currentCompany.city">
-          <span class="detail-label">City</span>
+          <span class="detail-label">{{ 'City' | t }}</span>
           <span class="detail-value">{{ currentCompany.city }}</span>
         </div>
         <div class="detail-item" *ngIf="currentCompany.state">
-          <span class="detail-label">State</span>
+          <span class="detail-label">{{ 'State' | t }}</span>
           <span class="detail-value">{{ currentCompany.state }}</span>
         </div>
         <div class="detail-item" *ngIf="currentCompany.country">
-          <span class="detail-label">Country</span>
+          <span class="detail-label">{{ 'Country' | t }}</span>
           <span class="detail-value">{{ currentCompany.country }}</span>
         </div>
         <div class="detail-item" *ngIf="currentCompany.panNumber">
-          <span class="detail-label">PAN Number</span>
+          <span class="detail-label">{{ 'PAN Number' | t }}</span>
           <span class="detail-value">{{ currentCompany.panNumber }}</span>
         </div>
         <div class="detail-item" *ngIf="currentCompany.gstNumber">
-          <span class="detail-label">GST Number</span>
+          <span class="detail-label">{{ 'GST Number' | t }}</span>
           <span class="detail-value">{{ currentCompany.gstNumber }}</span>
         </div>
         <div class="detail-item" *ngIf="currentCompany.isActive !== undefined && currentCompany.isActive !== null">
-          <span class="detail-label">Status</span>
+          <span class="detail-label">{{ 'Status' | t }}</span>
           <span class="detail-value status-text" [class.text-active]="currentCompany.isActive" [class.text-inactive]="!currentCompany.isActive">
             {{ currentCompany.isActive ? 'Active' : 'Inactive' }}
           </span>
@@ -161,13 +161,13 @@
       <!-- Action Buttons -->
       <div class="profile-actions">
         <button class="btn-primary" (click)="editCompany(currentCompany)">
-          <span class="material-icons">edit</span> Edit Company
+          <span class="material-icons">edit</span> {{ 'Edit Company' | t }}
         </button>
         <button class="btn-primary" (click)="goToPlanSelection(currentCompany.companyId)">
-          <span class="material-icons">payments</span> Manage Plan
+          <span class="material-icons">payments</span> {{ 'Manage Plan' | t }}
         </button>
         <button class="btn-danger-outline" (click)="deleteCompany(currentCompany.companyId)">
-          <span class="material-icons">delete_outline</span> Request to Delete
+          <span class="material-icons">delete_outline</span> {{ 'Request to Delete' | t }}
         </button>
       </div>
     </div>
@@ -188,24 +188,24 @@
       <div class="form-grid">
         <!-- Row 1 -->
         <div class="form-group">
-          <label>Company Name *</label>
-          <input type="text" formControlName="companyName" placeholder="Enter company name">
+          <label>{{ 'Company Name *' | t }}</label>
+          <input type="text" formControlName="companyName" [placeholder]="'Enter company name' | t">
           <span class="validation-error" *ngIf="companyForm.get('companyName')?.invalid && companyForm.get('companyName')?.touched">
-            Company name is required
+            {{ 'Company name is required' | t }}
           </span>
         </div>
 
         <div class="form-group">
-          <label>Email *</label>
+          <label>{{ 'Email *' | t }}</label>
           <input type="email" formControlName="companyEmail" placeholder="company@example.com">
           <span class="validation-error" *ngIf="companyForm.get('companyEmail')?.invalid && companyForm.get('companyEmail')?.touched">
-            <span *ngIf="companyForm.get('companyEmail')?.errors?.['required']">Email is required</span>
-            <span *ngIf="companyForm.get('companyEmail')?.errors?.['email']">Enter a valid email address</span>
+            <span *ngIf="companyForm.get('companyEmail')?.errors?.['required']">{{ 'Email is required' | t }}</span>
+            <span *ngIf="companyForm.get('companyEmail')?.errors?.['email']">{{ 'Enter a valid email address' | t }}</span>
           </span>
         </div>
 
         <div class="form-group">
-          <label>WhatsApp Number *</label>
+          <label>{{ 'WhatsApp Number *' | t }}</label>
           <div class="mobile-split-group">
             <select class="code-select" formControlName="whatsappCode">
               <option *ngFor="let c of countryCodes" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
@@ -215,13 +215,13 @@
               (input)="onPhoneInput('whatsapp', $event)">
           </div>
           <span class="validation-error" *ngIf="(companyForm.get('whatsappNumber')?.invalid || companyForm.get('whatsappCode')?.invalid) && companyForm.get('whatsappNumber')?.touched">
-            Enter a valid {{ digitsOf('whatsapp') }}-digit mobile number
+            {{ 'Enter a valid {digitsOf}-digit mobile number' | t:{ digitsOf: digitsOf('whatsapp') } }}
           </span>
         </div>
 
         <!-- Row 2 -->
         <div class="form-group">
-          <label>Contact No 1 *</label>
+          <label>{{ 'Contact No 1 *' | t }}</label>
           <div class="mobile-split-group">
             <select class="code-select" formControlName="contactNo1Code">
               <option *ngFor="let c of countryCodes" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
@@ -232,16 +232,16 @@
           </div>
           <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; font-size: 0.85rem; cursor: pointer; margin-top: 6px;">
             <input #sameAs1 type="checkbox" style="width: auto; height: auto;" (change)="copyWhatsAppTo('contactNo1', $event)">
-            Same as WhatsApp
+            {{ 'Same as WhatsApp' | t }}
           </label>
           <span class="validation-error" *ngIf="(companyForm.get('contactNo1Number')?.invalid || companyForm.get('contactNo1Code')?.invalid) && companyForm.get('contactNo1Number')?.touched">
-            <span *ngIf="companyForm.get('contactNo1Number')?.errors?.['required']">Contact number is required</span>
-            <span *ngIf="companyForm.get('contactNo1Number')?.errors?.['pattern']">Enter a valid {{ digitsOf('contactNo1') }}-digit mobile number</span>
+            <span *ngIf="companyForm.get('contactNo1Number')?.errors?.['required']">{{ 'Contact number is required' | t }}</span>
+            <span *ngIf="companyForm.get('contactNo1Number')?.errors?.['pattern']">{{ 'Enter a valid {digitsOf}-digit mobile number' | t:{ digitsOf: digitsOf('contactNo1') } }}</span>
           </span>
         </div>
 
         <div class="form-group">
-          <label>Contact No 2</label>
+          <label>{{ 'Contact No 2' | t }}</label>
           <div class="mobile-split-group">
             <select class="code-select" formControlName="contactNo2Code">
               <option *ngFor="let c of countryCodes" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
@@ -252,49 +252,49 @@
           </div>
           <label style="display: flex; align-items: center; gap: 6px; font-weight: normal; font-size: 0.85rem; cursor: pointer; margin-top: 6px;">
             <input #sameAs2 type="checkbox" style="width: auto; height: auto;" (change)="copyWhatsAppTo('contactNo2', $event)">
-            Same as WhatsApp
+            {{ 'Same as WhatsApp' | t }}
           </label>
           <span class="validation-error" *ngIf="(companyForm.get('contactNo2Number')?.invalid || companyForm.get('contactNo2Code')?.invalid) && companyForm.get('contactNo2Number')?.touched">
-            Enter a valid {{ digitsOf('contactNo2') }}-digit mobile number
+            {{ 'Enter a valid {digitsOf}-digit mobile number' | t:{ digitsOf: digitsOf('contactNo2') } }}
           </span>
         </div>
 
         <div class="form-group">
-          <label>Landline</label>
-          <input type="text" formControlName="landlineNo" placeholder="Landline number">
+          <label>{{ 'Landline' | t }}</label>
+          <input type="text" formControlName="landlineNo" [placeholder]="'Landline number' | t">
         </div>
 
         <!-- Row 3 -->
         <div class="form-group">
-          <label>Toll Free</label>
-          <input type="text" formControlName="tollFreeNumber" placeholder="1800-XXX-XXXX">
+          <label>{{ 'Toll Free' | t }}</label>
+          <input type="text" formControlName="tollFreeNumber" [placeholder]="'1800-XXX-XXXX' | t">
         </div>
 
         <div class="form-group">
-          <label>PAN Number *</label>
-          <input type="text" formControlName="panNumber" placeholder="ABCDE1234F" (input)="toUpperCase('panNumber', $event)">
+          <label>{{ 'PAN Number *' | t }}</label>
+          <input type="text" formControlName="panNumber" [placeholder]="'ABCDE1234F' | t" (input)="toUpperCase('panNumber', $event)">
           <span class="validation-error" *ngIf="companyForm.get('panNumber')?.invalid && companyForm.get('panNumber')?.touched">
-            Enter a valid PAN number (e.g., ABCDE1234F)
+            {{ 'Enter a valid PAN number (e.g., ABCDE1234F)' | t }}
           </span>
         </div>
 
         <div class="form-group">
-          <label>GST Number *</label>
-          <input type="text" formControlName="gstNumber" placeholder="GST number" (input)="toUpperCase('gstNumber', $event)">
+          <label>{{ 'GST Number *' | t }}</label>
+          <input type="text" formControlName="gstNumber" [placeholder]="'GST number' | t" (input)="toUpperCase('gstNumber', $event)">
           <span class="validation-error" *ngIf="companyForm.get('gstNumber')?.invalid && companyForm.get('gstNumber')?.touched">
-            Enter a valid GST number
+            {{ 'Enter a valid GST number' | t }}
           </span>
         </div>
 
         <!-- Row 4 - Location -->
         <div class="form-group">
-          <label>Address *</label>
-          <input type="text" formControlName="address" placeholder="Full address">
+          <label>{{ 'Address *' | t }}</label>
+          <input type="text" formControlName="address" [placeholder]="'Full address' | t">
         </div>
 
         <div class="form-group city-autocomplete-group">
-          <label>City *</label>
-          <input type="text" formControlName="city" placeholder="City" autocomplete="off"
+          <label>{{ 'City *' | t }}</label>
+          <input type="text" formControlName="city" [placeholder]="'City' | t" autocomplete="off"
             (blur)="hideCitySuggestionsSoon()">
           <div class="autocomplete-results" *ngIf="citySuggestions.length > 0">
             <div class="autocomplete-item" *ngFor="let place of citySuggestions" (mousedown)="selectCity(place)">
@@ -305,19 +305,19 @@
         </div>
 
         <div class="form-group">
-          <label>State *</label>
-          <input type="text" formControlName="state" placeholder="State">
+          <label>{{ 'State *' | t }}</label>
+          <input type="text" formControlName="state" [placeholder]="'State' | t">
         </div>
 
         <!-- Row 5 -->
         <div class="form-group">
-          <label>Country *</label>
-          <input type="text" formControlName="country" placeholder="Country">
+          <label>{{ 'Country *' | t }}</label>
+          <input type="text" formControlName="country" [placeholder]="'Country' | t">
         </div>
 
 
         <div class="form-group">
-          <label>Website</label>
+          <label>{{ 'Website' | t }}</label>
           <input type="url" formControlName="website" placeholder="https://cargosetu.com">
         </div>
 
@@ -361,7 +361,7 @@
         </div>
 
         <div class="form-group">
-          <label>Asset Type *</label>
+          <label>{{ 'Asset Type *' | t }}</label>
           <select formControlName="assetType" (change)="checkAndAutoAddAsset()">
             <option *ngFor="let type of assetTypes" [value]="type">
               {{ type }}
@@ -370,7 +370,7 @@
         </div>
 
         <div class="form-group">
-          <label>Asset File</label>
+          <label>{{ 'Asset File' | t }}</label>
           <label class="file-upload-box">
             <span class="material-icons">upload_file</span>
             <span>{{ selectedAssetFileName || 'Choose asset file' }}</span>
@@ -381,14 +381,14 @@
 
       <!-- Added Assets List -->
       <div class="added-assets-wrapper" *ngIf="addedAssets.length > 0">
-        <h3>Added Assets List</h3>
+        <h3>{{ 'Added Assets List' | t }}</h3>
         <div class="added-assets-list">
           <div class="added-asset-item" *ngFor="let asset of addedAssets; let i = index">
             <div class="asset-details">
               <span class="asset-badge">{{ asset.assetType }}</span>
               <span class="asset-filename">{{ asset.fileName }}</span>
             </div>
-            <button type="button" class="remove-asset-btn" (click)="removeAssetFromList(i)" title="Remove Asset">
+            <button type="button" class="remove-asset-btn" (click)="removeAssetFromList(i)" [title]="'Remove Asset' | t">
               <span class="material-icons">delete</span>
             </button>
           </div>
@@ -397,7 +397,7 @@
 
       <div class="form-action">
         <button class="cancel-btn" type="button" (click)="cancelForm()">
-          Cancel
+          {{ 'Cancel' | t }}
         </button>
         <button class="save-btn" type="submit" [disabled]="companyForm.invalid">
           {{ isEditMode ? 'Update Company' : 'Create Company' }}
@@ -411,16 +411,16 @@
 <!-- Confirm delete dialog -->
 <ng-template #confirmDialog>
   <div class="confirm-dialog">
-    <h2 mat-dialog-title>Request to Delete Company</h2>
+    <h2 mat-dialog-title>{{ 'Request to Delete Company' | t }}</h2>
     <mat-dialog-content>
       <div class="confirm-warning">
         <span class="material-icons">warning_amber</span>
-        <p>Are you sure you want to request deletion of <strong>{{ currentCompany?.companyName }}</strong>? This action cannot be undone.</p>
+        <p>{{ 'Are you sure you want to request deletion of' | t }} <strong>{{ currentCompany?.companyName }}</strong>{{ '? This action cannot be undone.' | t }}</p>
       </div>
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-button [mat-dialog-close]="false">Cancel</button>
-      <button mat-raised-button color="warn" [mat-dialog-close]="true">Delete</button>
+      <button mat-button [mat-dialog-close]="false">{{ 'Cancel' | t }}</button>
+      <button mat-raised-button color="warn" [mat-dialog-close]="true">{{ 'Delete' | t }}</button>
     </mat-dialog-actions>
   </div>
 </ng-template>

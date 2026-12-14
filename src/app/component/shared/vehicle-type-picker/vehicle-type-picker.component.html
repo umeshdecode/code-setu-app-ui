@@ -4,8 +4,8 @@
       <div class="vt-icon-container">
         <i class="material-icons">block</i>
       </div>
-      <span class="vt-label">Any</span>
-      <span class="vt-sub">Not specified</span>
+      <span class="vt-label">{{ 'Any' | t }}</span>
+      <span class="vt-sub">{{ 'Not specified' | t }}</span>
       <i class="material-icons vt-check" *ngIf="!selected">check_circle</i>
     </div>
 
@@ -14,7 +14,7 @@
         <i class="material-icons">{{ type.icon }}</i>
       </div>
       <span class="vt-label">{{ type.label }}</span>
-      <span class="vt-sub">{{ type.minTon }}-{{ type.maxTon }} Ton</span>
+      <span class="vt-sub">{{ '{minTon}-{maxTon} Ton' | t:{ minTon: type.minTon, maxTon: type.maxTon } }}</span>
       <i class="material-icons vt-check" *ngIf="selected === type.code">check_circle</i>
     </div>
   </div>

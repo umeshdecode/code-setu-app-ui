@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -26,7 +27,7 @@ interface PaymentDetails {
   selector: 'app-planscreen',
   templateUrl: './planscreen.component.html',
   standalone:true,
-  imports: [
+  imports: [TranslatePipe, 
     CommonModule, 
     MatCardModule, 
     MatIconModule, 

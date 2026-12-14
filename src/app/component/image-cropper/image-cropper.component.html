@@ -3,7 +3,7 @@
         <div class="cropper-header">
             <h5 class="cropper-title">
                 <i class="bi bi-crop"></i>
-                Crop Your Photo
+                {{ 'Crop Your Photo' | t }}
             </h5>
             <button type="button" class="btn-close-modal" (click)="cancel()">
                 <i class="bi bi-x-lg"></i>
@@ -25,18 +25,18 @@
 
             <div class="cropper-instructions">
                 <i class="bi bi-info-circle"></i>
-                <span>Drag to reposition, scroll to zoom</span>
+                <span>{{ 'Drag to reposition, scroll to zoom' | t }}</span>
             </div>
         </div>
 
         <div class="cropper-footer">
             <button type="button" class="btn btn-cancel" (click)="cancel()">
                 <i class="bi bi-x-circle"></i>
-                Cancel
+                {{ 'Cancel' | t }}
             </button>
             <button type="button" class="btn btn-confirm" (click)="confirmCrop()">
                 <i class="bi bi-check-circle"></i>
-                Apply Crop
+                {{ 'Apply Crop' | t }}
             </button>
         </div>
     </div>

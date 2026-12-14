@@ -14,8 +14,8 @@
         </div>
 
         <div>
-          <h1>Roles Management</h1>
-          <p class="sub-title">Create, update and manage roles</p>
+          <h1>{{ 'Roles Management' | t }}</h1>
+          <p class="sub-title">{{ 'Create, update and manage roles' | t }}</p>
         </div>
       </div>
 
@@ -46,22 +46,22 @@
       <div class="form-grid">
 
         <div class="form-group">
-          <label>Role Code *</label>
+          <label>{{ 'Role Code *' | t }}</label>
           <input type="text" formControlName="code">
         </div>
 
         <div class="form-group">
-          <label>Role Name *</label>
+          <label>{{ 'Role Name *' | t }}</label>
           <input type="text" formControlName="roleName">
         </div>
 
         <div class="form-group">
-          <label>Scope *</label>
+          <label>{{ 'Scope *' | t }}</label>
           <input type="text" formControlName="scope">
         </div>
 
         <div class="form-group full-width">
-          <label>Description</label>
+          <label>{{ 'Description' | t }}</label>
           <input type="text" formControlName="discription">
         </div>
 
@@ -72,11 +72,11 @@
 
         <div class="permission-head">
 
-          <h3>Permissions</h3>
+          <h3>{{ 'Permissions' | t }}</h3>
 
           <label class="master-check">
             <input type="checkbox" (change)="toggleAllPermissions($event)">
-            Select All
+            {{ 'Select All' | t }}
           </label>
 
         </div>
@@ -117,7 +117,7 @@
         </button>
 
         <button type="button" class="cancel-btn" (click)="cancelForm()">
-          Cancel
+          {{ 'Cancel' | t }}
         </button>
 
       </div>
@@ -133,12 +133,12 @@
 
     <div class="card-header">
 
-      <h2>Roles List</h2>
+      <h2>{{ 'Roles List' | t }}</h2>
 
       <div class="search-box">
         <span class="material-icons">search</span>
 
-        <input type="text" [(ngModel)]="searchText" (ngModelChange)="onSearchChange()" placeholder="Search role...">
+        <input type="text" [(ngModel)]="searchText" (ngModelChange)="onSearchChange()" [placeholder]="'Search role...' | t">
       </div>
 
     </div>
@@ -149,11 +149,11 @@
 
         <thead>
           <tr>
-            <th>ROLE</th>
-            <th>CODE</th>
-            <th>SCOPE</th>
-            <th>PERMISSIONS</th>
-            <th>ACTION</th>
+            <th>{{ 'ROLE' | t }}</th>
+            <th>{{ 'CODE' | t }}</th>
+            <th>{{ 'SCOPE' | t }}</th>
+            <th>{{ 'PERMISSIONS' | t }}</th>
+            <th>{{ 'ACTION' | t }}</th>
           </tr>
         </thead>
 
@@ -191,7 +191,7 @@
 
           <tr *ngIf="filteredRoleList.length === 0">
             <td colspan="5" class="empty-row">
-              No roles found
+              {{ 'No roles found' | t }}
             </td>
           </tr>
 

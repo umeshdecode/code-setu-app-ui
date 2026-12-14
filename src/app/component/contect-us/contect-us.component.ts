@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatCardModule } from '@angular/material/card';
@@ -15,7 +16,7 @@ import { ShowpopupService } from 'src/app/services/showpopup.service';
   selector: 'app-contect-us',
   standalone: true, 
   templateUrl: './contect-us.component.html',
-  imports: [
+  imports: [TranslatePipe, 
     CommonModule, 
     MatCardModule, 
     MatIconModule, 

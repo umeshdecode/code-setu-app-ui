@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import {
@@ -13,7 +14,7 @@ import { VehicleTypePickerComponent } from '../../shared/vehicle-type-picker/veh
 @Component({
   selector: 'app-post-shipment',
   standalone: true,
-  imports: [CommonModule, FormsModule, ReactiveFormsModule, RouterModule, VehicleTypePickerComponent],
+  imports: [TranslatePipe, CommonModule, FormsModule, ReactiveFormsModule, RouterModule, VehicleTypePickerComponent],
   templateUrl: './post-shipment.component.html',
   styleUrls: ['./post-shipment.component.css']
 })

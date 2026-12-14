@@ -1,7 +1,7 @@
 <!-- Customer type -->
 <div class="cp-section">
   <div class="cp-head">
-    <h3 class="step-section-title">Customer Type</h3>
+    <h3 class="step-section-title">{{ 'Customer Type' | t }}</h3>
     <span class="cp-code" *ngIf="model.customerCode">{{ model.customerCode }}</span>
   </div>
   <div class="cp-chips">
@@ -9,30 +9,30 @@
       [class.selected]="model.customerType === t.code" (click)="selectType(t.code)" [title]="t.description || ''">
       {{ t.label }}
     </button>
-    <span class="cp-muted" *ngIf="!list(L.CUSTOMER_TYPE).length">Loading…</span>
+    <span class="cp-muted" *ngIf="!list(L.CUSTOMER_TYPE).length">{{ 'Loading…' | t }}</span>
   </div>
   <label class="cp-toggle" *ngIf="shiftingOptional">
     <input type="checkbox" [name]="idPrefix + 'WithShifting'" [(ngModel)]="model.withShifting">
-    Add a shifting job <span class="cp-muted">(turn off for freight-only customers)</span>
+    {{ 'Add a shifting job' | t }} <span class="cp-muted">{{ '(turn off for freight-only customers)' | t }}</span>
   </label>
 </div>
 
 <!-- Business details -->
 <div class="cp-section" *ngIf="isBusiness">
-  <h3 class="step-section-title">Business Details</h3>
+  <h3 class="step-section-title">{{ 'Business Details' | t }}</h3>
   <div class="form-grid">
     <div class="form-field">
-      <label>Business / legal name <span class="req">*</span></label>
-      <input [name]="idPrefix + 'LegalName'" placeholder="As on GST certificate" [(ngModel)]="model.legalName">
+      <label>{{ 'Business / legal name' | t }} <span class="req">*</span></label>
+      <input [name]="idPrefix + 'LegalName'" [placeholder]="'As on GST certificate' | t" [(ngModel)]="model.legalName">
     </div>
     <div class="form-field">
       <label>GSTIN</label>
-      <input [name]="idPrefix + 'Gstin'" maxlength="15" placeholder="24ABCDE1234F1Z5" [ngModel]="model.gstin"
+      <input [name]="idPrefix + 'Gstin'" maxlength="15" [placeholder]="'24ABCDE1234F1Z5' | t" [ngModel]="model.gstin"
         (ngModelChange)="onGstinChange($event)">
     </div>
     <div class="form-field">
       <label>PAN</label>
-      <input [name]="idPrefix + 'Pan'" maxlength="10" placeholder="Filled from GSTIN" [(ngModel)]="model.pan"
+      <input [name]="idPrefix + 'Pan'" maxlength="10" [placeholder]="'Filled from GSTIN' | t" [(ngModel)]="model.pan"
         (ngModelChange)="model.pan = ($event || '').toUpperCase()">
     </div>
   </div>
@@ -40,55 +40,63 @@
 
 <!-- Billing & terms -->
 <div class="cp-section">
-  <h3 class="step-section-title">Billing &amp; Terms</h3>
+  <h3 class="step-section-title">{{ 'Billing & Terms' | t }}</h3>
   <div class="form-grid">
     <div class="form-field cp-wide">
-      <label>Billing address</label>
-      <input [name]="idPrefix + 'BillAddr'" placeholder="Printed on invoices" [(ngModel)]="model.billingAddress">
+      <label>{{ 'Billing address' | t }}</label>
+      <input [name]="idPrefix + 'BillAddr'" [placeholder]="'Printed on invoices' | t" [(ngModel)]="model.billingAddress">
     </div>
     <div class="form-field">
-      <label>City</label>
+      <label>{{ 'City' | t }}</label>
       <input [name]="idPrefix + 'BillCity'" [(ngModel)]="model.billingCity">
     </div>
     <div class="form-field">
-      <label>State (decides CGST+SGST or IGST)</label>
+      <label>{{ 'State (decides CGST+SGST or IGST)' | t }}</label>
       <select [name]="idPrefix + 'BillState'" [(ngModel)]="model.billingState">
-        <option value="">Select</option>
+        <option value="">{{ 'Select' | t }}</option>
         <option *ngFor="let s of list(L.INDIAN_STATE)" [value]="s.label">{{ s.label }}</option>
       </select>
     </div>
     <div class="form-field">
-      <label>Pincode</label>
+      <label>{{ 'Pincode' | t }}</label>
       <input [name]="idPrefix + 'BillPin'" maxlength="6" inputmode="numeric" [(ngModel)]="model.billingPincode">
     </div>
     <ng-container *ngIf="isBusiness">
       <div class="form-field">
-        <label>Credit days</label>
+        <label>{{ 'Credit days' | t }}</label>
         <input [name]="idPrefix + 'CreditDays'" type="number" min="0" max="365" [(ngModel)]="model.creditDays">
       </div>
       <div class="form-field">
-        <label>Credit limit (₹)</label>
+        <label>{{ 'Credit limit (₹)' | t }}</label>
         <input [name]="idPrefix + 'CreditLimit'" type="number" min="0" [(ngModel)]="model.creditLimit">
       </div>
     </ng-container>
     <div class="form-field" *ngIf="hasFreight">
-      <label>Default LR payment</label>
+      <label>{{ 'Default LR payment' | t }}</label>
       <select [name]="idPrefix + 'LrTerm'" [(ngModel)]="model.defaultLrPaymentTerm">
-        <option [ngValue]="null">Select</option>
+        <option [ngValue]="null">{{ 'Select' | t }}</option>
         <option *ngFor="let t of list(L.LR_PAYMENT_TERM)" [ngValue]="t.code">{{ t.label }}</option>
+      </select>
+    </div>
+    <div class="form-field">
+      <label>{{ 'Message language' | t }}</label>
+      <select [name]="idPrefix + 'Language'" [(ngModel)]="model.preferredLanguage"
+        [title]="'Language for WhatsApp, SMS and email to this customer' | t">
+        <option [ngValue]="null">{{ 'Not set' | t }}</option>
+        <option *ngFor="let l of list(L.APP_LANGUAGE)" [ngValue]="l.code">{{ l.label }}</option>
       </select>
     </div>
   </div>
 
   <div class="cp-sub" *ngIf="hasFreight && roleOptions.length">
-    <span class="cp-sub-label">Party role</span>
+    <span class="cp-sub-label">{{ 'Party role' | t }}</span>
     <div class="cp-chips">
       <button type="button" *ngFor="let r of roleOptions" class="cp-chip small"
         [class.selected]="model.roles?.includes(r.code)" (click)="toggle('roles', r.code)">{{ r.label }}</button>
     </div>
   </div>
   <div class="cp-sub" *ngIf="list(L.CUSTOMER_TAG).length">
-    <span class="cp-sub-label">Tags</span>
+    <span class="cp-sub-label">{{ 'Tags' | t }}</span>
     <div class="cp-chips">
       <button type="button" *ngFor="let t of list(L.CUSTOMER_TAG)" class="cp-chip small"
         [class.selected]="model.tags?.includes(t.code)" (click)="toggle('tags', t.code)">{{ t.label }}</button>
@@ -96,7 +104,7 @@
   </div>
   <div class="form-grid">
     <div class="form-field cp-wide">
-      <label>Notes</label>
+      <label>{{ 'Notes' | t }}</label>
       <input [name]="idPrefix + 'Notes'" [(ngModel)]="model.notes">
     </div>
   </div>
@@ -105,55 +113,55 @@
 <!-- Branch addresses -->
 <div class="cp-section" *ngIf="isBusiness">
   <div class="cp-head">
-    <h3 class="step-section-title">Branch Addresses</h3>
-    <button type="button" class="cp-add" (click)="addAddress()">+ Add address</button>
+    <h3 class="step-section-title">{{ 'Branch Addresses' | t }}</h3>
+    <button type="button" class="cp-add" (click)="addAddress()">{{ '+ Add address' | t }}</button>
   </div>
-  <p class="cp-muted" *ngIf="!model.addresses?.length">Add branches, godowns or delivery points. Each can have its own GSTIN.</p>
+  <p class="cp-muted" *ngIf="!model.addresses?.length">{{ 'Add branches, godowns or delivery points. Each can have its own GSTIN.' | t }}</p>
   <div class="cp-address" *ngFor="let a of model.addresses; let i = index; trackBy: trackByIndex">
     <div class="form-grid">
       <div class="form-field">
-        <label>Label</label>
-        <input [name]="idPrefix + 'AddrLabel' + i" placeholder="e.g. Surat branch" [(ngModel)]="a.label">
+        <label>{{ 'Label' | t }}</label>
+        <input [name]="idPrefix + 'AddrLabel' + i" [placeholder]="'e.g. Surat branch' | t" [(ngModel)]="a.label">
       </div>
       <div class="form-field cp-wide">
-        <label>Address <span class="req">*</span></label>
+        <label>{{ 'Address' | t }} <span class="req">*</span></label>
         <input [name]="idPrefix + 'AddrLine' + i" [(ngModel)]="a.address">
       </div>
       <div class="form-field">
-        <label>City</label>
+        <label>{{ 'City' | t }}</label>
         <input [name]="idPrefix + 'AddrCity' + i" [(ngModel)]="a.city">
       </div>
       <div class="form-field">
-        <label>State</label>
+        <label>{{ 'State' | t }}</label>
         <select [name]="idPrefix + 'AddrState' + i" [(ngModel)]="a.state">
-          <option value="">Select</option>
+          <option value="">{{ 'Select' | t }}</option>
           <option *ngFor="let s of list(L.INDIAN_STATE)" [value]="s.label">{{ s.label }}</option>
         </select>
       </div>
       <div class="form-field">
-        <label>Pincode</label>
+        <label>{{ 'Pincode' | t }}</label>
         <input [name]="idPrefix + 'AddrPin' + i" maxlength="6" [(ngModel)]="a.pincode">
       </div>
       <div class="form-field">
-        <label>GSTIN of this branch</label>
+        <label>{{ 'GSTIN of this branch' | t }}</label>
         <input [name]="idPrefix + 'AddrGstin' + i" maxlength="15" [(ngModel)]="a.gstin"
           (ngModelChange)="a.gstin = ($event || '').toUpperCase()">
       </div>
       <div class="form-field">
-        <label>Contact person</label>
+        <label>{{ 'Contact person' | t }}</label>
         <input [name]="idPrefix + 'AddrContact' + i" [(ngModel)]="a.contactPerson">
       </div>
       <div class="form-field">
-        <label>Contact no</label>
+        <label>{{ 'Contact no' | t }}</label>
         <input [name]="idPrefix + 'AddrPhone' + i" [(ngModel)]="a.contactNo">
       </div>
     </div>
     <div class="cp-address-foot">
       <label class="cp-toggle"><input type="checkbox" [name]="idPrefix + 'AddrBill' + i" [ngModel]="a.defaultBilling"
-          (ngModelChange)="setDefault(i, 'defaultBilling', $event)"> Default billing</label>
+          (ngModelChange)="setDefault(i, 'defaultBilling', $event)"> {{ 'Default billing' | t }}</label>
       <label class="cp-toggle"><input type="checkbox" [name]="idPrefix + 'AddrDel' + i" [ngModel]="a.defaultDelivery"
-          (ngModelChange)="setDefault(i, 'defaultDelivery', $event)"> Default delivery</label>
-      <button type="button" class="cp-remove" (click)="removeAddress(i)">Remove</button>
+          (ngModelChange)="setDefault(i, 'defaultDelivery', $event)"> {{ 'Default delivery' | t }}</label>
+      <button type="button" class="cp-remove" (click)="removeAddress(i)">{{ 'Remove' | t }}</button>
     </div>
   </div>
 </div>

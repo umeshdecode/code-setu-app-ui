@@ -2,31 +2,31 @@
   <div class="theme-menu-title">
     <mat-icon>palette</mat-icon>
     <div>
-      <h3>Theme</h3>
-      <p>Appearance and font</p>
+      <h3>{{ 'Theme' | t }}</h3>
+      <p>{{ 'Appearance and font' | t }}</p>
     </div>
   </div>
 
   <div class="field-group">
-    <label>Mode</label>
+    <label>{{ 'Mode' | t }}</label>
     <div class="segmented-control">
       <label>
         <input type="radio" name="themeMode" [(ngModel)]="settings.mode" value="light" (change)="updateTheme()">
-        <span>Light</span>
+        <span>{{ 'Light' | t }}</span>
       </label>
       <label>
         <input type="radio" name="themeMode" [(ngModel)]="settings.mode" value="dark" (change)="updateTheme()">
-        <span>Dark</span>
+        <span>{{ 'Dark' | t }}</span>
       </label>
       <label>
         <input type="radio" name="themeMode" [(ngModel)]="settings.mode" value="system" (change)="updateTheme()">
-        <span>System</span>
+        <span>{{ 'System' | t }}</span>
       </label>
     </div>
   </div>
 
   <div class="field-group">
-    <label>Palette</label>
+    <label>{{ 'Palette' | t }}</label>
     <div class="palette-strip">
       <span class="swatch" *ngFor="let swatch of paletteSwatches"
             [style.background]="swatch.hex"
@@ -35,7 +35,7 @@
   </div>
 
   <label class="select-field">
-    <span>Font</span>
+    <span>{{ 'Font' | t }}</span>
     <select [(ngModel)]="settings.fontFamily" (change)="updateTheme()">
       <option *ngFor="let font of fontOptions" [ngValue]="font.value">{{ font.label }}</option>
     </select>
@@ -43,6 +43,6 @@
 
   <button type="button" class="reset-btn" (click)="resetTheme(); keepMenuOpen($event)">
     <span class="material-icons">restart_alt</span>
-    Reset theme
+    {{ 'Reset theme' | t }}
   </button>
 </section>

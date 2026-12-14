@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { Router, RouterModule } from '@angular/router';
@@ -12,7 +13,7 @@ import { ManageAssignmentDialogComponent } from '../assignment/manage-assignment
 @Component({
   selector: 'app-vehicle-management',
   standalone: true,
-  imports: [CommonModule, RouterModule, MatIconModule, FormsModule, PaginationComponent, MatDialogModule, ManageAssignmentDialogComponent],
+  imports: [TranslatePipe, CommonModule, RouterModule, MatIconModule, FormsModule, PaginationComponent, MatDialogModule, ManageAssignmentDialogComponent],
   templateUrl: './vehicle-management.component.html',
   styleUrls: ['./vehicle-management.component.css']
 })

@@ -3,38 +3,38 @@
   <!-- ===== TOP TOOLBAR ===== -->
   <div class="top-toolbar">
     <div class="toolbar-left">
-      <button mat-icon-button class="back-nav-btn" onclick="history.back()" matTooltip="Go Back">
+      <button mat-icon-button class="back-nav-btn" onclick="history.back()" [matTooltip]="'Go Back' | t">
         <mat-icon>arrow_back</mat-icon>
       </button>
       <div class="toolbar-title">
-        <h2>Plan Management</h2>
-        <p>Manage your subscription plans</p>
+        <h2>{{ 'Plan Management' | t }}</h2>
+        <p>{{ 'Manage your subscription plans' | t }}</p>
       </div>
     </div>
     <div class="toolbar-right">
       <!-- Search Input (expandable) -->
       <div class="search-wrapper" [class.expanded]="showSearch">
         <mat-form-field appearance="outline" class="search-field" *ngIf="showSearch">
-          <mat-label>Search plans...</mat-label>
-          <input matInput [(ngModel)]="searchQuery" (input)="filterPlans()" placeholder="Name, category..." #searchInput>
+          <mat-label>{{ 'Search plans...' | t }}</mat-label>
+          <input matInput [(ngModel)]="searchQuery" (input)="filterPlans()" [placeholder]="'Name, category...' | t" #searchInput>
           <mat-icon matPrefix>search</mat-icon>
           <button matSuffix mat-icon-button (click)="clearSearch()">
             <mat-icon>close</mat-icon>
           </button>
         </mat-form-field>
-        <button mat-icon-button class="toolbar-icon-btn search-btn" (click)="toggleSearch()" matTooltip="Search">
+        <button mat-icon-button class="toolbar-icon-btn search-btn" (click)="toggleSearch()" [matTooltip]="'Search' | t">
           <mat-icon>{{ showSearch ? 'search_off' : 'search' }}</mat-icon>
         </button>
       </div>
 
       <!-- Refresh Button -->
-      <button mat-icon-button class="toolbar-icon-btn refresh-btn" (click)="loadPlans()" matTooltip="Refresh List" [class.spinning]="isRefreshing">
+      <button mat-icon-button class="toolbar-icon-btn refresh-btn" (click)="loadPlans()" [matTooltip]="'Refresh List' | t" [class.spinning]="isRefreshing">
         <mat-icon>refresh</mat-icon>
       </button>
 
       <!-- Create Button -->
       <button mat-raised-button class="create-button" (click)="openCreateForm()">
-        <mat-icon>add</mat-icon> Create Plan
+        <mat-icon>add</mat-icon> {{ 'Create Plan' | t }}
       </button>
     </div>
   </div>
@@ -43,7 +43,7 @@
   <div class="plan-list-panel" *ngIf="viewMode === 'list'">
 
     <div class="plan-list-header">
-      <h2>All Plans <span class="plan-count">{{ filteredPlans.length }}</span></h2>
+      <h2>{{ 'All Plans' | t }} <span class="plan-count">{{ filteredPlans.length }}</span></h2>
       <span class="search-active-tag" *ngIf="searchQuery">
         <mat-icon>filter_list</mat-icon> "{{ searchQuery }}"
       </span>
@@ -55,15 +55,15 @@
         <mat-icon>warning_amber</mat-icon>
       </div>
       <div class="delete-confirmation-content">
-        <h3>Delete "{{ planToDelete.name }}"?</h3>
-        <p>This action cannot be undone. The plan will be permanently removed.</p>
+        <h3>{{ 'Delete "{name}"?' | t:{ name: planToDelete.name } }}</h3>
+        <p>{{ 'This action cannot be undone. The plan will be permanently removed.' | t }}</p>
       </div>
       <div class="delete-confirmation-actions">
         <button mat-stroked-button class="cancel-delete-btn" (click)="cancelDelete()">
-          Cancel
+          {{ 'Cancel' | t }}
         </button>
         <button mat-raised-button class="confirm-delete-btn" (click)="deletePlan()">
-          <mat-icon>delete</mat-icon> Delete
+          <mat-icon>delete</mat-icon> {{ 'Delete' | t }}
         </button>
       </div>
     </div>
@@ -73,8 +73,8 @@
       <!-- Empty State -->
       <div class="empty-state" *ngIf="plans.length === 0">
         <mat-icon>inbox</mat-icon>
-        <h3>No Plans Found</h3>
-        <p>Click "Create Plan" to add your first plan.</p>
+        <h3>{{ 'No Plans Found' | t }}</h3>
+        <p>{{ 'Click "Create Plan" to add your first plan.' | t }}</p>
       </div>
 
       <!-- Plan Table -->
@@ -82,12 +82,12 @@
         <thead>
           <tr>
             <th>#</th>
-            <th>Plan Name</th>
-            <th>Category</th>
-            <th>Price</th>
-            <th>Validity</th>
-            <th>Status</th>
-            <th>Actions</th>
+            <th>{{ 'Plan Name' | t }}</th>
+            <th>{{ 'Category' | t }}</th>
+            <th>{{ 'Price' | t }}</th>
+            <th>{{ 'Validity' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th>{{ 'Actions' | t }}</th>
           </tr>
         </thead>
         <tbody>
@@ -135,7 +135,7 @@
                 mat-icon-button
                 class="action-icon-button edit-icon"
                 (click)="editPlan(plan)"
-                matTooltip="Edit Plan"
+                [matTooltip]="'Edit Plan' | t"
               >
                 <mat-icon>edit</mat-icon>
               </button>
@@ -143,7 +143,7 @@
                 mat-icon-button
                 class="action-icon-button delete-icon"
                 (click)="confirmDelete(plan)"
-                matTooltip="Delete Plan"
+                [matTooltip]="'Delete Plan' | t"
               >
                 <mat-icon>delete_outline</mat-icon>
               </button>
@@ -173,7 +173,7 @@
       <!-- Form Header -->
       <div class="form-header">
         <div class="form-header-left">
-          <button mat-icon-button class="back-btn" (click)="onCancel()" matTooltip="Back to list">
+          <button mat-icon-button class="back-btn" (click)="onCancel()" [matTooltip]="'Back to list' | t">
             <mat-icon>arrow_back</mat-icon>
           </button>
           <div>
@@ -190,35 +190,35 @@
           <!-- Row 1: Name + Category -->
           <div class="form-row">
             <mat-form-field appearance="outline">
-              <mat-label>Plan Name</mat-label>
-              <input matInput formControlName="name" placeholder="e.g. Gold Plan">
+              <mat-label>{{ 'Plan Name' | t }}</mat-label>
+              <input matInput formControlName="name" [placeholder]="'e.g. Gold Plan' | t">
               <mat-icon matPrefix>card_membership</mat-icon>
-              <mat-error *ngIf="f['name'].hasError('required')">Plan name is required</mat-error>
+              <mat-error *ngIf="f['name'].hasError('required')">{{ 'Plan name is required' | t }}</mat-error>
             </mat-form-field>
 
             <mat-form-field appearance="outline">
-              <mat-label>Category</mat-label>
-              <input matInput formControlName="plannCategory" placeholder="e.g. Premium">
+              <mat-label>{{ 'Category' | t }}</mat-label>
+              <input matInput formControlName="plannCategory" [placeholder]="'e.g. Premium' | t">
               <mat-icon matPrefix>category</mat-icon>
-              <mat-error *ngIf="f['plannCategory'].hasError('required')">Category is required</mat-error>
+              <mat-error *ngIf="f['plannCategory'].hasError('required')">{{ 'Category is required' | t }}</mat-error>
             </mat-form-field>
           </div>
 
           <!-- Row 2: Validity + Price -->
           <div class="form-row">
             <mat-form-field appearance="outline">
-              <mat-label>Validity Date</mat-label>
+              <mat-label>{{ 'Validity Date' | t }}</mat-label>
               <input matInput type="date" formControlName="planValidity">
               <mat-icon matPrefix>event</mat-icon>
-              <mat-error *ngIf="f['planValidity'].hasError('required')">Validity date is required</mat-error>
+              <mat-error *ngIf="f['planValidity'].hasError('required')">{{ 'Validity date is required' | t }}</mat-error>
             </mat-form-field>
 
             <mat-form-field appearance="outline">
-              <mat-label>Price (₹)</mat-label>
+              <mat-label>{{ 'Price (₹)' | t }}</mat-label>
               <input matInput type="number" formControlName="price" placeholder="0.00" min="0">
               <mat-icon matPrefix>currency_rupee</mat-icon>
-              <mat-error *ngIf="f['price'].hasError('required')">Price is required</mat-error>
-              <mat-error *ngIf="f['price'].hasError('min')">Price must be 0 or more</mat-error>
+              <mat-error *ngIf="f['price'].hasError('required')">{{ 'Price is required' | t }}</mat-error>
+              <mat-error *ngIf="f['price'].hasError('min')">{{ 'Price must be 0 or more' | t }}</mat-error>
             </mat-form-field>
           </div>
 
@@ -227,7 +227,7 @@
         <!-- Form Actions -->
         <div class="form-actions">
           <button type="button" mat-stroked-button class="cancel-button" (click)="onCancel()">
-            Cancel
+            {{ 'Cancel' | t }}
           </button>
           <button type="submit" mat-raised-button class="submit-button" [disabled]="planForm.invalid">
             <mat-icon>{{ isEditMode ? 'save' : 'add_circle' }}</mat-icon>

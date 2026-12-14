@@ -3,8 +3,8 @@
     <div class="gradient-line"></div>
     <div class="card-header">
       <div>
-        <h1>Document Templates</h1>
-        <p class="sub-title">Upload document templates (Quotation, Packaging List, Invoice) and generate PDFs</p>
+        <h1>{{ 'Document Templates' | t }}</h1>
+        <p class="sub-title">{{ 'Upload document templates (Quotation, Packaging List, Invoice) and generate PDFs' | t }}</p>
       </div>
     </div>
   </section>
@@ -13,20 +13,20 @@
     <div class="list-card">
       <div class="gradient-line"></div>
       <div class="card-header">
-        <h2>Create Template</h2>
+        <h2>{{ 'Create Template' | t }}</h2>
       </div>
 
       <form [formGroup]="templateForm" (ngSubmit)="createTemplate()">
         <div class="form-grid">
           <div class="form-group">
-            <label>Template Name *</label>
-            <input type="text" formControlName="name" placeholder="quotation template v1">
+            <label>{{ 'Template Name *' | t }}</label>
+            <input type="text" formControlName="name" [placeholder]="'quotation template v1' | t">
           </div>
 
           <div class="form-group">
-            <label>Template Type *</label>
+            <label>{{ 'Template Type *' | t }}</label>
             <mat-form-field appearance="outline" class="template-select">
-              <mat-select formControlName="type" placeholder="Select template type">
+              <mat-select formControlName="type" [placeholder]="'Select template type' | t">
                 <mat-select-trigger>
                   {{ templateForm.get('type')?.value || 'Select template type' }}
                 </mat-select-trigger>
@@ -39,11 +39,11 @@
 
           <label class="checkbox-field">
             <input type="checkbox" formControlName="isActive">
-            <span>Active</span>
+            <span>{{ 'Active' | t }}</span>
           </label>
 
           <div class="form-group full-width">
-            <label>Template File *</label>
+            <label>{{ 'Template File *' | t }}</label>
             <label class="file-upload-box">
               <span class="material-icons">upload_file</span>
               <span>{{ selectedTemplateFileName || 'Choose template file' }}</span>
@@ -53,7 +53,7 @@
         </div>
 
         <div class="form-action">
-          <button class="cancel-btn" type="button" (click)="clearTemplateFile()">Clear File</button>
+          <button class="cancel-btn" type="button" (click)="clearTemplateFile()">{{ 'Clear File' | t }}</button>
           <button class="save-btn" type="submit" [disabled]="templateForm.invalid || isUploading">
             {{ isUploading ? 'Uploading...' : 'Create Template' }}
           </button>

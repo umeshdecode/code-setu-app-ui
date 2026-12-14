@@ -1,12 +1,12 @@
 <div class="find-loads-page">
   <div class="page-header">
-    <h1>Find Loads</h1>
-    <p class="page-subtitle">Search open shipments looking for a truck and find your best match.</p>
+    <h1>{{ 'Find Loads' | t }}</h1>
+    <p class="page-subtitle">{{ 'Search open shipments looking for a truck and find your best match.' | t }}</p>
   </div>
 
   <!-- Loads For You -->
   <div class="loads-for-you" *ngIf="!isLoadingTrips && myTrips.length > 0">
-    <span class="section-label">Loads For You — based on your active trips</span>
+    <span class="section-label">{{ 'Loads For You — based on your active trips' | t }}</span>
     <div class="trip-chip-row">
       <button type="button" class="trip-chip" *ngFor="let trip of myTrips" (click)="selectTripChip(trip)">
         <span class="material-icons">route</span>
@@ -19,8 +19,8 @@
   <div class="search-card">
     <div class="search-row">
       <div class="form-field">
-        <label>From City</label>
-        <input type="text" placeholder="Source city" autocomplete="off"
+        <label>{{ 'From City' | t }}</label>
+        <input type="text" [placeholder]="'Source city' | t" autocomplete="off"
           [(ngModel)]="criteria.sourceCity"
           (input)="onCityInput(criteria, 'sourceCity')"
           (blur)="hideCitySuggestionsSoon()">
@@ -33,8 +33,8 @@
       </div>
 
       <div class="form-field">
-        <label>To City</label>
-        <input type="text" placeholder="Destination city" autocomplete="off"
+        <label>{{ 'To City' | t }}</label>
+        <input type="text" [placeholder]="'Destination city' | t" autocomplete="off"
           [(ngModel)]="criteria.destinationCity"
           (input)="onCityInput(criteria, 'destinationCity')"
           (blur)="hideCitySuggestionsSoon()">
@@ -54,7 +54,7 @@
 
     <button type="button" class="vt-toggle-btn" (click)="toggleVehicleTypeFilter()">
       <span class="material-icons">{{ showVehicleTypeFilter ? 'expand_less' : 'tune' }}</span>
-      Vehicle Type Filter{{ vehicleTypeRequired ? ' (' + vehicleTypeLabelFor(vehicleTypeRequired) + ')' : '' }}
+      {{ 'Vehicle Type Filter{vehicleTypeRequired}' | t:{ vehicleTypeRequired: (vehicleTypeRequired ? ' (' + vehicleTypeLabelFor(vehicleTypeRequired) + ')' : '') } }}
     </button>
 
     <div class="vt-filter-section" *ngIf="showVehicleTypeFilter">
@@ -70,11 +70,11 @@
 
   <!-- Results -->
   <div class="loading-state" *ngIf="isSearching">
-    <span class="material-icons spin">autorenew</span> Searching open loads...
+    <span class="material-icons spin">autorenew</span> {{ 'Searching open loads...' | t }}
   </div>
 
   <div class="empty-state" *ngIf="!isSearching && hasSearched && results.length === 0 && !searchError">
-    No open loads found for this search.
+    {{ 'No open loads found for this search.' | t }}
   </div>
 
   <div class="results-list" *ngIf="!isSearching && results.length > 0">
@@ -88,20 +88,20 @@
       </div>
 
       <div class="result-meta">
-        <span *ngIf="shipment.totalWeightKg != null">{{ shipment.totalWeightKg }} kg</span>
-        <span *ngIf="shipment.totalVolumeCbm != null">{{ shipment.totalVolumeCbm }} cbm</span>
+        <span *ngIf="shipment.totalWeightKg != null">{{ '{totalWeightKg} kg' | t:{ totalWeightKg: shipment.totalWeightKg } }}</span>
+        <span *ngIf="shipment.totalVolumeCbm != null">{{ '{totalVolumeCbm} cbm' | t:{ totalVolumeCbm: shipment.totalVolumeCbm } }}</span>
         <span *ngIf="shipment.vehicleTypeRequired" class="vt-chip">{{ vehicleTypeLabelFor(shipment.vehicleTypeRequired) }}</span>
       </div>
 
       <a class="match-btn" [routerLink]="['/shipments', shipment.shipmentId, 'matching-trucks']">
-        Find My Best Truck Match
+        {{ 'Find My Best Truck Match' | t }}
       </a>
     </div>
   </div>
 
   <!-- Find loads from chips -->
   <div class="source-chip-row" *ngIf="!isSearching && sourceCityChips.length > 0">
-    <span class="section-label">Find Loads From</span>
+    <span class="section-label">{{ 'Find Loads From' | t }}</span>
     <div class="trip-chip-row">
       <button type="button" class="trip-chip" *ngFor="let city of sourceCityChips" (click)="filterBySourceCity(city)">
         {{ city }}
@@ -120,6 +120,6 @@
     <button type="button" [disabled]="currentPageNumber >= getDisplayTotalPages() - 1" (click)="goToPage(currentPageNumber + 1)">
       <span class="material-icons">chevron_right</span>
     </button>
-    <span class="pagination-summary">{{ getDisplayTotalRecords() }} loads</span>
+    <span class="pagination-summary">{{ '{getDisplayTotalRecords} loads' | t:{ getDisplayTotalRecords: getDisplayTotalRecords() } }}</span>
   </div>
 </div>

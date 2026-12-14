@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -8,7 +9,7 @@ import { LoadMatchingService } from 'src/app/services/load-matching.service';
 @Component({
   selector: 'app-matching-loads',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule],
+  imports: [TranslatePipe, CommonModule, FormsModule, RouterModule],
   templateUrl: './matching-loads.component.html',
   styleUrls: ['./matching-loads.component.css']
 })

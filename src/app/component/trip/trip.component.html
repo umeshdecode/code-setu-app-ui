@@ -3,7 +3,7 @@
   <!-- ── Action panel ─────────────────────────────────────────────────── -->
   <section class="panel action-panel">
     <div class="panel-header">
-      <h1>Trip Management</h1>
+      <h1>{{ 'Trip Management' | t }}</h1>
       <button class="collapse-button" type="button">
         <i class="material-icons">remove</i>
       </button>
@@ -11,12 +11,12 @@
     <div class="quick-actions">
       <button class="quick-action" type="button" [class.active]="showCreateForm" (click)="openCreateForm()">
         <i class="material-icons">add_road</i>
-        <span>Create Trip</span>
+        <span>{{ 'Create Trip' | t }}</span>
       </button>
       <button class="quick-action" type="button" [class.active]="!showCreateForm && !showDetailPanel"
         (click)="closeCreateForm(); closeDetailPanel()">
         <i class="material-icons">route</i>
-        <span>All Trips</span>
+        <span>{{ 'All Trips' | t }}</span>
       </button>
     </div>
   </section>
@@ -24,7 +24,7 @@
   <!-- ── Create panel ─────────────────────────────────────────────────── -->
   <section class="panel create-panel" *ngIf="showCreateForm">
     <div class="panel-header">
-      <h2>Create Trip</h2>
+      <h2>{{ 'Create Trip' | t }}</h2>
       <button class="collapse-button" type="button" (click)="closeCreateForm()">
         <i class="material-icons">remove</i>
       </button>
@@ -46,12 +46,12 @@
 
     <!-- Step 0: Trip Info -->
     <div *ngIf="createStep === 0" class="stepper-body">
-      <h3 class="step-section-title">Trip Information</h3>
+      <h3 class="step-section-title">{{ 'Trip Information' | t }}</h3>
       <div class="form-grid">
         <div class="form-field">
-          <label>Customer <span class="req">*</span></label>
+          <label>{{ 'Customer' | t }} <span class="req">*</span></label>
           <select class="browser-default" name="customerId" [(ngModel)]="newTrip.customerId" (ngModelChange)="onCustomerChange()">
-            <option [ngValue]="null">Select Customer</option>
+            <option [ngValue]="null">{{ 'Select Customer' | t }}</option>
             <option *ngFor="let c of customerList" [ngValue]="c.customerId || c.id">
               {{ c.firstName || c.name || '' }} {{ c.lastName || '' }}
               <ng-container *ngIf="c.mobileNo || c.mobileNumber"> — {{ c.mobileNo || c.mobileNumber }}</ng-container>
@@ -61,9 +61,9 @@
         </div>
 
         <div class="form-field" *ngIf="newTrip.customerShiftings?.length > 0">
-          <label>Shifting</label>
+          <label>{{ 'Shifting' | t }}</label>
           <select class="browser-default" name="shiftingId" [(ngModel)]="newTrip.shiftingId" (ngModelChange)="onShiftingChange()">
-            <option [ngValue]="null">Select Shifting</option>
+            <option [ngValue]="null">{{ 'Select Shifting' | t }}</option>
             <option *ngFor="let s of newTrip.customerShiftings" [ngValue]="s.shiftingId || s.id">
               {{ s.shiftFromCity || '?' }} → {{ s.shiftToCity || '?' }}
             </option>
@@ -71,35 +71,35 @@
         </div>
 
         <div class="form-field">
-          <label>Planned Start</label>
+          <label>{{ 'Planned Start' | t }}</label>
           <input name="plannedStartTime" type="datetime-local" [(ngModel)]="newTrip.plannedStartTime">
         </div>
 
         <div class="form-field">
-          <label>Planned End</label>
+          <label>{{ 'Planned End' | t }}</label>
           <input name="plannedEndTime" type="datetime-local" [(ngModel)]="newTrip.plannedEndTime">
         </div>
 
         <div class="form-field">
-          <label>Planned Distance (km)</label>
+          <label>{{ 'Planned Distance (km)' | t }}</label>
           <input name="plannedDistanceKm" type="number" min="0" placeholder="0" [(ngModel)]="newTrip.plannedDistanceKm">
         </div>
 
         <div class="form-field full-width">
-          <label>Remarks</label>
-          <input name="remarks" placeholder="Optional remarks" [(ngModel)]="newTrip.remarks">
+          <label>{{ 'Remarks' | t }}</label>
+          <input name="remarks" [placeholder]="'Optional remarks' | t" [(ngModel)]="newTrip.remarks">
         </div>
       </div>
     </div>
 
     <!-- Step 1: Assign Driver & Vehicle -->
     <div *ngIf="createStep === 1" class="stepper-body">
-      <h3 class="step-section-title">Assign Driver &amp; Vehicle</h3>
+      <h3 class="step-section-title">{{ 'Assign Driver & Vehicle' | t }}</h3>
       <div class="form-grid">
         <div class="form-field">
-          <label>Driver</label>
+          <label>{{ 'Driver' | t }}</label>
           <select class="browser-default" name="driverId" [(ngModel)]="newTrip.driverId">
-            <option [ngValue]="null">Select Driver (optional)</option>
+            <option [ngValue]="null">{{ 'Select Driver (optional)' | t }}</option>
             <option *ngFor="let d of driverList" [ngValue]="d.id">
               {{ d.name || d.firstName + ' ' + (d.lastName || '') }} {{ d.mobileNumber ? '— ' + d.mobileNumber : '' }}
             </option>
@@ -108,9 +108,9 @@
         </div>
 
         <div class="form-field">
-          <label>Vehicle</label>
+          <label>{{ 'Vehicle' | t }}</label>
           <select class="browser-default" name="vehicleId" [(ngModel)]="newTrip.vehicleId">
-            <option [ngValue]="null">Select Vehicle (optional)</option>
+            <option [ngValue]="null">{{ 'Select Vehicle (optional)' | t }}</option>
             <option *ngFor="let v of vehicleList" [ngValue]="v.id">
               {{ v.registrationNumber || v.vehicleNumber }} — {{ v.vehicleType || v.type || '' }}
             </option>
@@ -122,27 +122,27 @@
 
     <!-- Step 2: Review -->
     <div *ngIf="createStep === 2" class="stepper-body">
-      <h3 class="step-section-title">Review &amp; Create</h3>
-      <p class="charges-subtitle" style="margin-top:0">Trip Details</p>
+      <h3 class="step-section-title">{{ 'Review & Create' | t }}</h3>
+      <p class="charges-subtitle" style="margin-top:0">{{ 'Trip Details' | t }}</p>
       <div class="review-grid">
         <div class="review-row">
-          <span class="review-label">Customer</span>
+          <span class="review-label">{{ 'Customer' | t }}</span>
           <span class="review-val">{{ getCustomerLabelById(newTrip.customerId) }}</span>
         </div>
-        <div class="review-row"><span class="review-label">Shifting</span><span class="review-val">{{ getShiftingLabel(newTrip.shiftingId) }}</span></div>
-        <div class="review-row"><span class="review-label">Route</span><span class="review-val">{{ newTrip.sourceCity || '—' }} → {{ newTrip.destinationCity || '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Planned Start</span><span class="review-val">{{ newTrip.plannedStartTime || '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Planned End</span><span class="review-val">{{ newTrip.plannedEndTime || '—' }}</span></div>
-        <div class="review-row"><span class="review-label">Planned Distance</span><span class="review-val">{{ newTrip.plannedDistanceKm ? newTrip.plannedDistanceKm + ' km' : '—' }}</span></div>
+        <div class="review-row"><span class="review-label">{{ 'Shifting' | t }}</span><span class="review-val">{{ getShiftingLabel(newTrip.shiftingId) }}</span></div>
+        <div class="review-row"><span class="review-label">{{ 'Route' | t }}</span><span class="review-val">{{ newTrip.sourceCity || '—' }} → {{ newTrip.destinationCity || '—' }}</span></div>
+        <div class="review-row"><span class="review-label">{{ 'Planned Start' | t }}</span><span class="review-val">{{ newTrip.plannedStartTime || '—' }}</span></div>
+        <div class="review-row"><span class="review-label">{{ 'Planned End' | t }}</span><span class="review-val">{{ newTrip.plannedEndTime || '—' }}</span></div>
+        <div class="review-row"><span class="review-label">{{ 'Planned Distance' | t }}</span><span class="review-val">{{ newTrip.plannedDistanceKm ? newTrip.plannedDistanceKm + ' km' : '—' }}</span></div>
         <div class="review-row">
-          <span class="review-label">Driver</span>
+          <span class="review-label">{{ 'Driver' | t }}</span>
           <span class="review-val">{{ newTrip.driverId ? getDriverById(newTrip.driverId) : '—' }}</span>
         </div>
         <div class="review-row">
-          <span class="review-label">Vehicle</span>
+          <span class="review-label">{{ 'Vehicle' | t }}</span>
           <span class="review-val">{{ newTrip.vehicleId ? getVehicleById(newTrip.vehicleId) : '—' }}</span>
         </div>
-        <div class="review-row"><span class="review-label">Remarks</span><span class="review-val">{{ newTrip.remarks || '—' }}</span></div>
+        <div class="review-row"><span class="review-label">{{ 'Remarks' | t }}</span><span class="review-val">{{ newTrip.remarks || '—' }}</span></div>
       </div>
 
       <p class="api-message" *ngIf="createMessage">{{ createMessage }}</p>
@@ -151,9 +151,9 @@
 
     <!-- Nav buttons -->
     <div class="stepper-nav">
-      <button class="clear-button" type="button" *ngIf="!isFirstCreateStep" (click)="prevCreateStep()">← Back</button>
-      <button class="clear-button" type="button" *ngIf="isFirstCreateStep" (click)="resetCreateForm()">Reset</button>
-      <button class="export-button" type="button" *ngIf="!isLastCreateStep" (click)="nextCreateStep()">Next →</button>
+      <button class="clear-button" type="button" *ngIf="!isFirstCreateStep" (click)="prevCreateStep()">{{ '← Back' | t }}</button>
+      <button class="clear-button" type="button" *ngIf="isFirstCreateStep" (click)="resetCreateForm()">{{ 'Reset' | t }}</button>
+      <button class="export-button" type="button" *ngIf="!isLastCreateStep" (click)="nextCreateStep()">{{ 'Next →' | t }}</button>
       <button class="export-button" type="button" *ngIf="isLastCreateStep" [disabled]="isCreating" (click)="createTrip()">
         {{ isCreating ? 'Creating...' : 'Create Trip' }}
       </button>
@@ -168,7 +168,7 @@
   <section class="panel detail-panel" *ngIf="showDetailPanel && selectedTrip">
     <div class="panel-header">
       <h2>
-        Trip {{ selectedTrip.tripNumber || '#' + selectedTrip.tripId }}
+        {{ 'Trip {tripNumber}' | t:{ tripNumber: (selectedTrip.tripNumber || '#' + selectedTrip.tripId) } }}
         <span class="trip-route-badge">{{ selectedTrip.sourceCity }} → {{ selectedTrip.destinationCity }}</span>
       </h2>
       <button class="collapse-button" type="button" (click)="closeDetailPanel()">
@@ -180,9 +180,9 @@
     <div class="interruption-banner" *ngIf="isInterruptionStatus(selectedTrip.status)"
       [ngClass]="getInterruptionClass(selectedTrip.status)">
       <i class="material-icons">warning</i>
-      <span>Trip is {{ formatStatus(selectedTrip.status) }}</span>
+      <span>{{ 'Trip is {status}' | t:{ status: formatStatus(selectedTrip.status) } }}</span>
       <span class="banner-sub" *ngIf="selectedTrip.previousActiveStatus">
-        — will resume from {{ formatStatus(selectedTrip.previousActiveStatus) }}
+        {{ '— will resume from {previousActiveStatus}' | t:{ previousActiveStatus: formatStatus(selectedTrip.previousActiveStatus) } }}
       </span>
     </div>
 
@@ -205,7 +205,7 @@
 
     <!-- Transition buttons -->
     <div class="transition-section">
-      <p class="charges-subtitle" style="margin-top:0">Available Actions</p>
+      <p class="charges-subtitle" style="margin-top:0">{{ 'Available Actions' | t }}</p>
 
       <div *ngIf="!transitionTarget" class="transition-buttons">
         <button *ngFor="let t of getAllowedTransitions(selectedTrip)"
@@ -214,21 +214,21 @@
           {{ getTransitionLabel(t) }}
         </button>
         <span *ngIf="getAllowedTransitions(selectedTrip).length === 0" class="no-transitions">
-          No transitions available for current status.
+          {{ 'No transitions available for current status.' | t }}
         </span>
       </div>
 
       <div *ngIf="transitionTarget" class="transition-confirm-box">
-        <p>Confirm: <strong>{{ getTransitionLabel(transitionTarget) }}</strong></p>
+        <p>{{ 'Confirm:' | t }} <strong>{{ getTransitionLabel(transitionTarget) }}</strong></p>
         <div class="form-field" style="max-width:480px;">
-          <label>Remarks (optional)</label>
-          <input placeholder="Add remarks..." [(ngModel)]="transitionRemarks">
+          <label>{{ 'Remarks (optional)' | t }}</label>
+          <input [placeholder]="'Add remarks...' | t" [(ngModel)]="transitionRemarks">
         </div>
         <div class="transition-confirm-actions">
           <button class="export-button" type="button" [disabled]="isTransitioning" (click)="confirmTransition()">
             {{ isTransitioning ? 'Updating...' : 'Confirm' }}
           </button>
-          <button class="clear-button" type="button" (click)="cancelTransition()">Cancel</button>
+          <button class="clear-button" type="button" (click)="cancelTransition()">{{ 'Cancel' | t }}</button>
         </div>
         <p class="api-message error" *ngIf="transitionError">{{ transitionError }}</p>
       </div>
@@ -236,15 +236,15 @@
 
     <!-- Trip meta info -->
     <div class="detail-meta-grid">
-      <div class="meta-item"><span class="meta-label">Customer</span><span class="meta-val">{{ getCustomerName(selectedTrip) }}</span></div>
-      <div class="meta-item"><span class="meta-label">Driver</span><span class="meta-val">{{ getDriverName(selectedTrip) }}</span></div>
-      <div class="meta-item"><span class="meta-label">Vehicle</span><span class="meta-val">{{ getVehicleReg(selectedTrip) }}</span></div>
-      <div class="meta-item"><span class="meta-label">Planned Start</span><span class="meta-val">{{ formatDateTime(selectedTrip.plannedStartTime) }}</span></div>
-      <div class="meta-item"><span class="meta-label">Actual Start</span><span class="meta-val">{{ formatDateTime(selectedTrip.actualStartTime) }}</span></div>
-      <div class="meta-item"><span class="meta-label">Actual End</span><span class="meta-val">{{ formatDateTime(selectedTrip.actualEndTime) }}</span></div>
-      <div class="meta-item"><span class="meta-label">Planned Dist.</span><span class="meta-val">{{ selectedTrip.plannedDistanceKm ? selectedTrip.plannedDistanceKm + ' km' : '—' }}</span></div>
-      <div class="meta-item"><span class="meta-label">Actual Dist.</span><span class="meta-val">{{ selectedTrip.actualDistanceKm ? selectedTrip.actualDistanceKm + ' km' : '—' }}</span></div>
-      <div class="meta-item"><span class="meta-label">Total Expense</span><span class="meta-val">₹{{ totalExpenseAmount | number:'1.0-0' }}</span></div>
+      <div class="meta-item"><span class="meta-label">{{ 'Customer' | t }}</span><span class="meta-val">{{ getCustomerName(selectedTrip) }}</span></div>
+      <div class="meta-item"><span class="meta-label">{{ 'Driver' | t }}</span><span class="meta-val">{{ getDriverName(selectedTrip) }}</span></div>
+      <div class="meta-item"><span class="meta-label">{{ 'Vehicle' | t }}</span><span class="meta-val">{{ getVehicleReg(selectedTrip) }}</span></div>
+      <div class="meta-item"><span class="meta-label">{{ 'Planned Start' | t }}</span><span class="meta-val">{{ formatDateTime(selectedTrip.plannedStartTime) }}</span></div>
+      <div class="meta-item"><span class="meta-label">{{ 'Actual Start' | t }}</span><span class="meta-val">{{ formatDateTime(selectedTrip.actualStartTime) }}</span></div>
+      <div class="meta-item"><span class="meta-label">{{ 'Actual End' | t }}</span><span class="meta-val">{{ formatDateTime(selectedTrip.actualEndTime) }}</span></div>
+      <div class="meta-item"><span class="meta-label">{{ 'Planned Dist.' | t }}</span><span class="meta-val">{{ selectedTrip.plannedDistanceKm ? selectedTrip.plannedDistanceKm + ' km' : '—' }}</span></div>
+      <div class="meta-item"><span class="meta-label">{{ 'Actual Dist.' | t }}</span><span class="meta-val">{{ selectedTrip.actualDistanceKm ? selectedTrip.actualDistanceKm + ' km' : '—' }}</span></div>
+      <div class="meta-item"><span class="meta-label">{{ 'Total Expense' | t }}</span><span class="meta-val">₹{{ totalExpenseAmount | number:'1.0-0' }}</span></div>
     </div>
 
     <!-- Planned route (Google Maps) -->
@@ -254,7 +254,7 @@
 
     <!-- Expenses section -->
     <div class="expenses-section">
-      <p class="charges-subtitle">Expenses</p>
+      <p class="charges-subtitle">{{ 'Expenses' | t }}</p>
 
       <p class="api-message" *ngIf="expenseMessage">{{ expenseMessage }}</p>
       <p class="api-message error" *ngIf="expenseError">{{ expenseError }}</p>
@@ -263,13 +263,13 @@
         <table *ngIf="expenses.length > 0">
           <thead>
             <tr>
-              <th>Type</th>
-              <th>Amount</th>
-              <th>Bill #</th>
-              <th>Date</th>
-              <th>Description</th>
-              <th>Approved</th>
-              <th>Actions</th>
+              <th>{{ 'Type' | t }}</th>
+              <th>{{ 'Amount' | t }}</th>
+              <th>{{ 'Bill #' | t }}</th>
+              <th>{{ 'Date' | t }}</th>
+              <th>{{ 'Description' | t }}</th>
+              <th>{{ 'Approved' | t }}</th>
+              <th>{{ 'Actions' | t }}</th>
             </tr>
           </thead>
           <tbody>
@@ -282,63 +282,63 @@
               <td>
                 <span *ngIf="exp.approved === true" class="expense-approved-chip">
                   <i class="material-icons" style="font-size:14px;vertical-align:middle;">check_circle</i>
-                  Approved
-                  <span *ngIf="exp.approvedBy" class="expense-approved-by">by {{ exp.approvedBy }}</span>
+                  {{ 'Approved' | t }}
+                  <span *ngIf="exp.approvedBy" class="expense-approved-by">{{ 'by {approvedBy}' | t:{ approvedBy: exp.approvedBy } }}</span>
                 </span>
-                <span *ngIf="exp.approved !== true" class="expense-pending-chip">Pending</span>
+                <span *ngIf="exp.approved !== true" class="expense-pending-chip">{{ 'Pending' | t }}</span>
               </td>
               <td>
                 <div class="action-cell">
-                  <button type="button" title="Approve" *ngIf="exp.approved !== true" (click)="approveExpense(exp)">
+                  <button type="button" [title]="'Approve' | t" *ngIf="exp.approved !== true" (click)="approveExpense(exp)">
                     <i class="material-icons">check_circle_outline</i>
                   </button>
-                  <button type="button" title="Delete" (click)="deleteExpense(exp)">
+                  <button type="button" [title]="'Delete' | t" (click)="deleteExpense(exp)">
                     <i class="material-icons">delete</i>
                   </button>
                 </div>
               </td>
             </tr>
             <tr class="expense-total-row">
-              <td><strong>Total</strong></td>
+              <td><strong>{{ 'Total' | t }}</strong></td>
               <td><strong>₹{{ totalExpenseAmount | number:'1.0-2' }}</strong></td>
               <td colspan="5"></td>
             </tr>
           </tbody>
         </table>
-        <p class="empty-state" *ngIf="expenses.length === 0">No expenses recorded.</p>
+        <p class="empty-state" *ngIf="expenses.length === 0">{{ 'No expenses recorded.' | t }}</p>
       </div>
-      <p class="api-message" *ngIf="isLoadingExpenses">Loading expenses...</p>
+      <p class="api-message" *ngIf="isLoadingExpenses">{{ 'Loading expenses...' | t }}</p>
 
       <!-- Add expense form -->
       <div class="add-expense-form">
-        <p class="charges-subtitle" style="margin-top:1rem">Add Expense</p>
+        <p class="charges-subtitle" style="margin-top:1rem">{{ 'Add Expense' | t }}</p>
         <div class="form-grid">
           <div class="form-field">
-            <label>Expense Type <span class="req">*</span></label>
+            <label>{{ 'Expense Type' | t }} <span class="req">*</span></label>
             <select class="browser-default" name="expType" [(ngModel)]="newExpense.expenseType">
-              <option value="">Select Type</option>
+              <option value="">{{ 'Select Type' | t }}</option>
               <option *ngFor="let t of expenseTypes" [value]="t">{{ t }}</option>
             </select>
           </div>
           <div class="form-field">
-            <label>Amount <span class="req">*</span></label>
+            <label>{{ 'Amount' | t }} <span class="req">*</span></label>
             <input name="expAmount" type="number" min="0" placeholder="0.00" [(ngModel)]="newExpense.amount">
           </div>
           <div class="form-field">
-            <label>Bill Number</label>
-            <input name="expBillNo" placeholder="Bill / Receipt #" [(ngModel)]="newExpense.billNumber">
+            <label>{{ 'Bill Number' | t }}</label>
+            <input name="expBillNo" [placeholder]="'Bill / Receipt #' | t" [(ngModel)]="newExpense.billNumber">
           </div>
           <div class="form-field">
-            <label>Expense Date</label>
+            <label>{{ 'Expense Date' | t }}</label>
             <input name="expDate" type="date" [(ngModel)]="newExpense.expenseDate">
           </div>
           <div class="form-field">
-            <label>Receipt URL</label>
+            <label>{{ 'Receipt URL' | t }}</label>
             <input name="expReceiptUrl" placeholder="https://..." [(ngModel)]="newExpense.receiptUrl">
           </div>
           <div class="form-field full-width">
-            <label>Description</label>
-            <input name="expDescription" placeholder="Optional note" [(ngModel)]="newExpense.description">
+            <label>{{ 'Description' | t }}</label>
+            <input name="expDescription" [placeholder]="'Optional note' | t" [(ngModel)]="newExpense.description">
           </div>
         </div>
         <div class="stepper-nav" style="margin-top:0.5rem;">
@@ -351,21 +351,21 @@
 
     <!-- Documents section -->
     <div class="documents-section">
-      <p class="charges-subtitle">Documents</p>
+      <p class="charges-subtitle">{{ 'Documents' | t }}</p>
 
       <p class="api-message error" *ngIf="documentError">{{ documentError }}</p>
       <p class="api-message" *ngIf="documentMessage">{{ documentMessage }}</p>
-      <p class="api-message" *ngIf="isLoadingDocuments">Loading documents...</p>
+      <p class="api-message" *ngIf="isLoadingDocuments">{{ 'Loading documents...' | t }}</p>
 
       <div class="table-wrap" *ngIf="!isLoadingDocuments && documents.length > 0">
         <table>
           <thead>
             <tr>
-              <th>Type</th>
-              <th>File Name</th>
-              <th>Uploaded At</th>
-              <th>Uploaded By</th>
-              <th>Actions</th>
+              <th>{{ 'Type' | t }}</th>
+              <th>{{ 'File Name' | t }}</th>
+              <th>{{ 'Uploaded At' | t }}</th>
+              <th>{{ 'Uploaded By' | t }}</th>
+              <th>{{ 'Actions' | t }}</th>
             </tr>
           </thead>
           <tbody>
@@ -376,10 +376,10 @@
               <td>{{ doc.uploadedBy || '—' }}</td>
               <td>
                 <div class="action-cell">
-                  <button type="button" title="Download" (click)="downloadDocument(doc)">
+                  <button type="button" [title]="'Download' | t" (click)="downloadDocument(doc)">
                     <i class="material-icons">download</i>
                   </button>
-                  <button type="button" title="Delete" (click)="deleteDocument(doc)">
+                  <button type="button" [title]="'Delete' | t" (click)="deleteDocument(doc)">
                     <i class="material-icons">delete</i>
                   </button>
                 </div>
@@ -388,25 +388,25 @@
           </tbody>
         </table>
       </div>
-      <p class="empty-state" *ngIf="!isLoadingDocuments && documents.length === 0">No documents uploaded.</p>
+      <p class="empty-state" *ngIf="!isLoadingDocuments && documents.length === 0">{{ 'No documents uploaded.' | t }}</p>
 
       <!-- Upload form -->
       <div class="upload-doc-form">
-        <p class="charges-subtitle" style="margin-top:1rem">Upload Document</p>
+        <p class="charges-subtitle" style="margin-top:1rem">{{ 'Upload Document' | t }}</p>
         <div class="form-grid">
           <div class="form-field">
-            <label>Document Type <span class="req">*</span></label>
+            <label>{{ 'Document Type' | t }} <span class="req">*</span></label>
             <select class="browser-default" [(ngModel)]="newDocument.documentType">
-              <option value="">Select Type</option>
+              <option value="">{{ 'Select Type' | t }}</option>
               <option *ngFor="let t of documentTypes" [value]="t">{{ t }}</option>
             </select>
           </div>
           <div class="form-field">
-            <label>File <span class="req">*</span></label>
+            <label>{{ 'File' | t }} <span class="req">*</span></label>
             <div class="file-upload-row">
               <input type="file" #docFileInput style="display:none" (change)="onDocFileSelected($event)">
               <span class="file-name-display">{{ newDocument.fileName || 'No file chosen' }}</span>
-              <button class="clear-button" type="button" (click)="docFileInput.click()">Choose File</button>
+              <button class="clear-button" type="button" (click)="docFileInput.click()">{{ 'Choose File' | t }}</button>
             </div>
           </div>
         </div>
@@ -420,8 +420,8 @@
 
     <!-- Status history timeline -->
     <div class="history-section">
-      <p class="charges-subtitle">Status History</p>
-      <p class="api-message" *ngIf="isLoadingHistory">Loading history...</p>
+      <p class="charges-subtitle">{{ 'Status History' | t }}</p>
+      <p class="api-message" *ngIf="isLoadingHistory">{{ 'Loading history...' | t }}</p>
       <div class="timeline" *ngIf="!isLoadingHistory">
         <div class="timeline-entry" *ngFor="let entry of statusHistory">
           <div class="timeline-dot" [ngClass]="getHistoryDotClass(entry)"></div>
@@ -434,11 +434,11 @@
               <span class="timeline-time">{{ formatDateTime(entry.changedAt) }}</span>
             </div>
             <div class="timeline-meta" *ngIf="entry.changedBy">
-              <span *ngIf="entry.changedBy">By: {{ entry.changedBy }}</span>
+              <span *ngIf="entry.changedBy">{{ 'By: {changedBy}' | t:{ changedBy: entry.changedBy } }}</span>
             </div>
           </div>
         </div>
-        <p class="empty-state" *ngIf="statusHistory.length === 0">No history yet.</p>
+        <p class="empty-state" *ngIf="statusHistory.length === 0">{{ 'No history yet.' | t }}</p>
       </div>
     </div>
   </section>
@@ -446,28 +446,28 @@
   <!-- ── List panel ───────────────────────────────────────────────────── -->
   <section class="panel list-panel">
     <div class="panel-header">
-      <h2>Trip List</h2>
+      <h2>{{ 'Trip List' | t }}</h2>
       <button class="collapse-button" type="button">
         <i class="material-icons">remove</i>
       </button>
     </div>
 
     <div class="table-wrap">
-      <p class="api-message" *ngIf="isLoading">Loading trips...</p>
+      <p class="api-message" *ngIf="isLoading">{{ 'Loading trips...' | t }}</p>
       <p class="api-message error" *ngIf="loadError">{{ loadError }}</p>
 
       <table *ngIf="!isLoading">
         <thead>
           <tr>
-            <th>S.No.</th>
-            <th>Trip #</th>
-            <th>Customer</th>
-            <th>Route</th>
-            <th>Driver</th>
-            <th>Vehicle</th>
-            <th>Status</th>
-            <th>Planned Start</th>
-            <th>Actions</th>
+            <th>{{ 'S.No.' | t }}</th>
+            <th>{{ 'Trip #' | t }}</th>
+            <th>{{ 'Customer' | t }}</th>
+            <th>{{ 'Route' | t }}</th>
+            <th>{{ 'Driver' | t }}</th>
+            <th>{{ 'Vehicle' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th>{{ 'Planned Start' | t }}</th>
+            <th>{{ 'Actions' | t }}</th>
           </tr>
         </thead>
         <tbody>
@@ -486,28 +486,28 @@
             <td>{{ formatDateTime(trip.plannedStartTime) }}</td>
             <td>
               <div class="action-cell">
-                <button type="button" title="View Details" (click)="openDetailPanel(trip)">
+                <button type="button" [title]="'View Details' | t" (click)="openDetailPanel(trip)">
                   <i class="material-icons">visibility</i>
                 </button>
-                <button type="button" title="View Route" (click)="openDetailPanel(trip, true)">
+                <button type="button" [title]="'View Route' | t" (click)="openDetailPanel(trip, true)">
                   <i class="material-icons">route</i>
                 </button>
                 <button
                   type="button"
-                  title="Track Live"
+                  [title]="'Track Live' | t"
                   *ngIf="trip.vehicleId"
                   [routerLink]="['/trips', trip.tripId, 'track']"
                   [queryParams]="{ vehicleId: trip.vehicleId }">
                   <i class="material-icons">near_me</i>
                 </button>
-                <button type="button" title="Delete" (click)="deleteTrip(trip)">
+                <button type="button" [title]="'Delete' | t" (click)="deleteTrip(trip)">
                   <i class="material-icons">delete</i>
                 </button>
               </div>
             </td>
           </tr>
           <tr *ngIf="trips.length === 0 && !isLoading">
-            <td colspan="9" class="empty-state">No trips found.</td>
+            <td colspan="9" class="empty-state">{{ 'No trips found.' | t }}</td>
           </tr>
         </tbody>
       </table>
@@ -515,8 +515,7 @@
 
     <div class="pagination-row" *ngIf="getDisplayTotalPages() > 0">
       <span class="pagination-summary">
-        Page {{ getDisplayCurrentPage() }} of {{ getDisplayTotalPages() }}
-        | {{ getDisplayTotalRecords() }} records
+        {{ 'Page {getDisplayCurrentPage} of {getDisplayTotalPages} | {getDisplayTotalRecords} records' | t:{ getDisplayCurrentPage: getDisplayCurrentPage(), getDisplayTotalPages: getDisplayTotalPages(), getDisplayTotalRecords: getDisplayTotalRecords() } }}
       </span>
       <button type="button" [disabled]="currentPageNumber === 0" (click)="goToPage(currentPageNumber - 1)">&laquo;</button>
       <button type="button" *ngFor="let page of visiblePageNumbers"

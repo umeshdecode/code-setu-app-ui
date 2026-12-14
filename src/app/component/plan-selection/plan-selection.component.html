@@ -1,12 +1,12 @@
 <div class="pricing-wrapper">
   <div class="pricing-header">
-    <h1>Your Company Is Ready</h1>
-    <p>Choose a plan for your company — or skip this for now and pick one later</p>
+    <h1>{{ 'Your Company Is Ready' | t }}</h1>
+    <p>{{ 'Choose a plan for your company — or skip this for now and pick one later' | t }}</p>
   </div>
 
   <div class="container">
     <div class="loading-state" *ngIf="isLoading">
-      <p>Loading plans...</p>
+      <p>{{ 'Loading plans...' | t }}</p>
     </div>
 
     <div class="row" *ngIf="!isLoading">
@@ -33,11 +33,11 @@
         </div>
       </div>
 
-      <p class="empty-state" *ngIf="plans.length === 0">No plans are available right now.</p>
+      <p class="empty-state" *ngIf="plans.length === 0">{{ 'No plans are available right now.' | t }}</p>
     </div>
 
     <div class="skip-action">
-      <button type="button" class="skip-link" (click)="skipForNow()">Skip for now</button>
+      <button type="button" class="skip-link" (click)="skipForNow()">{{ 'Skip for now' | t }}</button>
     </div>
   </div>
 </div>
@@ -48,18 +48,18 @@
     <span class="close" (click)="closeConfirmModal()">&times;</span>
 
     <h2>
-      Confirm Plan
+      {{ 'Confirm Plan' | t }}
       <span class="plan-badge">{{ selectedPlan.name }}</span>
     </h2>
 
     <div class="confirm-body">
       <div class="detail-row">
-        <span>Plan Price</span>
+        <span>{{ 'Plan Price' | t }}</span>
         <span class="amount">₹{{ selectedPlan.price }} / {{ selectedPlan.duration }}</span>
       </div>
 
       <p class="info-text">
-        This plan will be linked to your company. Payment setup can be completed later.
+        {{ 'This plan will be linked to your company. Payment setup can be completed later.' | t }}
       </p>
     </div>
 

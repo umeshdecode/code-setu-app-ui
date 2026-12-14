@@ -6,14 +6,14 @@
 
     <div class="card-header">
       <div>
-        <h1>Driver Management</h1>
-        <p class="sub-title">Create, search, update, and maintain driver records</p>
+        <h1>{{ 'Driver Management' | t }}</h1>
+        <p class="sub-title">{{ 'Create, search, update, and maintain driver records' | t }}</p>
       </div>
 
       <div class="header-actions">
         <a class="back-btn" routerLink="/vehicle-management">
           <span class="material-icons">arrow_back</span>
-          Back
+          {{ 'Back' | t }}
         </a>
         <button class="circle-btn" type="button" (click)="toggleForm()">
           <span class="material-icons">{{ showForm ? 'close' : 'add' }}</span>
@@ -56,11 +56,11 @@
     <form [formGroup]="driverForm" (ngSubmit)="submit()">
       <div class="form-grid">
         <div class="form-group">
-          <label>Name *</label>
-          <input formControlName="name" placeholder="Driver name">
+          <label>{{ 'Name *' | t }}</label>
+          <input formControlName="name" [placeholder]="'Driver name' | t">
         </div>
         <div class="form-group">
-          <label>Phone Number *</label>
+          <label>{{ 'Phone Number *' | t }}</label>
           <div class="mobile-split-group">
             <select class="code-select" formControlName="phoneCode">
               <option *ngFor="let c of countryCodes" [value]="c.code">{{ c.flag }} {{ c.code }}</option>
@@ -70,46 +70,46 @@
           </div>
           <span class="validation-error"
             *ngIf="driverForm.get('phoneNumber')?.invalid && driverForm.get('phoneNumber')?.touched">
-            <span *ngIf="driverForm.get('phoneNumber')?.errors?.['required']">Phone number is required</span>
-            <span *ngIf="driverForm.get('phoneNumber')?.errors?.['pattern']">Phone number must be {{ phoneDigits }} digits</span>
+            <span *ngIf="driverForm.get('phoneNumber')?.errors?.['required']">{{ 'Phone number is required' | t }}</span>
+            <span *ngIf="driverForm.get('phoneNumber')?.errors?.['pattern']">{{ 'Phone number must be {phoneDigits} digits' | t:{ phoneDigits: phoneDigits } }}</span>
           </span>
         </div>
         <div class="form-group">
-          <label>Email (optional)</label>
+          <label>{{ 'Email (optional)' | t }}</label>
           <input formControlName="email" type="email" placeholder="driver@example.com">
         </div>
         <div class="form-group">
-          <label>License Number *</label>
-          <input formControlName="licenseNumber" placeholder="DL-1420230001234">
+          <label>{{ 'License Number *' | t }}</label>
+          <input formControlName="licenseNumber" [placeholder]="'DL-1420230001234' | t">
         </div>
         <div class="form-group">
-          <label>License Expiry *</label>
+          <label>{{ 'License Expiry *' | t }}</label>
           <input type="date" formControlName="licenseExpiryDate">
         </div>
         <div class="form-group">
-          <label>Experience Years *</label>
+          <label>{{ 'Experience Years *' | t }}</label>
           <input type="number" formControlName="experienceYears" placeholder="8">
         </div>
         <div class="form-group">
-          <label>Status *</label>
+          <label>{{ 'Status *' | t }}</label>
           <select formControlName="status">
-            <option value="ACTIVE">Active</option>
-            <option value="INACTIVE">Inactive</option>
-            <option value="SUSPENDED">Suspended</option>
+            <option value="ACTIVE">{{ 'Active' | t }}</option>
+            <option value="INACTIVE">{{ 'Inactive' | t }}</option>
+            <option value="SUSPENDED">{{ 'Suspended' | t }}</option>
           </select>
         </div>
         <div class="form-group">
-          <label>Joining Date *</label>
+          <label>{{ 'Joining Date *' | t }}</label>
           <input type="date" formControlName="joiningDate">
         </div>
         <div class="form-group full-width">
-          <label>Address *</label>
-          <textarea formControlName="address" placeholder="Driver address" rows="3"></textarea>
+          <label>{{ 'Address *' | t }}</label>
+          <textarea formControlName="address" [placeholder]="'Driver address' | t" rows="3"></textarea>
         </div>
       </div>
 
       <div class="form-action">
-        <button class="cancel-btn" type="button" (click)="reset()">Reset</button>
+        <button class="cancel-btn" type="button" (click)="reset()">{{ 'Reset' | t }}</button>
         <button class="save-btn" type="submit" [disabled]="driverForm.invalid || isSaving">
           {{ isSaving ? 'Saving...' : (isEditMode ? 'Update Driver' : 'Create Driver') }}
         </button>
@@ -121,23 +121,23 @@
     <div class="gradient-line"></div>
 
     <div class="card-header">
-      <h2>Driver List</h2>
+      <h2>{{ 'Driver List' | t }}</h2>
 
       <div class="search-tools">
         <div class="search-box">
           <span class="material-icons">search</span>
-          <input [(ngModel)]="searchText" placeholder="Search driver..." [ngModelOptions]="{standalone: true}">
+          <input [(ngModel)]="searchText" [placeholder]="'Search driver...' | t" [ngModelOptions]="{standalone: true}">
         </div>
         <select [(ngModel)]="statusFilter" [ngModelOptions]="{standalone: true}">
-          <option value="ALL">All Status</option>
-          <option value="ACTIVE">Active</option>
-          <option value="INACTIVE">Inactive</option>
-          <option value="SUSPENDED">Suspended</option>
+          <option value="ALL">{{ 'All Status' | t }}</option>
+          <option value="ACTIVE">{{ 'Active' | t }}</option>
+          <option value="INACTIVE">{{ 'Inactive' | t }}</option>
+          <option value="SUSPENDED">{{ 'Suspended' | t }}</option>
         </select>
       </div>
     </div>
 
-    <p class="api-message" *ngIf="isLoading">Loading drivers...</p>
+    <p class="api-message" *ngIf="isLoading">{{ 'Loading drivers...' | t }}</p>
     <p class="api-message" *ngIf="message">{{ message }}</p>
     <p class="api-message error" *ngIf="error">{{ error }}</p>
 
@@ -145,12 +145,12 @@
       <table>
         <thead>
           <tr>
-            <th>Driver</th>
-            <th>Phone</th>
-            <th>License</th>
-            <th>Experience</th>
-            <th>Status</th>
-            <th>Action</th>
+            <th>{{ 'Driver' | t }}</th>
+            <th>{{ 'Phone' | t }}</th>
+            <th>{{ 'License' | t }}</th>
+            <th>{{ 'Experience' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th>{{ 'Action' | t }}</th>
           </tr>
         </thead>
         <tbody>
@@ -161,7 +161,7 @@
             </td>
             <td>{{ d.phoneNumber }}</td>
             <td>{{ d.licenseNumber }}</td>
-            <td>{{ d.experienceYears }} yrs</td>
+            <td>{{ '{experienceYears} yrs' | t:{ experienceYears: d.experienceYears } }}</td>
             <td>
               <span class="status-badge" [ngClass]="d.status?.toLowerCase()">{{ d.status }}</span>
             </td>
@@ -183,7 +183,7 @@
             </td>
           </tr>
           <tr *ngIf="!isLoading && filteredDrivers.length === 0">
-            <td colspan="6" class="empty-row">No drivers found. Create one to get started!</td>
+            <td colspan="6" class="empty-row">{{ 'No drivers found. Create one to get started!' | t }}</td>
           </tr>
         </tbody>
       </table>

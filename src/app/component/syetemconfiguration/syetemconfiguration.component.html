@@ -4,8 +4,8 @@
 
     <div class="card-header">
       <div>
-        <h1>System Configuration</h1>
-        <p class="sub-title">Manage module configuration values</p>
+        <h1>{{ 'System Configuration' | t }}</h1>
+        <p class="sub-title">{{ 'Manage module configuration values' | t }}</p>
       </div>
     </div>
 
@@ -15,15 +15,15 @@
           <span class="material-icons">settings</span>
         </span>
         <span class="card-content">
-          <strong>Create Configuration</strong>
-          <small>Add a new system setting</small>
+          <strong>{{ 'Create Configuration' | t }}</strong>
+          <small>{{ 'Add a new system setting' | t }}</small>
         </span>
         <span class="material-icons arrow">arrow_forward</span>
       </button>
 
       <div class="search-box">
         <span class="material-icons">search</span>
-        <input type="text" [(ngModel)]="searchText" (ngModelChange)="onSearchChange()" placeholder="Search configuration...">
+        <input type="text" [(ngModel)]="searchText" (ngModelChange)="onSearchChange()" [placeholder]="'Search configuration...' | t">
       </div>
     </div>
   </div>
@@ -42,26 +42,26 @@
       <div class="form-grid">
 
         <div class="form-group">
-          <label>Module *</label>
-          <input type="text" formControlName="module" placeholder="Enter module">
+          <label>{{ 'Module *' | t }}</label>
+          <input type="text" formControlName="module" [placeholder]="'Enter module' | t">
         </div>
 
         <div class="form-group">
-          <label>Name *</label>
-          <input type="text" formControlName="name" placeholder="Enter name">
+          <label>{{ 'Name *' | t }}</label>
+          <input type="text" formControlName="name" [placeholder]="'Enter name' | t">
         </div>
 
         <div class="form-group">
-          <label>Value *</label>
-          <input type="text" formControlName="value" placeholder="Enter value">
+          <label>{{ 'Value *' | t }}</label>
+          <input type="text" formControlName="value" [placeholder]="'Enter value' | t">
         </div>
 
           <div class="form-group">
-          <label>Active</label>
+          <label>{{ 'Active' | t }}</label>
           <select formControlName="isActive">
-            <option value="ACTIVE">ACTIVE</option>
-            <option value="INACTIVE">INACTIVE</option>
-            <option value="SUSPEND">SUSPEND</option>
+            <option value="ACTIVE">{{ 'ACTIVE' | t }}</option>
+            <option value="INACTIVE">{{ 'INACTIVE' | t }}</option>
+            <option value="SUSPEND">{{ 'SUSPEND' | t }}</option>
           </select>
         </div>
 
@@ -69,7 +69,7 @@
       </div>
 
       <div class="form-action">
-        <button class="cancel-btn" type="button" (click)="cancelForm()">Cancel</button>
+        <button class="cancel-btn" type="button" (click)="cancelForm()">{{ 'Cancel' | t }}</button>
         <button class="save-btn" type="submit" [disabled]="configurationForm.invalid">
           {{ isEditMode ? 'Update Configuration' : 'Create Configuration' }}
         </button>
@@ -81,8 +81,8 @@
     <div class="gradient-line"></div>
 
     <div class="card-header">
-      <h2>Configuration List</h2>
-      <span class="loading-text" *ngIf="isLoading">Loading...</span>
+      <h2>{{ 'Configuration List' | t }}</h2>
+      <span class="loading-text" *ngIf="isLoading">{{ 'Loading...' | t }}</span>
     </div>
 
     <div class="table-wrapper">
@@ -90,12 +90,12 @@
         <thead>
           <tr>
             <!-- <th>Client</th> -->
-            <th>Module</th>
-            <th>Name</th>
-            <th>Value</th>
-            <th>Staff</th>
-            <th>Status</th>
-            <th>Action</th>
+            <th>{{ 'Module' | t }}</th>
+            <th>{{ 'Name' | t }}</th>
+            <th>{{ 'Value' | t }}</th>
+            <th>{{ 'Staff' | t }}</th>
+            <th>{{ 'Status' | t }}</th>
+            <th>{{ 'Action' | t }}</th>
           </tr>
         </thead>
 

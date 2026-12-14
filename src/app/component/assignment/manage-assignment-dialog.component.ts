@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../i18n/translate.pipe';
 import { Component, Inject, OnInit } from '@angular/core';
 import { MAT_DIALOG_DATA, MatDialogRef, MatDialogModule } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
@@ -21,12 +22,12 @@ export interface ManageAssignmentDialogData {
 @Component({
   selector: 'app-manage-assignment-dialog',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatDialogModule],
+  imports: [TranslatePipe, CommonModule, FormsModule, MatDialogModule],
   template: `
     <div class="manage-dialog-container">
       <!-- Header -->
       <header class="dialog-header">
-        <h2>Manage Assignment</h2>
+        <h2>{{ 'Manage Assignment' | t }}</h2>
         <button type="button" class="close-btn" (click)="close()">
           <span class="material-icons">close</span>
         </button>
@@ -45,40 +46,40 @@ export interface ManageAssignmentDialogData {
           </div>
         </div>
 
-        <p class="dialog-sub">Current active assignment details</p>
+        <p class="dialog-sub">{{ 'Current active assignment details' | t }}</p>
         
         <!-- Current Details Display -->
         <div class="current-details-box">
           <div class="detail-row">
-            <span class="label">Driver</span>
+            <span class="label">{{ 'Driver' | t }}</span>
             <div class="val-container">
               <span class="material-icons val-icon">person</span>
-              <strong class="val-text">{{ data.assignment.driverName }} (ID: {{ data.assignment.driverId }})</strong>
+              <strong class="val-text">{{ '{driverName} (ID: {driverId})' | t:{ driverName: data.assignment.driverName, driverId: data.assignment.driverId } }}</strong>
             </div>
           </div>
           <div class="detail-divider"></div>
           <div class="detail-row">
-            <span class="label">Vehicle</span>
+            <span class="label">{{ 'Vehicle' | t }}</span>
             <div class="val-container">
               <span class="material-icons val-icon">local_shipping</span>
-              <strong class="val-text">{{ data.assignment.registrationNumber | uppercase }} (ID: {{ data.assignment.vehicleId }})</strong>
+              <strong class="val-text">{{ '{registrationNumber} (ID: {vehicleId})' | t:{ registrationNumber: (data.assignment.registrationNumber | uppercase), vehicleId: data.assignment.vehicleId } }}</strong>
             </div>
           </div>
         </div>
 
         <!-- Reassignment Actions Form -->
         <div class="reassign-form-section">
-          <h3>Reassign Driver or Vehicle</h3>
-          <p class="section-desc">Select an available driver or vehicle to change the assignee.</p>
+          <h3>{{ 'Reassign Driver or Vehicle' | t }}</h3>
+          <p class="section-desc">{{ 'Select an available driver or vehicle to change the assignee.' | t }}</p>
 
           <div class="form-group">
-            <label for="newDriverSelect">Change Driver</label>
+            <label for="newDriverSelect">{{ 'Change Driver' | t }}</label>
             <div class="select-wrapper">
               <select 
                 id="newDriverSelect" 
                 [(ngModel)]="selectedDriverId"
                 [disabled]="isBusy">
-                <option [value]="data.assignment.driverId">Keep Current Driver</option>
+                <option [value]="data.assignment.driverId">{{ 'Keep Current Driver' | t }}</option>
                 <option *ngFor="let driver of availableDrivers" [value]="driver.id || driver.driverId">
                   {{ driver.name }} ({{ driver.employeeCode || driver.driverCode || 'ID: ' + driver.id }})
                 </option>
@@ -88,13 +89,13 @@ export interface ManageAssignmentDialogData {
           </div>
 
           <div class="form-group">
-            <label for="newVehicleSelect">Change Vehicle</label>
+            <label for="newVehicleSelect">{{ 'Change Vehicle' | t }}</label>
             <div class="select-wrapper">
               <select 
                 id="newVehicleSelect" 
                 [(ngModel)]="selectedVehicleId"
                 [disabled]="isBusy">
-                <option [value]="data.assignment.vehicleId">Keep Current Vehicle</option>
+                <option [value]="data.assignment.vehicleId">{{ 'Keep Current Vehicle' | t }}</option>
                 <option *ngFor="let vehicle of availableVehicles" [value]="vehicle.id || vehicle.vehicleId">
                   {{ vehicle.registrationNumber | uppercase }} ({{ vehicle.model || 'Vehicle' }})
                 </option>
@@ -113,7 +114,7 @@ export interface ManageAssignmentDialogData {
           (click)="completeRide()"
           [disabled]="isBusy">
           <span class="material-icons">done_all</span>
-          <span>Complete Ride & Unassign</span>
+          <span>{{ 'Complete Ride & Unassign' | t }}</span>
         </button>
 
         <div class="right-buttons">
@@ -122,7 +123,7 @@ export interface ManageAssignmentDialogData {
             class="dialog-btn cancel-btn" 
             (click)="close()"
             [disabled]="isBusy">
-            Cancel
+            {{ 'Cancel' | t }}
           </button>
           
           <button 

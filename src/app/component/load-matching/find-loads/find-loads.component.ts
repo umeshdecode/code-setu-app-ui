@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../i18n/translate.pipe';
 import { CommonModule } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -18,7 +19,7 @@ interface SearchCriteria {
 @Component({
   selector: 'app-find-loads',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterModule, VehicleTypePickerComponent],
+  imports: [TranslatePipe, CommonModule, FormsModule, RouterModule, VehicleTypePickerComponent],
   templateUrl: './find-loads.component.html',
   styleUrls: ['./find-loads.component.css']
 })

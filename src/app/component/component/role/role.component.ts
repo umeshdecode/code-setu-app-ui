@@ -1,3 +1,4 @@
+import { TranslatePipe } from '../../../i18n/translate.pipe';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, Validators, ReactiveFormsModule } from '@angular/forms';
 import { MatInputModule } from '@angular/material/input';
@@ -11,7 +12,7 @@ import { CommonModule } from '@angular/common';
   selector: 'app-role',
   standalone: true,
   templateUrl: './role.component.html',
-  imports: [
+  imports: [TranslatePipe, 
     ReactiveFormsModule,
     MatInputModule,
     MatFormFieldModule,
