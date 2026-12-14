@@ -103,6 +103,8 @@
       <p *ngIf="q.notes" style="white-space:pre-line">{{ q.notes }}</p>
       <p *ngIf="q.terms" class="q-note" style="white-space:pre-line">{{ q.terms }}</p>
     </div>
+
+    <app-linked-documents *ngIf="q.uuid" type="QUOTATION" [uuid]="q.uuid"></app-linked-documents>
   </ng-container>
 </div>
 

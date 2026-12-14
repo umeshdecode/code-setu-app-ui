@@ -36,7 +36,12 @@ export const OPTION_LISTS = {
   CHARGE_TREATMENT: 'CHARGE_TREATMENT',
   COMPANY_BADGE: 'COMPANY_BADGE',
   WATERMARK_MODE: 'WATERMARK_MODE',
+  VOUCHER_TYPE: 'VOUCHER_TYPE',
+  PAYMENT_MODE: 'PAYMENT_MODE',
 };
+
+/** Every list the payment voucher screen uses. */
+export const VOUCHER_LISTS = ['VOUCHER_TYPE', 'PAYMENT_MODE'];
 
 /** Every list the quotation screens use. */
 export const QUOTATION_LISTS = [
