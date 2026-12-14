@@ -57,11 +57,15 @@ export class LinkedDocumentsComponent implements OnChanges {
     });
   }
 
-  canOpen(d: DocRef): boolean { return !!d.uuid && (d.type === 'QUOTATION' || d.type === 'VOUCHER'); }
+  private static readonly LIST_PAGES: { [type: string]: string } = {
+    VOUCHER: '/vouchers', DAMAGE_CLAIM: '/damage-claims', SERVICE_AGREEMENT: '/service-agreements',
+  };
+
+  canOpen(d: DocRef): boolean { return !!d.uuid && (d.type === 'QUOTATION' || !!LinkedDocumentsComponent.LIST_PAGES[d.type]); }
 
   go(d: DocRef): void {
     if (!this.canOpen(d)) return;
     if (d.type === 'QUOTATION') this.router.navigate(['/quotations', d.uuid]);
-    else this.router.navigate(['/vouchers'], { queryParams: { uuid: d.uuid } });
+    else this.router.navigate([LinkedDocumentsComponent.LIST_PAGES[d.type]], { queryParams: { uuid: d.uuid } });
   }
 }

@@ -30,6 +30,8 @@
             <button class="q-btn" [disabled]="busy" (click)="email()"><span class="material-icons">email</span>Email</button>
             <button class="q-btn" [disabled]="busy" (click)="whatsapp()"><span class="material-icons">chat</span>{{ 'WhatsApp' | t }}</button>
           </ng-container>
+          <a class="q-btn" *ngIf="q.status === S.SENT || q.status === S.ACCEPTED" routerLink="/service-agreements" [queryParams]="{ quotationUuid: q.uuid }">
+            <span class="material-icons">handshake</span>{{ 'Service agreement' | t }}</a>
           <button class="q-btn" *ngIf="canReject(q)" [disabled]="busy" (click)="openReject()"><span class="material-icons">thumb_down</span>{{ 'Reject' | t }}</button>
           <button class="q-btn" *ngIf="canRevise(q)" [disabled]="busy" (click)="revise()"><span class="material-icons">edit_note</span>{{ 'Revise' | t }}</button>
           <button class="q-btn primary" *ngIf="canAccept(q)" [disabled]="busy" (click)="accept()"><span class="material-icons">check_circle</span>{{ 'Accept' | t }}</button>

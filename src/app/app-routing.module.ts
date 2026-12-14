@@ -1,4 +1,7 @@
 import { VoucherListComponent } from './component/voucher/voucher-list.component';
+import { FleetDocumentsComponent } from './component/g6docs/fleet-documents.component';
+import { DamageClaimsComponent } from './component/g6docs/damage-claims.component';
+import { ServiceAgreementsComponent } from './component/g6docs/service-agreements.component';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { HomeComponent } from './component/home/home.component';
@@ -89,6 +92,9 @@ const routes: Routes = [
 { path: 'quotations/:uuid', component: QuotationViewComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'QUOTATION', action: 'READ' } },
 { path: 'quotations/:uuid/edit', component: QuotationEditorComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'CUSTOMER', action: 'MODIFY' } },
 { path: 'vouchers', component: VoucherListComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'VOUCHER', action: 'READ' } },
+{ path: 'fleet-documents', component: FleetDocumentsComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'FLEET_DOC', action: 'READ' } },
+{ path: 'damage-claims', component: DamageClaimsComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'CLAIM', action: 'READ' } },
+{ path: 'service-agreements', component: ServiceAgreementsComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'CUSTOMER', action: 'READ' } },
 { path: 'trips', component: TripComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'TRIP', action: 'READ' } },
 { path: 'trips/:tripId/track', component: DriverLocationComponent, pathMatch: 'full', canActivate: [AuthGuard, PermissionGuard], data: { module: 'TRIP', action: 'READ' } },
 { path: 'customer/:customerId/shifting/:shiftId', component: ShiftingWorkspaceComponent, canActivate: [AuthGuard, PermissionGuard], data: { module: 'SHIFTING', action: 'READ' } },

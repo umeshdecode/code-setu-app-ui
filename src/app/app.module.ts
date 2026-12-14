@@ -46,6 +46,9 @@ import { QuotationViewComponent } from './component/quotation/quotation-view.com
 import { ChargeHeadsComponent } from './component/quotation/charge-heads.component';
 import { InrPipe } from './component/quotation/inr.pipe';
 import { VoucherListComponent } from './component/voucher/voucher-list.component';
+import { FleetDocumentsComponent } from './component/g6docs/fleet-documents.component';
+import { DamageClaimsComponent } from './component/g6docs/damage-claims.component';
+import { ServiceAgreementsComponent } from './component/g6docs/service-agreements.component';
 import { LinkedDocumentsComponent } from './component/shared/linked-documents/linked-documents.component';
 import { TemplatePreviewDialogComponent } from './component/template-preview-dialog/template-preview-dialog.component';
 import { MatStepperModule } from '@angular/material/stepper';
@@ -146,6 +149,9 @@ import { HasPermissionDirective } from './directives/has-permission.directive';
     ChargeHeadsComponent,
     InrPipe,
     VoucherListComponent,
+    FleetDocumentsComponent,
+    DamageClaimsComponent,
+    ServiceAgreementsComponent,
     LinkedDocumentsComponent
   ],
   imports: [

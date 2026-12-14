@@ -1,0 +1,110 @@
+<div class="q-page">
+  <div class="q-card">
+    <div class="q-head">
+      <div>
+        <h1>{{ 'Service agreements' | t }}</h1>
+        <p class="q-sub">{{ 'Make one from a sent or accepted quotation. The customer signs on the link or on the phone in the app.' | t }}</p>
+      </div>
+    </div>
+    <div class="q-chips">
+      <button class="q-chip" [class.active]="!status" (click)="setStatus('')">{{ 'All' | t }}</button>
+      <button class="q-chip" *ngFor="let o of statuses" [class.active]="status === o.code" (click)="setStatus(o.code)">{{ o.label }}</button>
+    </div>
+    <div class="q-error" *ngIf="error">{{ error | t }} <button class="q-btn" (click)="load(page)">{{ 'Try again' | t }}</button></div>
+    <div class="q-empty" *ngIf="!loading && !error && !items.length">{{ 'No agreements yet.' | t }}</div>
+    <table class="q-table" *ngIf="items.length">
+      <thead><tr><th>{{ 'Number' | t }}</th><th>{{ 'Customer' | t }}</th><th class="q-hide-sm">{{ 'Date' | t }}</th>
+        <th class="q-hide-sm">{{ 'Quotation' | t }}</th><th>{{ 'Status' | t }}</th><th class="q-num">{{ 'Amount' | t }}</th></tr></thead>
+      <tbody>
+        <tr class="clickable" *ngFor="let a of items" (click)="show(a.uuid!)">
+          <td><b>{{ a.agreementNo }}</b></td>
+          <td>{{ a.customerName }}<div class="q-note">{{ a.fromCity }} → {{ a.toCity }}</div></td>
+          <td class="q-hide-sm">{{ a.agreementDate | date:'d MMM y' }}</td>
+          <td class="q-hide-sm">{{ a.quotationNo }}</td>
+          <td><b [style.color]="color(a)">{{ statusLabel(a) }}</b></td>
+          <td class="q-num"><b>{{ a.totalAmount | inr }}</b></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="q-pager" *ngIf="totalPages > 1">
+      <button class="q-btn" [disabled]="page === 0 || loading" (click)="load(page - 1)">{{ 'Previous' | t }}</button>
+      <span>{{ 'Page {p} of {n}' | t:{ p: page + 1, n: totalPages } }}</span>
+      <button class="q-btn" [disabled]="page + 1 >= totalPages || loading" (click)="load(page + 1)">{{ 'Next' | t }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- New agreement -->
+<div class="q-modal-backdrop" *ngIf="form" (click)="form = null">
+  <div class="q-modal" (click)="$event.stopPropagation()">
+    <h3>{{ 'New service agreement' | t }} <span class="q-note" *ngIf="form.quotationNo">· {{ form.quotationNo }}</span></h3>
+    <div class="q-grid">
+      <div class="q-field"><label>{{ 'Customer name' | t }} *</label><input class="q-input" [(ngModel)]="form.customerName" maxlength="150"></div>
+      <div class="q-field"><label>{{ 'Phone' | t }}</label><input class="q-input" [(ngModel)]="form.customerPhone" maxlength="20"></div>
+      <div class="q-field"><label>{{ 'Email' | t }}</label><input class="q-input" [(ngModel)]="form.customerEmail" maxlength="150"></div>
+      <div class="q-field"><label>{{ 'Service date' | t }}</label><input class="q-input" type="date" [(ngModel)]="form.serviceDate"></div>
+      <div class="q-field"><label>{{ 'Total price (₹)' | t }}</label><input class="q-input" type="number" min="0" [(ngModel)]="form.totalAmount"></div>
+      <div class="q-field"><label>{{ 'Advance (₹)' | t }}</label><input class="q-input" type="number" min="0" [(ngModel)]="form.advanceAmount"></div>
+    </div>
+    <div class="q-field" style="margin-top:12px"><label>{{ 'Address' | t }}</label><input class="q-input" [(ngModel)]="form.customerAddress" maxlength="500"></div>
+    <div class="q-field" style="margin-top:12px"><label>{{ 'Scope of work' | t }}</label>
+      <div *ngFor="let s of form.scope; let i = index" style="display:flex;gap:8px;margin-bottom:6px">
+        <input class="q-input" [(ngModel)]="s.description" maxlength="300">
+        <input class="q-input" type="number" min="0" style="max-width:130px" [(ngModel)]="s.amount">
+        <button class="q-btn" (click)="removeScope(i)"><span class="material-icons">delete</span></button>
+      </div>
+      <button class="q-btn" (click)="addScope()"><span class="material-icons">add</span>{{ 'Add' | t }}</button>
+    </div>
+    <div class="q-field" style="margin-top:12px"><label>{{ 'Payment terms' | t }}</label>
+      <textarea class="q-textarea" [(ngModel)]="form.paymentTerms" maxlength="1000"></textarea></div>
+    <div class="q-field" style="margin-top:12px"><label>{{ 'Terms and conditions' | t }}</label>
+      <div class="q-note">{{ 'Untick a term to leave it out.' | t }}</div>
+      <div *ngFor="let c of form.clauses; let i = index" style="margin:8px 0">
+        <label><input type="checkbox" [checked]="!dropped.has(i)" (change)="toggleClause(i)"> <b>{{ c.title }}</b></label>
+        <textarea class="q-textarea" *ngIf="!dropped.has(i)" [(ngModel)]="c.text" maxlength="2000"></textarea>
+      </div>
+    </div>
+    <div class="q-error" *ngIf="formError">{{ formError | t }}</div>
+    <div class="q-actions" style="justify-content:flex-end;margin-top:12px">
+      <button class="q-btn" (click)="form = null">{{ 'Cancel' | t }}</button>
+      <button class="q-btn primary" [disabled]="saving" (click)="save()">{{ 'Save agreement' | t }}</button>
+    </div>
+  </div>
+</div>
+
+<!-- Agreement detail -->
+<div class="q-modal-backdrop" *ngIf="open" (click)="open = null">
+  <div class="q-modal" (click)="$event.stopPropagation()">
+    <h3>{{ open.agreementNo }} · {{ open.customerName }} <span [style.color]="color(open)">{{ statusLabel(open) }}</span></h3>
+    <table class="q-table">
+      <tr><td class="q-note">{{ 'Route' | t }}</td><td>{{ open.fromCity }} → {{ open.toCity }}</td></tr>
+      <tr><td class="q-note">{{ 'Service date' | t }}</td><td>{{ open.serviceDate | date:'d MMM y' }}</td></tr>
+      <tr *ngIf="open.quotationNo"><td class="q-note">{{ 'Quotation' | t }}</td><td>{{ open.quotationNo }}</td></tr>
+      <tr><td class="q-note">{{ 'Total price' | t }}</td><td><b>{{ open.totalAmount | inr }}</b> · {{ 'Advance' | t }} {{ open.advanceAmount | inr }}</td></tr>
+      <tr *ngIf="open.signed"><td class="q-note">{{ 'Signed by' | t }}</td>
+        <td><b>{{ open.signerName }}</b> · {{ open.signedAt | date:'d MMM y, h:mm a' }} · {{ (open.signMethod === 'LINK' ? 'On the link' : 'In person') | t }}
+          <div class="q-note" *ngIf="open.contentHash">{{ 'Fingerprint' | t }}: {{ open.contentHash.slice(0, 16) }}…</div></td></tr>
+      <tr *ngIf="open.signUrl && open.status === 'PENDING'"><td class="q-note">{{ 'Signing link' | t }}</td>
+        <td><a [href]="open.signUrl" target="_blank" rel="noopener">{{ open.signUrl }}</a>
+          <div class="q-note">{{ 'Open till' | t }} {{ open.signUrlExpiresAt | date:'d MMM y' }} <span *ngIf="copied">· {{ 'Link copied' | t }}</span></div></td></tr>
+    </table>
+    <table class="q-table" style="margin-top:8px">
+      <thead><tr><th>{{ 'Scope of work' | t }}</th><th class="q-num">{{ 'Amount' | t }}</th></tr></thead>
+      <tbody><tr *ngFor="let s of open.scope"><td>{{ s.description }}</td><td class="q-num">{{ s.amount != null ? (s.amount | inr) : '' }}</td></tr></tbody>
+    </table>
+    <div *ngFor="let c of open.clauses; let i = index" style="margin-top:6px"><b>{{ i + 1 }}. {{ c.title }}</b><div class="q-note">{{ c.text }}</div></div>
+    <app-linked-documents *ngIf="open.uuid" type="SERVICE_AGREEMENT" [uuid]="open.uuid"></app-linked-documents>
+    <div class="q-field" *ngIf="open.status === 'PENDING'" style="margin-top:12px">
+      <label>{{ 'To cancel, say why' | t }}</label><input class="q-input" [(ngModel)]="note" maxlength="300">
+    </div>
+    <div class="q-error" *ngIf="detailError">{{ detailError | t }}</div>
+    <div class="q-actions" style="justify-content:flex-end;margin-top:12px;flex-wrap:wrap">
+      <button class="q-btn danger" *ngIf="open.status === 'PENDING'" [disabled]="busy" (click)="cancel()">{{ 'Cancel agreement' | t }}</button>
+      <button class="q-btn" *ngIf="open.status === 'PENDING' && open.signUrl" (click)="copyLink()">{{ 'Copy link' | t }}</button>
+      <button class="q-btn" *ngIf="open.status === 'PENDING'" [disabled]="busy" (click)="sendLink()">
+        <span class="material-icons">link</span>{{ (open.signUrl ? 'New signing link' : 'Make signing link') | t }}</button>
+      <button class="q-btn" (click)="pdf(open)"><span class="material-icons">picture_as_pdf</span>{{ 'Download PDF' | t }}</button>
+      <button class="q-btn primary" (click)="open = null">{{ 'Close' | t }}</button>
+    </div>
+  </div>
+</div>
