@@ -38,10 +38,18 @@ export const OPTION_LISTS = {
   WATERMARK_MODE: 'WATERMARK_MODE',
   VOUCHER_TYPE: 'VOUCHER_TYPE',
   PAYMENT_MODE: 'PAYMENT_MODE',
+  FLEET_DOC_TYPE: 'FLEET_DOC_TYPE',
+  FLEET_DOC_STATE: 'FLEET_DOC_STATE',
+  CLAIM_STATUS: 'CLAIM_STATUS',
+  DAMAGE_TYPE: 'DAMAGE_TYPE',
+  AGREEMENT_STATUS: 'AGREEMENT_STATUS',
 };
 
 /** Every list the payment voucher screen uses. */
 export const VOUCHER_LISTS = ['VOUCHER_TYPE', 'PAYMENT_MODE'];
+
+/** Every list the Phase G6 screens (fleet documents, claims, agreements) use. */
+export const G6_LISTS = ['FLEET_DOC_TYPE', 'FLEET_DOC_STATE', 'CLAIM_STATUS', 'DAMAGE_TYPE', 'AGREEMENT_STATUS', 'PAYMENT_MODE'];
 
 /** Every list the quotation screens use. */
 export const QUOTATION_LISTS = [

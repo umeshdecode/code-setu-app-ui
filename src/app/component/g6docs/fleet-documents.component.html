@@ -1,0 +1,82 @@
+<div class="q-page">
+  <div class="q-card">
+    <div class="q-head">
+      <div>
+        <h1>{{ 'Fleet documents' | t }}</h1>
+        <p class="q-sub">{{ 'RC, insurance, permit, fitness, PUC and driver licences with days left' | t }}</p>
+      </div>
+      <div class="q-actions">
+        <button class="q-btn" (click)="pdf()"><span class="material-icons">picture_as_pdf</span>{{ 'Download PDF' | t }}</button>
+        <button class="q-btn primary" (click)="startNew()"><span class="material-icons">add</span>{{ 'Add document' | t }}</button>
+      </div>
+    </div>
+
+    <div class="q-chips" *ngIf="sheet">
+      <button class="q-chip" [class.active]="!state" (click)="state = ''">{{ 'All' | t }} ({{ sheet.rows.length }})</button>
+      <button class="q-chip" [class.active]="state === 'EXPIRED'" (click)="state = 'EXPIRED'">{{ stateLabel('EXPIRED') }} ({{ sheet.expired }})</button>
+      <button class="q-chip" [class.active]="state === 'DUE_SOON'" (click)="state = 'DUE_SOON'">{{ stateLabel('DUE_SOON') }} ({{ sheet.dueSoon }})</button>
+      <button class="q-chip" [class.active]="state === 'MISSING'" (click)="state = 'MISSING'">{{ stateLabel('MISSING') }} ({{ sheet.missing }})</button>
+      <button class="q-chip" [class.active]="state === 'VALID'" (click)="state = 'VALID'">{{ stateLabel('VALID') }} ({{ sheet.valid }})</button>
+    </div>
+
+    <div class="q-error" *ngIf="error">{{ error | t }} <button class="q-btn" (click)="load()">{{ 'Try again' | t }}</button></div>
+    <div class="q-empty" *ngIf="loading && !sheet">{{ 'Loading…' | t }}</div>
+    <div class="q-empty" *ngIf="sheet && !rows.length">{{ 'Nothing here. Add vehicles and their documents to track expiry dates.' | t }}</div>
+
+    <table class="q-table" *ngIf="rows.length">
+      <thead>
+        <tr><th>{{ 'Vehicle / driver' | t }}</th><th>{{ 'Document' | t }}</th><th class="q-hide-sm">{{ 'Number' | t }}</th>
+          <th>{{ 'Valid till' | t }}</th><th>{{ 'Status' | t }}</th></tr>
+      </thead>
+      <tbody>
+        <tr class="clickable" *ngFor="let r of rows" (click)="open(r)">
+          <td><b>{{ r.kind === 'DRIVER' ? r.driverName : r.vehicleNo }}</b></td>
+          <td>{{ r.docTypeLabel || r.docType }}</td>
+          <td class="q-hide-sm">{{ r.docNo }}</td>
+          <td>{{ r.validTill | date:'d MMM y' }}
+            <div class="q-note" *ngIf="r.daysLeft != null && r.daysLeft >= 0">{{ '{n} days left' | t:{ n: r.daysLeft } }}</div>
+            <div class="q-note" *ngIf="r.daysLeft != null && r.daysLeft < 0">{{ '{n} days ago' | t:{ n: abs(r.daysLeft) } }}</div></td>
+          <td><b [style.color]="color(r)">{{ r.stateLabel || stateLabel(r.state) }}</b></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="q-modal-backdrop" *ngIf="form" (click)="form = null">
+  <div class="q-modal" (click)="$event.stopPropagation()">
+    <h3>{{ (form.uuid ? 'Edit document' : 'Add document') | t }}</h3>
+    <div class="q-grid">
+      <div class="q-field"><label>{{ 'Vehicle' | t }} *</label>
+        <select class="q-select" [(ngModel)]="form.vehicleId">
+          <option *ngIf="form.vehicleId && !knownVehicle" [ngValue]="form.vehicleId">{{ form.vehicleNo }}</option>
+          <option *ngFor="let v of vehicles" [ngValue]="v.id">{{ v.no }}</option>
+        </select></div>
+      <div class="q-field"><label>{{ 'Document type' | t }} *</label>
+        <select class="q-select" [(ngModel)]="form.docType">
+          <option *ngFor="let o of types" [ngValue]="o.code">{{ o.label }}</option>
+        </select></div>
+      <div class="q-field"><label>{{ 'Document number' | t }}</label>
+        <input class="q-input" [(ngModel)]="form.docNo" maxlength="60" style="text-transform:uppercase"></div>
+      <div class="q-field"><label>{{ 'Issued by' | t }}</label>
+        <input class="q-input" [(ngModel)]="form.issuer" maxlength="150"></div>
+      <div class="q-field"><label>{{ 'Issued on' | t }}</label>
+        <input class="q-input" type="date" [(ngModel)]="form.issuedOn"></div>
+      <div class="q-field" *ngIf="expires"><label>{{ 'Valid till' | t }} *</label>
+        <input class="q-input" type="date" [(ngModel)]="form.validTill"></div>
+      <div class="q-field"><label>{{ 'Amount paid (₹)' | t }}</label>
+        <input class="q-input" type="number" min="0" step="0.01" [(ngModel)]="form.amount"></div>
+      <div class="q-field"><label>{{ 'Photo or PDF' | t }}</label>
+        <input class="q-input" type="file" accept=".pdf,.jpg,.jpeg,.png" (change)="pickFile($event)"></div>
+    </div>
+    <div class="q-field" style="margin-top:12px"><label>{{ 'Remarks' | t }}</label>
+      <textarea class="q-textarea" [(ngModel)]="form.remarks" maxlength="500"></textarea></div>
+    <div class="q-error" *ngIf="formError">{{ formError | t }}</div>
+    <div class="q-actions" style="justify-content:flex-end;margin-top:12px">
+      <button class="q-btn danger" *ngIf="form.uuid" [disabled]="saving" (click)="remove()">{{ 'Delete' | t }}</button>
+      <button class="q-btn" *ngIf="form.uuid && form.hasFile" (click)="viewFile()">{{ 'View file' | t }}</button>
+      <button class="q-btn" (click)="form = null">{{ 'Cancel' | t }}</button>
+      <button class="q-btn primary" [disabled]="saving" (click)="save()">{{ 'Save document' | t }}</button>
+    </div>
+  </div>
+</div>

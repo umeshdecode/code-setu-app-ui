@@ -1,0 +1,107 @@
+<div class="q-page">
+  <div class="q-card">
+    <div class="q-head">
+      <div>
+        <h1>{{ 'Damage claims' | t }}</h1>
+        <p class="q-sub">{{ 'Claims are started in the app from an LR or a move.' | t }}</p>
+      </div>
+    </div>
+    <input class="q-input" [placeholder]="'Search claim no., claimant or LR' | t" [(ngModel)]="query" (ngModelChange)="onSearch()">
+    <div class="q-chips">
+      <button class="q-chip" [class.active]="!status" (click)="setStatus('')">{{ 'All' | t }}</button>
+      <button class="q-chip" *ngFor="let o of statuses" [class.active]="status === o.code" (click)="setStatus(o.code)">{{ o.label }}</button>
+    </div>
+    <div class="q-error" *ngIf="error">{{ error | t }} <button class="q-btn" (click)="load(page)">{{ 'Try again' | t }}</button></div>
+    <div class="q-empty" *ngIf="!loading && !error && !items.length">{{ 'No claims.' | t }}</div>
+    <table class="q-table" *ngIf="items.length">
+      <thead><tr><th>{{ 'Number' | t }}</th><th>{{ 'Claimant' | t }}</th><th class="q-hide-sm">{{ 'Date' | t }}</th>
+        <th class="q-hide-sm">{{ 'LR no.' | t }}</th><th>{{ 'Status' | t }}</th><th class="q-num">{{ 'Amount' | t }}</th></tr></thead>
+      <tbody>
+        <tr class="clickable" *ngFor="let c of items" (click)="show(c.uuid!)">
+          <td><b>{{ c.claimNo }}</b></td>
+          <td>{{ c.claimantName }}<div class="q-note">{{ c.claimantPhone }}</div></td>
+          <td class="q-hide-sm">{{ c.claimDate | date:'d MMM y' }}</td>
+          <td class="q-hide-sm">{{ c.lrNo }}</td>
+          <td><b [style.color]="color(c)">{{ statusLabel(c) }}</b></td>
+          <td class="q-num"><b>{{ (c.settledAmount ?? c.claimedTotal) | inr }}</b></td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="q-pager" *ngIf="totalPages > 1">
+      <button class="q-btn" [disabled]="page === 0 || loading" (click)="load(page - 1)">{{ 'Previous' | t }}</button>
+      <span>{{ 'Page {p} of {n}' | t:{ p: page + 1, n: totalPages } }}</span>
+      <button class="q-btn" [disabled]="page + 1 >= totalPages || loading" (click)="load(page + 1)">{{ 'Next' | t }}</button>
+    </div>
+  </div>
+</div>
+
+<div class="q-modal-backdrop" *ngIf="open" (click)="open = null">
+  <div class="q-modal" (click)="$event.stopPropagation()">
+    <h3>{{ open.claimNo }} · {{ open.claimantName }} <span [style.color]="color(open)">{{ statusLabel(open) }}</span></h3>
+    <table class="q-table">
+      <tr><td class="q-note">{{ 'Claim date' | t }}</td><td>{{ open.claimDate | date:'d MMM y' }}</td></tr>
+      <tr *ngIf="open.incidentDate || open.incidentPlace"><td class="q-note">{{ 'Incident' | t }}</td><td>{{ open.incidentDate | date:'d MMM y' }} {{ open.incidentPlace }}</td></tr>
+      <tr *ngIf="open.lrNo"><td class="q-note">{{ 'LR no.' | t }}</td><td>{{ open.lrNo }}</td></tr>
+      <tr *ngIf="open.insuranceNo"><td class="q-note">{{ 'Insurance' | t }}</td><td>{{ open.insuranceNo }}</td></tr>
+      <tr *ngIf="open.description"><td class="q-note">{{ 'Description' | t }}</td><td>{{ open.description }}</td></tr>
+    </table>
+    <table class="q-table" style="margin-top:8px">
+      <thead><tr><th>{{ 'Item' | t }}</th><th class="q-num">{{ 'Claimed' | t }}</th><th class="q-num">{{ 'Approved' | t }}</th></tr></thead>
+      <tbody>
+        <tr *ngFor="let i of open.items; let k = index">
+          <td>{{ i.description }} × {{ i.quantity }}<div class="q-note">{{ i.damageTypeLabel }} {{ i.note }}</div></td>
+          <td class="q-num">{{ i.claimedAmount | inr }}</td>
+          <td class="q-num">
+            <input *ngIf="settle" class="q-input" type="number" min="0" step="0.01" style="max-width:120px" [(ngModel)]="settle.approved[k]">
+            <span *ngIf="!settle">{{ i.approvedAmount != null ? (i.approvedAmount | inr) : '' }}</span></td>
+        </tr>
+      </tbody>
+      <tfoot><tr><td><b>{{ 'Total' | t }}</b></td><td class="q-num"><b>{{ open.claimedTotal | inr }}</b></td>
+        <td class="q-num"><b>{{ settle ? (approvedTotal | inr) : (open.approvedTotal != null ? (open.approvedTotal | inr) : '') }}</b></td></tr></tfoot>
+    </table>
+
+    <table class="q-table" *ngIf="open.status === 'SETTLED'" style="margin-top:8px">
+      <tr><td class="q-note">{{ 'Paid' | t }}</td><td><b>{{ open.settledAmount | inr }}</b> · {{ open.settledOn | date:'d MMM y' }}</td></tr>
+      <tr><td class="q-note">{{ 'Payment mode' | t }}</td><td>{{ open.settlementModeLabel }} {{ open.settlementRef }}</td></tr>
+      <tr *ngIf="open.voucherNo"><td class="q-note">{{ 'Voucher' | t }}</td><td>{{ open.voucherNo }}</td></tr>
+      <tr *ngIf="open.settlementNote"><td class="q-note">{{ 'Note' | t }}</td><td>{{ open.settlementNote }}</td></tr>
+    </table>
+    <div class="q-note" *ngIf="open.status === 'REJECTED'" style="margin-top:8px">{{ 'Rejected' | t }}: {{ open.rejectReason }}</div>
+
+    <div *ngIf="settle" class="q-grid" style="margin-top:12px">
+      <div class="q-field"><label>{{ 'Amount paid (₹)' | t }} *</label>
+        <input class="q-input" type="number" min="0" step="0.01" [(ngModel)]="settle.settledAmount"></div>
+      <div class="q-field"><label>{{ 'Paid on' | t }}</label>
+        <input class="q-input" type="date" [max]="today" [(ngModel)]="settle.settledOn"></div>
+      <div class="q-field"><label>{{ 'Payment mode' | t }}</label>
+        <select class="q-select" [(ngModel)]="settle.paymentMode"><option *ngFor="let m of modes" [ngValue]="m.code">{{ m.label }}</option></select></div>
+      <div class="q-field"><label>{{ 'Reference / UTR no.' | t }}</label>
+        <input class="q-input" [(ngModel)]="settle.referenceNo" maxlength="60"></div>
+      <div class="q-field"><label>{{ 'Note' | t }}</label>
+        <input class="q-input" [(ngModel)]="settle.note" maxlength="500"></div>
+      <div class="q-field"><label><input type="checkbox" [(ngModel)]="settle.createVoucher"> {{ 'Make a payment voucher' | t }}</label></div>
+    </div>
+
+    <app-linked-documents *ngIf="open.uuid && !settle" type="DAMAGE_CLAIM" [uuid]="open.uuid"></app-linked-documents>
+    <div class="q-field" *ngIf="open.status === 'FILED' && !settle" style="margin-top:12px">
+      <label>{{ 'Reason (to reject or cancel)' | t }}</label>
+      <input class="q-input" [(ngModel)]="reason" maxlength="500">
+    </div>
+    <div class="q-error" *ngIf="detailError">{{ detailError | t }}</div>
+    <div class="q-actions" style="justify-content:flex-end;margin-top:12px;flex-wrap:wrap">
+      <ng-container *ngIf="open.status === 'FILED' && !settle">
+        <button class="q-btn danger" [disabled]="busy" (click)="cancel()">{{ 'Cancel claim' | t }}</button>
+        <button class="q-btn" [disabled]="busy" (click)="reject()">{{ 'Reject' | t }}</button>
+        <button class="q-btn primary" [disabled]="busy" (click)="startSettle(open)">{{ 'Settle' | t }}</button>
+      </ng-container>
+      <ng-container *ngIf="settle">
+        <button class="q-btn" (click)="settle = null">{{ 'Back' | t }}</button>
+        <button class="q-btn primary" [disabled]="busy" (click)="saveSettle()">{{ 'Settle claim' | t }}</button>
+      </ng-container>
+      <button class="q-btn" (click)="pdf(open, false)"><span class="material-icons">picture_as_pdf</span>{{ 'Claim form PDF' | t }}</button>
+      <button class="q-btn" *ngIf="open.status === 'SETTLED' || open.status === 'REJECTED'" (click)="pdf(open, true)">
+        <span class="material-icons">picture_as_pdf</span>{{ 'Settlement letter PDF' | t }}</button>
+      <button class="q-btn primary" *ngIf="!settle" (click)="open = null">{{ 'Close' | t }}</button>
+    </div>
+  </div>
+</div>
